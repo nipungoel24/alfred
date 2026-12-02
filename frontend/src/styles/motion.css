@@ -51,28 +51,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* ── Ambient aurora drift — extremely slow, transform-only ── */
-@keyframes drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
-}
-
-@keyframes drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to   { transform: translate3d(-5vw, 6vh, 0) scale(0.95); }
-}
-
-@keyframes drift-c {
-  from { transform: translate3d(0, 0, 0) scale(0.96); }
-  to   { transform: translate3d(3vw, -5vh, 0) scale(1.08); }
-}
-
-/* ── Soft pulse for status indicators ── */
-@keyframes soft-pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0ms !important;

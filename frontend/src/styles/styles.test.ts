@@ -436,6 +436,8 @@ describe('stylesheets: settings and accounts', () => {
       'settings-group', 'settings-section', 'settings-rows', 'settings-row',
       'settings-control', 'settings-label', 'settings-hint', 'settings-value',
       'settings-skeleton', 'settings-footnote',
+      'shortcuts-dialog', 'shortcuts-group', 'shortcuts-list', 'shortcuts-row',
+      'shortcuts-keys', 'shortcuts-key-wrap', 'shortcuts-kbd',
     ];
     const offenders: string[] = [];
     for (const m of stripComments(sheets.get('globals.css')!).matchAll(
@@ -466,5 +468,12 @@ describe('stylesheets: settings and accounts', () => {
       }
     }
     expect(offenders).toEqual([]);
+  });
+
+  it('has zero text usages of --text-faint and zero decorative pulse/drift animations', () => {
+    const all = stripComments(sheets.get('globals.css')!) + '\n' + stripComments(sheets.get('motion.css')!);
+    expect(all).not.toMatch(/color:\s*var\(--text-faint/);
+    expect(all).not.toMatch(/soft-pulse|drift-a|drift-b|drift-c/);
+    expect(all).not.toMatch(/var\(--[a-z-]+,\s*#[0-9a-fA-F]{3,8}\)/);
   });
 });
