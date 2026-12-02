@@ -113,7 +113,6 @@ def _broadcast_progress(event: dict):
 # ── Background analysis worker ──
 _worker_task: asyncio.Task | None = None
 _worker_running = False
-WORKER_CONCURRENCY = 1
 
 # ── Progressive All Mail backfill (backend-owned) ──
 BACKFILL_JOB_TYPE = 'backfill_gmail'

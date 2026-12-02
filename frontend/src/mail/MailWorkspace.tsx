@@ -278,26 +278,22 @@ export function MailWorkspace({
   }, []);
 
   const handleToggleIntel = useCallback(() => {
-    setIntelVisible(v => {
-      const next = !v;
-      const group = groupRef.current;
-      if (group) {
-        const current = group.getLayout();
-        group.setLayout({
-          ...current,
-          intel: next ? (readSavedLayout()?.intel ?? DEFAULT_LAYOUT.intel) : 0,
-        });
-      }
-      return next;
-    });
-  }, []);
+    const next = !intelVisible;
+    setIntelVisible(next);
+    const group = groupRef.current;
+    if (group) {
+      const current = group.getLayout();
+      group.setLayout({
+        ...current,
+        intel: next ? (readSavedLayout()?.intel ?? DEFAULT_LAYOUT.intel) : 0,
+      });
+    }
+  }, [intelVisible]);
 
   const handleLayoutChanged = useCallback((layout: Record<string, number>) => {
     // persistLayout validates — a broken layout is never stored.
     persistLayout({ mail: layout.mail, reader: layout.reader, intel: layout.intel });
-    if (layout.intel > 0) {
-      setIntelVisible(true);
-    }
+    setIntelVisible(layout.intel > 0);
   }, []);
 
   useEffect(() => {

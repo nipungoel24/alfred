@@ -16,9 +16,7 @@ from ..schemas import Email, EmailAnalysis, InboxBriefing, BriefingItem, Priorit
 from .ollama_client import OllamaClient, InferenceMetrics
 
 # Prompt version — increment when analysis prompt changes significantly.
-# Cached analyses are keyed by content fingerprint + model + schema version,
-# NOT prompt version. Prompt version is for tracking/debugging only.
-PROMPT_VERSION = "3"
+# Cached analyses are keyed by content fingerprint + model + schema version.
 
 # Maximum body length sent to Ollama (in characters).
 # Measured: qwen3:4b context is 32K tokens. 2000 chars ≈ 500-700 tokens.

@@ -153,12 +153,8 @@ describe('focus invariants hold across the app source', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('does not ship a regex guard for focus placement', () => {
-    // Attempted and deliberately not shipped: matching ".focus() inside an
-    // effect or a handler" by regex flags the dialog focus trap, which is
-    // correct code inside a long keydown listener. A guard with false
-    // positives trains people to ignore it. The behavioural tests in this file
-    // assert where focus actually lands, which is the stronger evidence.
-    expect(true).toBe(true);
-  });
+  // Note: a regex guard for ".focus() inside an effect or a handler" was
+  // attempted and deliberately not shipped because it false-positives on the
+  // dialog focus trap's keydown listener. The behavioural tests in this file
+  // assert where focus actually lands, which is the stronger evidence.
 });

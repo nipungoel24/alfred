@@ -466,45 +466,51 @@ describe('MailWorkspace', () => {
     });
   });
 
-  it('layout persists to localStorage', async () => {
+  it('restores a saved collapsed intelligence layout from localStorage on mount', async () => {
+    localStorage.setItem('alfred-pane-layout-v2', JSON.stringify({ mail: 35, reader: 65, intel: 0 }));
     renderWorkspace();
     await waitFor(() => {
       expect(screen.getByText('Q3 planning needed')).toBeInTheDocument();
     });
-    // Layout should be persisted (or attempted to persist)
-    // The key may or may not exist depending on whether onLayoutChanged fired
-    // This test verifies the mechanism is wired up
-    const stored = localStorage.getItem('alfred-pane-layout');
-    // If layout was saved, it should be valid JSON
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      expect(typeof parsed.mail).toBe('number');
-      expect(typeof parsed.reader).toBe('number');
-    }
-  });
-
-  it('intelligence panel can be collapsed and restored', async () => {
-    renderWorkspace();
-    await waitFor(() => {
-      expect(screen.getByText('Q3 planning needed')).toBeInTheDocument();
-    });
-    // Select an email to show intelligence panel
     fireEvent.click(screen.getByText('Q3 planning needed'));
     await waitFor(() => {
-      expect(screen.getByRole('complementary', { name: /alfred intelligence/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Intelligence' })).toHaveAttribute('aria-pressed', 'false');
     });
+  });
 
-    // Find and click the close button on the intelligence panel
-    const closeBtn = screen.getByRole('button', { name: 'Close Alfred panel' });
-    fireEvent.click(closeBtn);
+  it('intelligence panel can be collapsed and restored without React render warnings', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      renderWorkspace();
+      await waitFor(() => {
+        expect(screen.getByText('Q3 planning needed')).toBeInTheDocument();
+      });
+      fireEvent.click(screen.getByText('Q3 planning needed'));
+      await waitFor(() => {
+        expect(screen.getByRole('complementary', { name: /alfred intelligence/i })).toBeInTheDocument();
+      });
 
-    // Intelligence panel should be hidden (collapsed to 0 width)
-    // The panel content may still be in DOM but with 0 size
-    await waitFor(() => {
-      // After collapse, the intel panel should not be visible
-      // The handleToggleIntel sets intelVisible to false
-      expect(closeBtn).toBeInTheDocument(); // Button still exists but panel is collapsed
-    });
+      const toggleBtn = await screen.findByRole('button', { name: 'Intelligence' });
+      expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
+
+      const closeBtn = screen.getByRole('button', { name: 'Close Alfred panel' });
+      fireEvent.click(closeBtn);
+      await waitFor(() => {
+        expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
+      });
+
+      fireEvent.click(toggleBtn);
+      await waitFor(() => {
+        expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
+      });
+
+      const setStateWarnings = errorSpy.mock.calls.filter(args =>
+        String(args[0]).includes('Cannot update a component')
+      );
+      expect(setStateWarnings).toEqual([]);
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 
   it('account selector appears when multiple accounts exist', async () => {

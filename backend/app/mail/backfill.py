@@ -21,16 +21,6 @@ from .eligibility import BackfillState
 
 VALID_STATES = {s.value for s in BackfillState}
 
-BACKFILL_CURSOR_FIELDS = (
-    "backfill_state",
-    "backfill_page_token",
-    "backfill_estimate",
-    "backfill_imported",
-    "backfill_pages",
-    "backfill_last_page_at",
-    "backfill_last_error",
-)
-
 
 def normalize_cursor(sync_cursor: str | None) -> dict:
     """Parse a sync cursor and normalize its backfill block."""
