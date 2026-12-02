@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.is_unread
 source: backend/app/mail/eligibility.py
-line: 214
+line: 207
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `is_unread` in `backend/app/mail/eligibility.py`.
 
 ## Location
 
-`backend/app/mail/eligibility.py:214`
+`backend/app/mail/eligibility.py:207`
 
 ## Signature
 

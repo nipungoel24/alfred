@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.is_important_gmail
 source: backend/app/mail/eligibility.py
-line: 210
+line: 203
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `is_important_gmail` in `backend/app/mail/eligibili
 
 ## Location
 
-`backend/app/mail/eligibility.py:210`
+`backend/app/mail/eligibility.py:203`
 
 ## Signature
 

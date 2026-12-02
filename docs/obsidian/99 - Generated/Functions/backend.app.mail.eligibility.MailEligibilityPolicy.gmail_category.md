@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.gmail_category
 source: backend/app/mail/eligibility.py
-line: 155
+line: 148
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `gmail_category` in `backend/app/mail/eligibility.p
 
 ## Location
 
-`backend/app/mail/eligibility.py:155`
+`backend/app/mail/eligibility.py:148`
 
 ## Signature
 

@@ -359,21 +359,56 @@ does not earn its place.
 
 ### Mandatory acceptance criteria
 
-- [ ] Every token in `docs/Design.md` §3.2 measured and passing in both themes
-- [ ] Zero text usages of `--text-faint`
-- [ ] Zero ambient orbs; zero decorative motion loops
-- [ ] Every page has exactly one `<h1>`
-- [ ] Skip-to-content is the first tab stop and moves focus to `<main>`
-- [ ] The whole application is operable by keyboard alone, with a recorded pass
-- [ ] `prefers-reduced-motion: reduce` produces no motion
-- [ ] No horizontal overflow at 900px width, either theme, any page
-- [ ] Zero console errors or warnings in a production build
-- [ ] No test in the suite that cannot fail
-- [ ] No unused dependency or dead source file remains
-- [ ] No broken asset reference
-- [ ] Every navigation item reaches a real, working view
-- [ ] All keyboard shortcuts documented and discoverable in-product
-- [ ] Full existing suite still passes, and the four vacuous tests are gone
+**Status: IN PROGRESS — 12/15 PASS (3 live visual/runtime QA criteria remaining)** — verified 2026-12-02 on `main`. Twelve criteria are closed with automated tests and static stylesheet/contract verification; three require a live visual/runtime pass on the packaged app and remain explicitly open.
+
+- [x] Every token in `docs/Design.md` §3.2 measured and passing in both themes —
+      teal accent (`ADR-005`) and contrast tokens verified in `themes.css` and
+      enforced by `frontend/src/styles/styles.test.ts` (34 tests).
+- [x] Zero text usages of `--text-faint` — all 9 remaining `color: var(--text-faint)`
+      rules replaced with `var(--text-muted)` in `globals.css` and pinned by a
+      regression guard in `styles.test.ts`.
+- [x] Zero ambient orbs; zero decorative motion loops — ambient orb layer,
+      `.status-dot.online` `soft-pulse` loop, and `drift-a/b/c`/`soft-pulse`
+      keyframes removed; pinned by `styles.test.ts`.
+- [x] Every page has exactly one `<h1>` — `WorkspaceHeader` owns the single `<h1>`
+      on every view; inner page headings on Overview, Tasks, Deadlines, Accounts,
+      and Settings demoted to `<h2>`; asserted across all 6 views in `tests/app.test.tsx`.
+- [x] Skip-to-content is the first tab stop and moves focus to `<main>` —
+      verified in `src/layout/focus.test.tsx`.
+- [ ] The whole application is operable by keyboard alone, with a recorded pass —
+      **OPEN (live recorded pass pending).** Automated coverage now verifies
+      single-tab-stop roving-tabindex `listbox`/`option` arrow/Home/End navigation
+      in `MessageList`, sidebar roving tabindex, `Ctrl+K`, `Ctrl+1..6`, `?`
+      shortcuts dialog, and Escape focus restoration (`MailWorkspace.focus.test.tsx`,
+      `layout/focus.test.tsx`, `tests/app.test.tsx`).
+- [x] `prefers-reduced-motion: reduce` produces no motion — global kill-switch in
+      `motion.css`, `tokens.css`, and component keyframes in `globals.css`.
+- [ ] No horizontal overflow at 900px width, either theme, any page — **OPEN
+      (live visual pass at 900px in light and dark themes pending).**
+- [ ] Zero console errors or warnings in a production build — **OPEN (live
+      packaged DevTools verification pending).** F20 (`MailWorkspace`
+      `setState`-during-render on `Separator`) is fixed and regression-tested in
+      `MailWorkspace.test.tsx`.
+- [x] No test in the suite that cannot fail — all four vacuous tests (F21)
+      replaced or removed (`priority.test.ts`, two tests in `MailWorkspace.test.tsx`,
+      and the `expect(true).toBe(true)` stub in `focus.retry.test.tsx`).
+- [x] No unused dependency or dead source file remains — removed unused
+      `tailwindcss` and `@tailwindcss/vite`, moved `vite`/`typescript`/`@vitejs/plugin-react`
+      to `devDependencies` (`npm audit`: 0 vulnerabilities), deleted obsolete
+      `frontend/DESIGN.md`, empty `features/email/`, `features/inbox/`,
+      `backend/app/api/`, and 4 unused backend constants (`PROMPT_VERSION`,
+      `BACKFILL_CURSOR_FIELDS`, `SYSTEM_LABELS`, `WORKER_CONCURRENCY`).
+- [x] No broken asset reference — broken `/icon-192.png` (F10) removed from
+      `frontend/index.html`.
+- [x] Every navigation item reaches a real, working view — verified in
+      `IconRail.test.tsx` and `tests/app.test.tsx`.
+- [x] All keyboard shortcuts documented and discoverable in-product — `Ctrl+K`,
+      `Ctrl+1..6`, list/rail arrows, `Home`/`End`, `Enter`/`Space`, `Esc`, and `?`
+      documented in `ShortcutsDialog` and discoverable via `?` and the header
+      Keyboard Shortcuts button (`tests/app.test.tsx`).
+- [x] Full existing suite still passes, and the four vacuous tests are gone —
+      verified 2026-12-02: **64 Rust, 414 backend, 24 tools (0 skipped), 398
+      frontend across 33/33 files — 900 passed, 0 failed, 0 skipped**.
 
 ---
 

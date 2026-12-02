@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.is_excluded
 source: backend/app/mail/eligibility.py
-line: 189
+line: 182
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `is_excluded` in `backend/app/mail/eligibility.py`.
 
 ## Location
 
-`backend/app/mail/eligibility.py:189`
+`backend/app/mail/eligibility.py:182`
 
 ## Signature
 

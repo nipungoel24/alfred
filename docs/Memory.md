@@ -1,8 +1,8 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-11-18, Gate 1 criterion 13 closed and findings 1-5 and 7
-cleared (see CLOSING THE BACKLOG 2026-11-18)
+Last updated: 2026-12-02, worktree merged to `main`, repo standards + CI added,
+and Gate 3 automated/accessibility/design-system work landed (12/15 PASS; 900 tests)
 
 ---
 
@@ -10,15 +10,14 @@ cleared (see CLOSING THE BACKLOG 2026-11-18)
 
 | Field | Value |
 | --- | --- |
-| Current phase | **2 — First run and local AI setup (implemented)**; a Gate 1 regression was reopened and closed on 2026-11-06 |
+| Current phase | **3 — UX, design system, accessibility (in progress: 12/15 PASS)** |
+| Gate 3 | **12/15 PASS** — 3 live visual/runtime QA criteria remain (recorded keyboard pass, 900px overflow visual check in both themes, live production console check) |
 | Gate 2 | **12/14 PASS** (with 2 documented qualifications / external constraints) — see `docs/Phases.md` §Gate 2 |
-| Gate 2 gap | 2 criteria remain: 1 architectural local API conflict (size of unpulled model), 1 live unverified (system browser OAuth requires interactive Google credentials) |
-| Gate 1 | **PASS**, 15/16 — criterion 13 still **unresolved**; criterion 3 ("zero console windows") was found unsupported by the code on 2026-11-06, fixed, and re-verified |
-| Phase 1 | closed |
-| Visual QA | deferred to **Phase 3 / Gate 3**; backlog in `docs/VISUAL-QA-PHASE1.md` |
-| Branch | `fix/startup-reliability`, cut from `main` |
-| Repository layout | consolidated 2026-11-06: `main` fast-forwarded to `489e0a1`; `feature/mail-workspace-productization-20260907`, `backup/pre-github-sync-20260907`, `archive/legacy-streamlit-20260118` and `sync/current-alfred-20260907` deleted. Every one was an ancestor of `489e0a1`, so no commit was lost. |
-| Next gate | **Gate 3** (UX, design system, accessibility) |
+| Gate 1 | **16/16 PASS** — criterion 13 closed 2026-11-18 and merged to `main` on 2026-12-02 |
+| Visual QA | open backlog for Gate 3 in `docs/VISUAL-QA-PHASE1.md` |
+| Branch | `main` (sole long-lived branch; `fix/startup-reliability` merged and removed) |
+| CI | `.github/workflows/ci.yml` added 2026-12-02 (backend, frontend, tools, Rust/Tauri on `windows-latest`) |
+| Next milestone | Complete the 3 live visual/runtime Gate 3 QA checks, then proceed to **Gate 4** (Performance) |
 
 ### Branch history note
 
@@ -370,6 +369,43 @@ direction is covered there and on the real install.
 root cause behind both the fixture hole and the migration misplacement. The
 guard and the contract test contain it; making the binding lazy would remove it,
 and that is a refactor across the whole app — not attempted here.
+
+## GATE 3 ENGINEERING & REPO STANDARDS (2026-12-02)
+
+### Worktree consolidation & repository standards (`286de24`, `ebd059a`)
+
+- Committed and fast-forward merged the staged 2026-11-18 worktree (`fix/startup-reliability`) into `main` and removed the stale worktree and branch.
+- Added `.github/workflows/ci.yml` running backend pytest, frontend lint/test/build/zero-sourcemap check, tools pytest, and Rust `cargo fmt --check` / `cargo clippy --all-targets -- -D warnings` / `cargo test` on `windows-latest`.
+- Added `.editorconfig` and `CONTRIBUTING.md`; updated `.gitignore` and `README.md`.
+- Untracked root `alfred-backend-x86_64-pc-windows-msvc.spec` and updated `backend/build_sidecar.py` to emit `.spec` files into `build/` (`--specpath`).
+- Applied ADR-006 Phase 3 items: added `LEGACY — DO NOT USE` headers to all 12 legacy Streamlit prototype files and created `src/README.md`.
+
+### Gate 3 dead code, F20, F21, dependencies (`79deda8`)
+
+- **F20 fixed:** `MailWorkspace.tsx::handleToggleIntel` called `group.setLayout()` inside `setIntelVisible`'s updater callback, triggering React's `Cannot update a component (Separator) while rendering a different component (MailWorkspace)` warning. Moved `group.setLayout()` out of the state updater and added a console-error regression assertion in `MailWorkspace.test.tsx`.
+- **F21 fixed:** Replaced/removed all four vacuous frontend tests (`tests/priority.test.ts`, two tests in `MailWorkspace.test.tsx`, and the `expect(true).toBe(true)` stub in `focus.retry.test.tsx`).
+- Removed unused `tailwindcss` and `@tailwindcss/vite`, moved `@vitejs/plugin-react`, `typescript`, and `vite` to `devDependencies`, and ran `npm audit fix` — **`npm audit` now reports 0 vulnerabilities** (down from 19).
+- Deleted obsolete `frontend/DESIGN.md`, empty `features/email/`, `features/inbox/`, `backend/app/api/`, and 4 unused backend constants (`PROMPT_VERSION`, `BACKFILL_CURSOR_FIELDS`, `SYSTEM_LABELS`, `WORKER_CONCURRENCY`).
+
+### Gate 3 accessibility, keyboard navigation & design tokens (`581b908`, `cfe3d52`)
+
+- **Single `<h1>` per page:** Demoted inner page headings on Overview, Tasks, Deadlines, Accounts, and Settings from `<h1>` to `<h2>` so `WorkspaceHeader` owns the single `<h1>` on every view. *Rule 1.4 test update note:* five standalone page tests (`AccountsPage.states.test.tsx`, `OverviewPage.error.test.tsx`, `SettingsPage.error.test.tsx`, `SettingsPage.states.test.tsx`, `TasksPage.error.test.tsx`) previously asserted `level: 1` in isolation without `WorkspaceHeader`, masking the duplicate `<h1>` bug recorded in UI-10; those assertions now expect `level: 2` / zero `<h1>`, and `tests/app.test.tsx` asserts `getAllByRole('heading', { level: 1 }).toHaveLength(1)` across all 6 views.
+- **Keyboard-navigable message list:** Upgraded `MessageList`/`MessageRow` from `role="button"` with per-row `tabIndex={0}` to WAI-ARIA `role="listbox"` / `role="option"` with `aria-selected`, single-tab-stop roving tabindex, and `ArrowDown`/`ArrowUp`/`Home`/`End` navigation (`MailWorkspace.focus.test.tsx` updated from `closest('[role="button"]')` to `closest('[role="option"]')` plus new roving-tabindex arrow tests).
+- **Discoverable shortcuts:** Added `Ctrl+1..6` top-level view shortcuts and an accessible, focus-trapped `ShortcutsDialog` triggered by `?` or the header Keyboard Shortcuts button (`tests/app.test.tsx`).
+- **Design tokens & motion:** Replaced all 9 `color: var(--text-faint)` text usages with `var(--text-muted)`, removed `.status-dot.online`'s infinite `soft-pulse` animation and dead `drift-a/b/c`/`soft-pulse` keyframes from `motion.css`, removed 4 raw `#f28b82` hex fallbacks, aligned `.section-label` to `--text-2xs` / `0.04em`, and added regression guards in `styles.test.ts` (34/34 passing).
+
+### Verification — 2026-12-02 (after full canonical release build)
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Rust | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` | **64 passed**, 0 warnings |
+| Backend | `py -3.12 -m pytest backend/app backend/tests -q` | **414 passed** |
+| Tools | `py -3.12 -m pytest tools -q` | **24 passed, 0 skipped** |
+| Frontend | `npm --prefix frontend run lint`, `test`, `build` | **398 passed / 33 files**, 0 lint warnings, 0 source maps (`406.81 kB` JS / `123.61 kB` gzip, `64.61 kB` CSS / `10.98 kB` gzip) |
+| Dependencies | `npm --prefix frontend audit` | **0 vulnerabilities** |
+| Release build | `powershell -File tools/release/build_release.ps1` | exit 0, `Alfred_0.1.0_x64-setup.exe` (27.1 MB), freshness OK, secret scan **PASS** |
+
+**Total: 900 passed, 0 failed, 0 skipped.** Three live visual/runtime Gate 3 criteria remain explicitly open (recorded keyboard pass, 900px overflow check in both themes, live production console check).
 
 ## CLOSING THE BACKLOG 2026-11-18
 

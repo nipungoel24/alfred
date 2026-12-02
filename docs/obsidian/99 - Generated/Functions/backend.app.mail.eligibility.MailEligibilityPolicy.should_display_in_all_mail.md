@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.should_display_in_all_mail
 source: backend/app/mail/eligibility.py
-line: 204
+line: 197
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ All Mail = received inbox, archived received, and sent messages.
 
 ## Location
 
-`backend/app/mail/eligibility.py:204`
+`backend/app/mail/eligibility.py:197`
 
 ## Signature
 

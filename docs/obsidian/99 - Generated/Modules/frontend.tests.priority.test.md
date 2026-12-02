@@ -20,3 +20,4 @@ tags: [module, frontend]
 ## Imports
 
 - `vitest` â† describe, expect, it
+- `../src/api/emails` â† TASK_PRIORITIES

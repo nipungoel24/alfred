@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.get_emails
 source: backend/app/main.py
-line: 1116
+line: 1115
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Purpose inferred from usage: `get_emails` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:1116`
+`backend/app/main.py:1115`
 
 ## Parameters
 

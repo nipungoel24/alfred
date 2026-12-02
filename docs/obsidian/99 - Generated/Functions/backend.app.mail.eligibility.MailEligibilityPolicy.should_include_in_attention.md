@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.should_include_in_attention
 source: backend/app/mail/eligibility.py
-line: 242
+line: 235
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Important/Needs-Reply attention projections require active inbox.
 
 ## Location
 
-`backend/app/mail/eligibility.py:242`
+`backend/app/mail/eligibility.py:235`
 
 ## Signature
 

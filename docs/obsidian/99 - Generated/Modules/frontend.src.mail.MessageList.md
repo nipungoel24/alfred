@@ -19,7 +19,7 @@ tags: [module, frontend]
 
 ## Imports
 
-- `react` â† useRef
+- `react` â† useCallback, useEffect, useRef, useState
 - `@tanstack/react-virtual` â† useVirtualizer
 - `lucide-react` â† MailOpen
 - `../api/emails` â† Email, MailCategory

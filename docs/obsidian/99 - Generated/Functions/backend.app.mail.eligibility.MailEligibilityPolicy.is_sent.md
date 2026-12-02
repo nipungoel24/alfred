@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.is_sent
 source: backend/app/mail/eligibility.py
-line: 193
+line: 186
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Sent-only message (SENT label, no INBOX).
 
 ## Location
 
-`backend/app/mail/eligibility.py:193`
+`backend/app/mail/eligibility.py:186`
 
 ## Signature
 

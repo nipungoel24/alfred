@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.service.AIService
 qualified_name: backend.app.ai.service.AIService.preload
 source: backend/app/ai/service.py
-line: 120
+line: 118
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Preload model into VRAM/RAM during startup.
 
 ## Location
 
-`backend/app/ai/service.py:120`
+`backend/app/ai/service.py:118`
 
 ## Signature
 

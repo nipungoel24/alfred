@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.MailboxState
 source: backend/app/mail/eligibility.py
-line: 49
+line: 42
 status: active
 tags: [gmail, class]
 ---
@@ -21,7 +21,7 @@ Where a message currently lives in Gmail, derived from its label IDs.
 
 ## Location
 
-`backend/app/mail/eligibility.py:49`
+`backend/app/mail/eligibility.py:42`
 
 ## Bases
 

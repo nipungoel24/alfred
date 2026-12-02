@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.gmail_callback
 source: backend/app/main.py
-line: 755
+line: 754
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Purpose inferred from usage: `gmail_callback` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:755`
+`backend/app/main.py:754`
 
 ## Parameters
 

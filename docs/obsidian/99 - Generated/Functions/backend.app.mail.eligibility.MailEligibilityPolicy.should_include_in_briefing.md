@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.should_include_in_briefing
 source: backend/app/mail/eligibility.py
-line: 220
+line: 213
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Default briefing candidates: active inbox, not spam/trash/draft/
 
 ## Location
 
-`backend/app/mail/eligibility.py:220`
+`backend/app/mail/eligibility.py:213`
 
 ## Signature
 

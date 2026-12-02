@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.status_payload
 source: backend/app/mail/backfill.py
-line: 93
+line: 83
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Observer-facing backfill status (no tokens, no secrets).
 
 ## Location
 
-`backend/app/mail/backfill.py:93`
+`backend/app/mail/backfill.py:83`
 
 ## Signature
 

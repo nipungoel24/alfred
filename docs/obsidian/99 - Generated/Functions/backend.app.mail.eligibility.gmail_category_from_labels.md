@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.gmail_category_from_labels
 source: backend/app/mail/eligibility.py
-line: 108
+line: 101
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Map Gmail CATEGORY_* labels onto the Alfred UI category.
 
 ## Location
 
-`backend/app/mail/eligibility.py:108`
+`backend/app/mail/eligibility.py:101`
 
 ## Signature
 

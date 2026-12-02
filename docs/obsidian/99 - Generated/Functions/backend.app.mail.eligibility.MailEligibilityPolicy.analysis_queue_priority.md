@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.analysis_queue_priority
 source: backend/app/mail/eligibility.py
-line: 259
+line: 252
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Processing order for the background analysis queue.
 
 ## Location
 
-`backend/app/mail/eligibility.py:259`
+`backend/app/mail/eligibility.py:252`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._mark_backfill_failure
 source: backend/app/main.py
-line: 229
+line: 228
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `_mark_backfill_failure` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:229`
+`backend/app/main.py:228`
 
 ## Signature
 

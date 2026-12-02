@@ -27,6 +27,10 @@ React component declared in `frontend/src/mail/MessageList.tsx`.
 export function MessageList(
 ```
 
+## Calls
+
+- `findOption`
+
 ## Related
 
 - [[frontend.src.mail.MessageList|MessageList]] (module)

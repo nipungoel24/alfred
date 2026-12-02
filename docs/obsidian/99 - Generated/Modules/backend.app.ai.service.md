@@ -48,6 +48,5 @@ tags: [module, backend]
 
 - `ANALYSIS_PROMPT`
 - `MAX_BODY_CHARS`
-- `PROMPT_VERSION`
 - `_BRIEFING_META_LANGUAGE`
 - `_ISO_TIMESTAMP`

@@ -67,4 +67,3 @@ tags: [module, backend]
 - `LABEL_TRASH`
 - `LABEL_UNREAD`
 - `LAZY_CATEGORIES`
-- `SYSTEM_LABELS`

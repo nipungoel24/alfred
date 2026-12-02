@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.PipelineEligibility
 source: backend/app/mail/eligibility.py
-line: 60
+line: 53
 status: active
 tags: [gmail, class]
 ---
@@ -21,7 +21,7 @@ Whether a message should affect Alfred's current attention.
 
 ## Location
 
-`backend/app/mail/eligibility.py:60`
+`backend/app/mail/eligibility.py:53`
 
 ## Bases
 

@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.record_failure
 source: backend/app/mail/backfill.py
-line: 88
+line: 78
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `record_failure` in `backend/app/mail/backfill.py`.
 
 ## Location
 
-`backend/app/mail/backfill.py:88`
+`backend/app/mail/backfill.py:78`
 
 ## Signature
 

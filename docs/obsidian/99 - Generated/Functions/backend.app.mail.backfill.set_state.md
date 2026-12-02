@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.set_state
 source: backend/app/mail/backfill.py
-line: 68
+line: 58
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `set_state` in `backend/app/mail/backfill.py`.
 
 ## Location
 
-`backend/app/mail/backfill.py:68`
+`backend/app/mail/backfill.py:58`
 
 ## Signature
 

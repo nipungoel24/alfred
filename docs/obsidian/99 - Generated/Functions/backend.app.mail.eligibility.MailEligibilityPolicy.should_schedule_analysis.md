@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.should_schedule_analysis
 source: backend/app/mail/eligibility.py
-line: 279
+line: 272
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Whether a message should be enqueued for background analysis.
 
 ## Location
 
-`backend/app/mail/eligibility.py:279`
+`backend/app/mail/eligibility.py:272`
 
 ## Signature
 

@@ -3,13 +3,13 @@ type: test
 generated: true
 language: typescript
 layer: frontend
-qualified_name: frontend.src.features.overview.OverviewPage.error.test.keeps an h1 so the page is never unlabelled
+qualified_name: frontend.src.features.overview.OverviewPage.error.test.keeps a page heading so the page is never unlabelled
 source: frontend/src/features/overview/OverviewPage.error.test.tsx
 status: active
 tags: [test, frontend]
 ---
 
-# keeps an h1 so the page is never unlabelled
+# keeps a page heading so the page is never unlabelled
 
 > Auto-generated from source code. Do not manually edit this file; update source code or generator instead.
 

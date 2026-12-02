@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy
 source: backend/app/mail/eligibility.py
-line: 145
+line: 138
 status: active
 tags: [gmail, class]
 ---
@@ -21,7 +21,7 @@ One policy module for mailbox state, category, and pipeline rules.
 
 ## Location
 
-`backend/app/mail/eligibility.py:145`
+`backend/app/mail/eligibility.py:138`
 
 ## Side Effects
 

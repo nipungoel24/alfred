@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.pipeline_eligibility
 source: backend/app/mail/eligibility.py
-line: 168
+line: 161
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ ACTIVE / DEFERRED / EXCLUDED for the intelligence pipeline.
 
 ## Location
 
-`backend/app/mail/eligibility.py:168`
+`backend/app/mail/eligibility.py:161`
 
 ## Signature
 

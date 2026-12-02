@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.mailbox_state
 source: backend/app/mail/eligibility.py
-line: 151
+line: 144
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `mailbox_state` in `backend/app/mail/eligibility.py
 
 ## Location
 
-`backend/app/mail/eligibility.py:151`
+`backend/app/mail/eligibility.py:144`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.is_archived
 source: backend/app/mail/eligibility.py
-line: 199
+line: 192
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Archived received message (no INBOX, not sent/spam/trash/draft).
 
 ## Location
 
-`backend/app/mail/eligibility.py:199`
+`backend/app/mail/eligibility.py:192`
 
 ## Signature
 

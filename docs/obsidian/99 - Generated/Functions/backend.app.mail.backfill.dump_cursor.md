@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.dump_cursor
 source: backend/app/mail/backfill.py
-line: 64
+line: 54
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `dump_cursor` in `backend/app/mail/backfill.py`.
 
 ## Location
 
-`backend/app/mail/backfill.py:64`
+`backend/app/mail/backfill.py:54`
 
 ## Signature
 

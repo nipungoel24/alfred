@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.normalize_cursor
 source: backend/app/mail/backfill.py
-line: 35
+line: 25
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Parse a sync cursor and normalize its backfill block.
 
 ## Location
 
-`backend/app/mail/backfill.py:35`
+`backend/app/mail/backfill.py:25`
 
 ## Signature
 

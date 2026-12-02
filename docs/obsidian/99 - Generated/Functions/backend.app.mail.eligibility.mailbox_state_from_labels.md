@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.mailbox_state_from_labels
 source: backend/app/mail/eligibility.py
-line: 122
+line: 115
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Derive the explicit mailbox state from Gmail label IDs.
 
 ## Location
 
-`backend/app/mail/eligibility.py:122`
+`backend/app/mail/eligibility.py:115`
 
 ## Signature
 

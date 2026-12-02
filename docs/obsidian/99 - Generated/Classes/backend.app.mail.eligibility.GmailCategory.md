@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility
 qualified_name: backend.app.mail.eligibility.GmailCategory
 source: backend/app/mail/eligibility.py
-line: 67
+line: 60
 status: active
 tags: [gmail, class]
 ---
@@ -21,7 +21,7 @@ Gmail tab categories mapped onto Alfred's UI categories.
 
 ## Location
 
-`backend/app/mail/eligibility.py:67`
+`backend/app/mail/eligibility.py:60`
 
 ## Bases
 

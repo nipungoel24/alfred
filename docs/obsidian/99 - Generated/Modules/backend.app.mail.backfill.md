@@ -35,5 +35,4 @@ tags: [module, backend]
 
 ## Constants
 
-- `BACKFILL_CURSOR_FIELDS`
 - `VALID_STATES`

@@ -5451,6 +5451,21 @@
       "source": "frontend/src/components/ui/Settings.tsx"
     },
     {
+      "id": "frontend.src.components.ui.ShortcutsDialog.ShortcutEntry",
+      "type": "types",
+      "source": "frontend/src/components/ui/ShortcutsDialog.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.ShortcutsDialog.ShortcutsDialog",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/ShortcutsDialog.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.ShortcutsDialog.ShortcutsDialogProps",
+      "type": "types",
+      "source": "frontend/src/components/ui/ShortcutsDialog.tsx"
+    },
+    {
       "id": "frontend.src.components.ui.States.AiUnavailableState",
       "type": "functions",
       "source": "frontend/src/components/ui/States.tsx"

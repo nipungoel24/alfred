@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.briefing_get
 source: backend/app/main.py
-line: 1267
+line: 1266
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ Purpose inferred from usage: `briefing_get` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:1267`
+`backend/app/main.py:1266`

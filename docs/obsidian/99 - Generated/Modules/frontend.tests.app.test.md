@@ -23,4 +23,5 @@ tags: [module, frontend]
 - `@testing-library/react` â† render, screen, fireEvent, waitFor, cleanup, within
 - `@tanstack/react-query` â† QueryClient, QueryClientProvider
 - `../src/App` â† App
+- `../src/theme/ThemeProvider` â† ThemeProvider
 - `../src/api/emails` â† 

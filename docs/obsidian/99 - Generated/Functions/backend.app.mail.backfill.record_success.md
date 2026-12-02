@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.backfill
 qualified_name: backend.app.mail.backfill.record_success
 source: backend/app/mail/backfill.py
-line: 75
+line: 65
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Update counters after one successful bounded page.
 
 ## Location
 
-`backend/app/mail/backfill.py:75`
+`backend/app/mail/backfill.py:65`
 
 ## Signature
 

@@ -3,13 +3,13 @@ type: test
 generated: true
 language: typescript
 layer: frontend
-qualified_name: frontend.src.mail.MailWorkspace.test.intelligence panel can be collapsed and restored
+qualified_name: frontend.src.mail.MailWorkspace.test.restores a saved collapsed intelligence layout from localStorage on mount
 source: frontend/src/mail/MailWorkspace.test.tsx
 status: active
 tags: [test, frontend]
 ---
 
-# intelligence panel can be collapsed and restored
+# restores a saved collapsed intelligence layout from localStorage on mount
 
 > Auto-generated from source code. Do not manually edit this file; update source code or generator instead.
 

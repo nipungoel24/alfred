@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.eligibility.MailEligibilityPolicy
 qualified_name: backend.app.mail.eligibility.MailEligibilityPolicy.should_display_in_inbox
 source: backend/app/mail/eligibility.py
-line: 161
+line: 154
 status: active
 tags: [gmail, function]
 ---
@@ -21,7 +21,7 @@ Alfred's current Inbox shows active Gmail Inbox messages only.
 
 ## Location
 
-`backend/app/mail/eligibility.py:161`
+`backend/app/mail/eligibility.py:154`
 
 ## Signature
 

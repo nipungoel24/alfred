@@ -31,6 +31,7 @@ tags: [module, frontend]
 - `./features/accounts/AccountsPage` â† AccountsPage
 - `./features/settings/SettingsPage` â† SettingsPage
 - `./components/ui/AnalysisProgress` â† AnalysisProgress
+- `./components/ui/ShortcutsDialog` â† ShortcutsDialog
 - `./api/emails` â† fetchAccounts, fetchEmailCounts, fetchHealth, syncAccount, MailFilter, MailScope
 - `./lib/focus` â† FocusIntentContext, focusTarget, isAttached
 - `./lib/focus` â† FocusTarget
