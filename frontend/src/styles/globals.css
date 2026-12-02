@@ -3261,6 +3261,7 @@ input:focus-visible,
 
   .rail-item {
     grid-template-columns: 16px;
+    width: 36px;
     justify-content: center;
     padding: 0;
   }
