@@ -1,16 +1,29 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { IconRail } from './layout/IconRail';
 import type { AppPage } from './layout/IconRail';
 import { WorkspaceHeader } from './layout/WorkspaceHeader';
 import { MailWorkspace } from './mail/MailWorkspace';
-import { OverviewPage } from './features/overview/OverviewPage';
-import { TasksPage } from './features/tasks/TasksPage';
-import { DeadlinesPage } from './features/deadlines/DeadlinesPage';
-import { AccountsPage } from './features/accounts/AccountsPage';
-import { SettingsPage } from './features/settings/SettingsPage';
 import { AnalysisProgress } from './components/ui/AnalysisProgress';
-import { ShortcutsDialog } from './components/ui/ShortcutsDialog';
+
+const OverviewPage = lazy(() =>
+  import('./features/overview/OverviewPage').then(m => ({ default: m.OverviewPage }))
+);
+const TasksPage = lazy(() =>
+  import('./features/tasks/TasksPage').then(m => ({ default: m.TasksPage }))
+);
+const DeadlinesPage = lazy(() =>
+  import('./features/deadlines/DeadlinesPage').then(m => ({ default: m.DeadlinesPage }))
+);
+const AccountsPage = lazy(() =>
+  import('./features/accounts/AccountsPage').then(m => ({ default: m.AccountsPage }))
+);
+const SettingsPage = lazy(() =>
+  import('./features/settings/SettingsPage').then(m => ({ default: m.SettingsPage }))
+);
+const ShortcutsDialog = lazy(() =>
+  import('./components/ui/ShortcutsDialog').then(m => ({ default: m.ShortcutsDialog }))
+);
 import {
   accounts as fetchAccounts,
   emailCounts as fetchEmailCounts,
@@ -290,51 +303,57 @@ export default function App() {
       />
 
       <main className="workspace-content" id="main-content" tabIndex={-1} ref={mainRef}>
-        {page === 'overview' && (
-          <OverviewPage
-            onNavigate={handleNavigateFromContent}
-            onOpenEmail={handleOpenEmail}
-          />
-        )}
-        {page === 'mail' && (
-          <MailWorkspace
-            searchQuery={searchQuery}
-            onClearSearch={() => setSearchQuery('')}
-            onSearchChange={handleSearchChange}
-            openEmailId={openEmailId}
-            onConsumeOpenEmail={() => setOpenEmailId(null)}
-            syncState={{
-              syncing: syncMutation.isPending,
-              lastSyncByAccount,
-            }}
-            syncReport={syncReport}
-            onDismissSyncReport={() => setSyncReport(null)}
-            scopeOverride={mailScope}
-            filterOverride={mailFilter}
-            onScopeChange={handleNavigateMail}
-            onRequestSync={(accountId?: string) => {
-              // No account id (All accounts mode) => sync EVERY connected
-              // Gmail account in one aggregate operation. A specific id
-              // syncs only that account. The button disables while the
-              // aggregate is pending, so repeat clicks can't stack syncs.
-              if (syncMutation.isPending) return;
-              const targets = accountId
-                ? accountsList.filter(a => a.id === accountId)
-                : gmailAccounts;
-              if (targets.length === 0) return;
-              setSyncReport(null);
-              syncMutation.mutate(targets.map(t => t.id));
-            }}
-          />
-        )}
-        {page === 'tasks' && <TasksPage onOpenInMail={handleOpenEmail} />}
-        {page === 'deadlines' && <DeadlinesPage onOpenInMail={handleOpenEmail} />}
-        {page === 'accounts' && <AccountsPage />}
-        {page === 'settings' && <SettingsPage />}
+        <Suspense fallback={<div className="page-container" aria-busy="true" />}>
+          {page === 'overview' && (
+            <OverviewPage
+              onNavigate={handleNavigateFromContent}
+              onOpenEmail={handleOpenEmail}
+            />
+          )}
+          {page === 'mail' && (
+            <MailWorkspace
+              searchQuery={searchQuery}
+              onClearSearch={() => setSearchQuery('')}
+              onSearchChange={handleSearchChange}
+              openEmailId={openEmailId}
+              onConsumeOpenEmail={() => setOpenEmailId(null)}
+              syncState={{
+                syncing: syncMutation.isPending,
+                lastSyncByAccount,
+              }}
+              syncReport={syncReport}
+              onDismissSyncReport={() => setSyncReport(null)}
+              scopeOverride={mailScope}
+              filterOverride={mailFilter}
+              onScopeChange={handleNavigateMail}
+              onRequestSync={(accountId?: string) => {
+                // No account id (All accounts mode) => sync EVERY connected
+                // Gmail account in one aggregate operation. A specific id
+                // syncs only that account. The button disables while the
+                // aggregate is pending, so repeat clicks can't stack syncs.
+                if (syncMutation.isPending) return;
+                const targets = accountId
+                  ? accountsList.filter(a => a.id === accountId)
+                  : gmailAccounts;
+                if (targets.length === 0) return;
+                setSyncReport(null);
+                syncMutation.mutate(targets.map(t => t.id));
+              }}
+            />
+          )}
+          {page === 'tasks' && <TasksPage onOpenInMail={handleOpenEmail} />}
+          {page === 'deadlines' && <DeadlinesPage onOpenInMail={handleOpenEmail} />}
+          {page === 'accounts' && <AccountsPage />}
+          {page === 'settings' && <SettingsPage />}
+        </Suspense>
       </main>
 
       <AnalysisProgress />
-      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      {shortcutsOpen && (
+        <Suspense fallback={null}>
+          <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+        </Suspense>
+      )}
       </div>
     </FocusIntentContext.Provider>
   );

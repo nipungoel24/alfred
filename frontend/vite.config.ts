@@ -15,10 +15,37 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   define: {
     __ALFRED_BUILD__: JSON.stringify(frontendBuildId()),
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('/react-dom/') || id.includes('\\react-dom\\')) {
+            return 'vendor-react-dom';
+          }
+          if (
+            id.includes('/react/') ||
+            id.includes('\\react\\') ||
+            id.includes('/scheduler/') ||
+            id.includes('\\scheduler\\')
+          ) {
+            return 'vendor-react';
+          }
+          if (id.includes('@tanstack')) {
+            return 'vendor-tanstack';
+          }
+          if (id.includes('lucide-react') || id.includes('react-resizable-panels') || id.includes('linkify-it')) {
+            return 'vendor-ui';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

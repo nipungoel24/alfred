@@ -15,10 +15,12 @@ import { dirname, join } from 'node:path';
  */
 
 const STYLES_DIR = join(dirname(fileURLToPath(import.meta.url)));
-const SHEETS = ['reset.css', 'tokens.css', 'themes.css', 'surfaces.css', 'motion.css', 'globals.css'];
+const COMPONENT_SHEETS = ['shell.css', 'mail.css', 'pages.css', 'globals.css'];
+const SHEETS = ['reset.css', 'tokens.css', 'themes.css', 'surfaces.css', 'motion.css', ...COMPONENT_SHEETS];
 
 const raw = SHEETS.map((f) => readFileSync(join(STYLES_DIR, f), 'utf8'));
 const sheets = new Map(SHEETS.map((f, i) => [f, raw[i]]));
+const componentRaw = COMPONENT_SHEETS.map((f) => sheets.get(f)!).join('\n');
 /** All CSS with comments removed, so prose in a comment is never read as code. */
 const all = stripComments(raw.join('\n'));
 
@@ -161,7 +163,7 @@ describe('stylesheets: design tokens', () => {
 
   it('uses no shadow on the tokens the spec reserves for overlays only', () => {
     // --shadow-3 is the modal token, for SourceEmailPreview alone.
-    const users = sheets.get('globals.css')!;
+    const users = componentRaw;
     const blocks = [...stripComments(users).matchAll(/([^{}]+)\{([^{}]*)\}/g)];
     const shadow3 = blocks
       .filter(([, body]) => /box-shadow:[^;}]*--shadow-3/.test(body))
@@ -351,7 +353,7 @@ describe('stylesheets: no horizontal overflow introduced', () => {
       '.reader-subject', '.reader-field-value', '.reader-body',
       '.reader-attachment-text', '.intel-summary', '.intel-item',
     ];
-    const css = stripComments(sheets.get('globals.css')!);
+    const css = stripComments(componentRaw);
     for (const sel of mustWrap) {
       const rule = new RegExp(
         `\\${sel}\\s*\\{[^}]*overflow-wrap:\\s*(anywhere|break-word)`,
@@ -361,18 +363,18 @@ describe('stylesheets: no horizontal overflow introduced', () => {
   });
 
   it('never sets a fixed width on the reader document', () => {
-    const css = stripComments(sheets.get('globals.css')!);
+    const css = stripComments(componentRaw);
     expect(css).not.toMatch(/\.reader-(?:document|surface|scroll)\s*\{[^}]*\bwidth:\s*\d+px/);
   });
 
   it('caps the reading measure with a ch-based token', () => {
-    const css = stripComments(sheets.get('globals.css')!);
+    const css = stripComments(componentRaw);
     expect(css).toMatch(/\.reader-surface\s*\{[^}]*max-width:\s*68ch/);
   });
 });
 
 describe('stylesheets: settings and accounts', () => {
-  const css = () => stripComments(sheets.get('globals.css')!);
+  const css = () => stripComments(componentRaw);
 
   it('lets every account and settings text field shrink and wrap', () => {
     for (const sel of [
@@ -440,7 +442,7 @@ describe('stylesheets: settings and accounts', () => {
       'shortcuts-keys', 'shortcuts-key-wrap', 'shortcuts-kbd',
     ];
     const offenders: string[] = [];
-    for (const m of stripComments(sheets.get('globals.css')!).matchAll(
+    for (const m of stripComments(componentRaw).matchAll(
       /([^{}]+)\{([^{}]*)\}/g
     )) {
       const selectors = m[1].split(',').map((x) => x.trim());
@@ -471,7 +473,7 @@ describe('stylesheets: settings and accounts', () => {
   });
 
   it('has zero text usages of --text-faint and zero decorative pulse/drift animations', () => {
-    const all = stripComments(sheets.get('globals.css')!) + '\n' + stripComments(sheets.get('motion.css')!);
+    const all = stripComments(componentRaw) + '\n' + stripComments(sheets.get('motion.css')!);
     expect(all).not.toMatch(/color:\s*var\(--text-faint/);
     expect(all).not.toMatch(/soft-pulse|drift-a|drift-b|drift-c/);
     expect(all).not.toMatch(/var\(--[a-z-]+,\s*#[0-9a-fA-F]{3,8}\)/);

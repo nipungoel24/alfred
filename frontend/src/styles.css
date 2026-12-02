@@ -17,4 +17,7 @@
 @import './styles/motion.css';
 @import './styles/reset.css';
 @import './styles/surfaces.css';
+@import './styles/shell.css';
+@import './styles/mail.css';
+@import './styles/pages.css';
 @import './styles/globals.css';
