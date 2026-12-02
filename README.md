@@ -384,11 +384,17 @@ Rust/Tauri:
 ```powershell
 cd desktop\src-tauri
 cargo fmt --check
-cargo clippy
+cargo clippy --all-targets
 cargo test
 ```
 
-The repository currently does **not** enforce these gates through protected GitHub CI status checks, so contributors should run them locally before proposing changes.
+Tools & release contracts:
+
+```powershell
+python -m pytest tools -q
+```
+
+GitHub Actions CI (`.github/workflows/ci.yml`) runs these backend, frontend, tools, and Rust checks on pushes and pull requests targeting `main`. Contributors should still run them locally before proposing changes.
 
 ---
 

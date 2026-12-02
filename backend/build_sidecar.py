@@ -100,6 +100,7 @@ def main() -> int:
         "--noconfirm", "--onefile", "--noconsole",
         "--name", NAME,
         "--distpath", str(OUT),
+        "--specpath", str(ROOT / "build"),
         "--add-data", f"{staged_env};.",
         str(ROOT / "backend" / "sidecar.py"),
     ]

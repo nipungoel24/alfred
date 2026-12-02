@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Python 3.12)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+      - name: Run backend tests
+        run: python -m pytest backend/app backend/tests -q
+
+  frontend:
+    name: Frontend (React + TypeScript + Vite)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+      - name: Lint
+        run: npm --prefix frontend run lint
+      - name: Test
+        run: npm --prefix frontend test
+      - name: Production build
+        run: npm --prefix frontend run build
+      - name: Verify zero source maps in production bundle
+        shell: pwsh
+        run: |
+          $maps = Get-ChildItem frontend/dist -Recurse -Filter "*.map" -ErrorAction SilentlyContinue
+          if ($maps) {
+            Write-Error "Unexpected source maps found in frontend/dist: $($maps.FullName -join ', ')"
+            exit 1
+          }
+
+  tools:
+    name: Tools & Release Contracts
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: |
+          python -m pip install -r backend/requirements.txt
+          npm --prefix frontend ci
+      - name: Run tools tests
+        run: python -m pytest tools -q
+
+  rust:
+    name: Desktop Shell (Rust / Tauri)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+      - name: Build frontend assets for Tauri custom-protocol compilation
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+      - name: Stage test-only sidecar placeholder for Tauri build script
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path desktop/src-tauri/binaries | Out-Null
+          Set-Content -Path desktop/src-tauri/binaries/alfred-backend-x86_64-pc-windows-msvc.exe -Value "" -NoNewline
+      - name: Format check
+        working-directory: desktop/src-tauri
+        run: cargo fmt --check
+      - name: Clippy
+        working-directory: desktop/src-tauri
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Unit tests
+        working-directory: desktop/src-tauri
+        run: cargo test
