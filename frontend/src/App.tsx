@@ -10,6 +10,7 @@ import { DeadlinesPage } from './features/deadlines/DeadlinesPage';
 import { AccountsPage } from './features/accounts/AccountsPage';
 import { SettingsPage } from './features/settings/SettingsPage';
 import { AnalysisProgress } from './components/ui/AnalysisProgress';
+import { ShortcutsDialog } from './components/ui/ShortcutsDialog';
 import {
   accounts as fetchAccounts,
   emailCounts as fetchEmailCounts,
@@ -40,6 +41,7 @@ export interface SyncOutcome {
 export default function App() {
   const [page, setPage] = useState<AppPage>('mail');
   const [searchQuery, setSearchQuery] = useState('');
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [syncReport, setSyncReport] = useState<SyncOutcome[] | null>(null);
   // Navigation intent: open an EXACT email in the Mail workspace (from a
   // task/deadline/overview source preview). No routing framework — the
@@ -220,6 +222,42 @@ export default function App() {
     main.scrollIntoView?.({ block: 'start' });
   }, []);
 
+  // Global keyboard shortcuts: Ctrl+1..6 navigate between top-level views,
+  // and '?' opens the shortcuts dialog when not typing in an input.
+  useEffect(() => {
+    const PAGE_BY_DIGIT: Record<string, AppPage> = {
+      '1': 'overview',
+      '2': 'mail',
+      '3': 'tasks',
+      '4': 'deadlines',
+      '5': 'accounts',
+      '6': 'settings',
+    };
+    const isEditable = (el: EventTarget | null): boolean => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+        const target = PAGE_BY_DIGIT[e.key];
+        if (target) {
+          e.preventDefault();
+          setShortcutsOpen(false);
+          handleNavigate(target);
+          requestFocus('view');
+        }
+        return;
+      }
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditable(e.target)) {
+        e.preventDefault();
+        setShortcutsOpen(open => !open);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [handleNavigate, requestFocus]);
+
   return (
     <FocusIntentContext.Provider value={{ requestFocus, takeFocusIntent }}>
       <div className="app-shell">
@@ -248,6 +286,7 @@ export default function App() {
         accountEmail={gmailAccount?.email_address}
         onSync={syncAll.isPending ? undefined : handleSyncAll}
         syncing={syncAll.isPending}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
       />
 
       <main className="workspace-content" id="main-content" tabIndex={-1} ref={mainRef}>
@@ -295,6 +334,7 @@ export default function App() {
       </main>
 
       <AnalysisProgress />
+      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       </div>
     </FocusIntentContext.Provider>
   );

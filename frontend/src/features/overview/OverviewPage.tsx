@@ -70,7 +70,7 @@ export function OverviewPage({ onNavigate, onOpenEmail }: OverviewPageProps) {
       <div className="page-scroll">
         <div className="overview-inner">
           <header>
-            <h1 className="overview-greeting">Overview</h1>
+            <h2 className="overview-greeting">Overview</h2>
             <p className="overview-subline">Runtime information unavailable</p>
           </header>
           {/* Previously a failed briefing rendered as "0 messages" with empty
@@ -95,7 +95,7 @@ export function OverviewPage({ onNavigate, onOpenEmail }: OverviewPageProps) {
 
         {/* Editorial header */}
         <header className="reveal" style={{ ['--stagger' as string]: 0 }}>
-          <h1 className="overview-greeting">{greeting}</h1>
+          <h2 className="overview-greeting">{greeting}</h2>
           <p className="overview-subline">
             {inboxCount} messages in Inbox{allMailCount > inboxCount ? ` · ${allMailCount} in All Mail` : ''}
           </p>

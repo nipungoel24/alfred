@@ -125,7 +125,7 @@ describe('message activation moves focus into the reader', () => {
   it('keyboard activation focuses the reader subject heading', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
     rowButton.focus();
     expect(document.activeElement).toBe(rowButton);
 
@@ -140,7 +140,7 @@ describe('message activation moves focus into the reader', () => {
   it('consumes reader focus intent exactly once, so a later refetch cannot re-fire it', async () => {
     const { intent } = renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    fireEvent.keyDown(row.closest('[role="button"]') as HTMLElement, { key: 'Enter' });
+    fireEvent.keyDown(row.closest('[role="option"]') as HTMLElement, { key: 'Enter' });
 
     const subject = await screen.findByRole('heading', { level: 2, name: 'Q3 planning needed' });
     await waitFor(() => expect(document.activeElement).toBe(subject));
@@ -152,7 +152,7 @@ describe('message activation moves focus into the reader', () => {
   it('leaves focus on the row for a pointer click', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
     rowButton.focus();
 
     fireEvent.click(rowButton);
@@ -166,7 +166,7 @@ describe('message activation moves focus into the reader', () => {
   it('moves focus to the new subject when activating a second message', async () => {
     renderWorkspace();
     const first = await screen.findByText('Q3 planning needed');
-    fireEvent.keyDown(first.closest('[role="button"]') as HTMLElement, { key: 'Enter' });
+    fireEvent.keyDown(first.closest('[role="option"]') as HTMLElement, { key: 'Enter' });
     await waitFor(() =>
       expect(document.activeElement).toBe(
         screen.getByRole('heading', { level: 2, name: 'Q3 planning needed' })
@@ -174,7 +174,7 @@ describe('message activation moves focus into the reader', () => {
     );
 
     const second = await screen.findByText('Second message');
-    const secondRow = second.closest('[role="button"]') as HTMLElement;
+    const secondRow = second.closest('[role="option"]') as HTMLElement;
     secondRow.focus();
     fireEvent.keyDown(secondRow, { key: ' ' });
 
@@ -187,7 +187,7 @@ describe('message activation moves focus into the reader', () => {
   it('gives the subject a focus target without adding a tab stop', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    fireEvent.click(row.closest('[role="button"]') as HTMLElement);
+    fireEvent.click(row.closest('[role="option"]') as HTMLElement);
 
     // Scoped to the reader: the intelligence panel has its own level-2 heading.
     const subject = await screen.findByRole('heading', { level: 2, name: 'Q3 planning needed' });
@@ -201,7 +201,7 @@ describe('focus survives background activity', () => {
   it('an account poll that re-renders the list does not steal focus', async () => {
     const { rerender } = renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
     fireEvent.click(rowButton);
     await screen.findByRole('heading', { level: 2, name: 'Q3 planning needed' });
 
@@ -234,7 +234,7 @@ describe('focus survives background activity', () => {
   it('selecting the already-selected message does not move focus', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
     fireEvent.keyDown(rowButton, { key: 'Enter' });
     // Wait for the move to actually settle, otherwise the next focus() races it.
     await waitFor(() => expect(document.activeElement?.tagName).toBe('H2'));
@@ -249,11 +249,43 @@ describe('focus survives background activity', () => {
   });
 });
 
+describe('message list roving tabindex and arrow navigation', () => {
+  it('exposes exactly one tab stop across the listbox and navigates with Arrow/Home/End keys', async () => {
+    renderWorkspace();
+    const firstText = await screen.findByText('Q3 planning needed');
+    const secondText = await screen.findByText('Second message');
+    const firstOption = firstText.closest('[role="option"]') as HTMLElement;
+    const secondOption = secondText.closest('[role="option"]') as HTMLElement;
+
+    // Single tab stop across the entire listbox
+    const options = screen.getAllByRole('option');
+    const tabbable = options.filter(opt => opt.tabIndex === 0);
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]).toBe(firstOption);
+
+    firstOption.focus();
+    fireEvent.keyDown(firstOption, { key: 'ArrowDown' });
+    await waitFor(() => expect(document.activeElement).toBe(secondOption));
+    expect(secondOption.tabIndex).toBe(0);
+    expect(firstOption.tabIndex).toBe(-1);
+
+    fireEvent.keyDown(secondOption, { key: 'ArrowUp' });
+    await waitFor(() => expect(document.activeElement).toBe(firstOption));
+    expect(firstOption.tabIndex).toBe(0);
+
+    fireEvent.keyDown(firstOption, { key: 'End' });
+    await waitFor(() => expect(document.activeElement).toBe(secondOption));
+
+    fireEvent.keyDown(secondOption, { key: 'Home' });
+    await waitFor(() => expect(document.activeElement).toBe(firstOption));
+  });
+});
+
 describe('focus is never orphaned', () => {
   it('keyboard activation always lands on a real focus target', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
 
     rowButton.focus();
     fireEvent.keyDown(rowButton, { key: 'Enter' });
@@ -267,7 +299,7 @@ describe('focus is never orphaned', () => {
   it('a row is a real focus stop, so focus can always be placed on one', async () => {
     renderWorkspace();
     const row = await screen.findByText('Q3 planning needed');
-    const rowButton = row.closest('[role="button"]') as HTMLElement;
+    const rowButton = row.closest('[role="option"]') as HTMLElement;
     rowButton.focus();
     expect(document.activeElement).toBe(rowButton);
     expect(rowButton.tabIndex).toBe(0);

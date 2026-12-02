@@ -81,7 +81,7 @@ export function TasksPage({ onOpenInMail }: TasksPageProps) {
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       <div className="page-head">
         <div>
-          <h1 className="page-title">Tasks</h1>
+          <h2 className="page-title">Tasks</h2>
           <div className="page-subtitle">
             {isError ? 'Runtime information unavailable' : `${pendingTasks.length} pending · ${completedTasks.length} completed`}
           </div>

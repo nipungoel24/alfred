@@ -114,7 +114,7 @@ export function AccountsPage() {
     <div className="page-scroll">
       <div className="page-container">
         <div className="reveal">
-          <h1 className="page-title">Connected Accounts</h1>
+          <h2 className="page-title">Connected Accounts</h2>
           <p className="page-subtitle">
             Alfred reads your Gmail mailbox. Analysis stays on this device.
           </p>

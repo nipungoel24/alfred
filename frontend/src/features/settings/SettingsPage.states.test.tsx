@@ -74,16 +74,16 @@ describe('SettingsPage â€” sections', () => {
   it('groups every setting under a real heading', async () => {
     renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Settings' })).toBeInTheDocument();
     for (const name of ['Appearance', 'Local AI', 'Data', 'Privacy', 'About']) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     }
   });
 
-  it('has exactly one h1', async () => {
+  it('defers the single page h1 to WorkspaceHeader', async () => {
     renderPage();
     await waitFor(() => expect(screen.getByText('qwen3:8b-instruct')).toBeInTheDocument());
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.queryAllByRole('heading', { level: 1 })).toHaveLength(0);
   });
 
   it('shows only settings that really exist', async () => {

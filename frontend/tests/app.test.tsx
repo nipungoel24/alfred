@@ -3,6 +3,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from '../src/App';
+import { ThemeProvider } from '../src/theme/ThemeProvider';
 import * as api from '../src/api/emails';
 
 vi.mock('../src/api/emails', async (importOriginal) => {
@@ -308,4 +309,55 @@ describe('Alfred Frontend Application', () => {
     // "Second" appears in the account selector AND in the failure line.
     expect(screen.getAllByText(/Second/).length).toBeGreaterThanOrEqual(2);
   }, 15000);
+
+  it('renders exactly one h1 on every top-level page and supports Ctrl+1..6 shortcuts', async () => {
+    render(
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <App />
+        </QueryClientProvider>
+      </ThemeProvider>
+    );
+
+    const routes: [string, string][] = [
+      ['1', 'Overview'],
+      ['2', 'Mail'],
+      ['3', 'Tasks'],
+      ['4', 'Deadlines'],
+      ['5', 'Accounts'],
+      ['6', 'Settings'],
+    ];
+
+    for (const [digit, expectedTitle] of routes) {
+      fireEvent.keyDown(document, { key: digit, ctrlKey: true });
+      await waitFor(() => {
+        const h1s = screen.getAllByRole('heading', { level: 1 });
+        expect(h1s).toHaveLength(1);
+        expect(h1s[0]).toHaveTextContent(expectedTitle);
+      });
+    }
+  });
+
+  it('opens and closes the keyboard shortcuts dialog via ? and Escape', async () => {
+    render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+
+    expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).not.toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: '?' });
+    expect(await screen.findByRole('dialog', { name: 'Keyboard shortcuts' })).toBeInTheDocument();
+    expect(screen.getByText('Focus global search')).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).not.toBeInTheDocument();
+    });
+
+    // Also discoverable via the header button
+    fireEvent.click(screen.getByRole('button', { name: 'Keyboard shortcuts' }));
+    expect(await screen.findByRole('dialog', { name: 'Keyboard shortcuts' })).toBeInTheDocument();
+  });
 });

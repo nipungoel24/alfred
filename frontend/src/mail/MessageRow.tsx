@@ -16,15 +16,18 @@ interface MessageRowProps {
   email: Email;
   category: MailCategory;
   selected: boolean;
+  /** True for the single row that owns the listbox tab stop (roving tabindex). */
+  tabbable?: boolean;
   onSelect: (id: string) => void;
   /** Keyboard activation. Falls back to `onSelect` when not supplied. */
   onActivate?: (id: string) => void;
+  onFocusRow?: (id: string) => void;
   onToggleLater: (id: string) => void;
   laterIds: ReadonlySet<string>;
 }
 
 export const MessageRow = memo(function MessageRow({
-  email, category, selected, onSelect, onActivate, onToggleLater, laterIds,
+  email, category, selected, tabbable = true, onSelect, onActivate, onFocusRow, onToggleLater, laterIds,
 }: MessageRowProps) {
   const analysis = email.analysis;
   const unread = email.label_ids?.includes('UNREAD');
@@ -42,10 +45,12 @@ export const MessageRow = memo(function MessageRow({
   return (
     <div
       className={`message-row ${unread ? 'unread' : 'read'} ${selected ? 'selected' : ''}`}
-      role="button"
-      tabIndex={0}
-      aria-pressed={selected}
+      role="option"
+      data-row-id={email.id}
+      tabIndex={tabbable ? 0 : -1}
+      aria-selected={selected}
       aria-label={`${unread ? 'Unread' : 'Read'} email from ${email.sender_name || email.sender}: ${email.subject}`}
+      onFocus={() => onFocusRow?.(email.id)}
       onClick={() => onSelect(email.id)}
       onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') {

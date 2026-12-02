@@ -101,7 +101,7 @@ describe('SettingsPage â€” state distinction', () => {
 
     // Theme, Data, Privacy and About do not depend on this query. A
     // page-level error would hide working settings, which is its own bug.
-    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Settings' })).toBeInTheDocument();
     expect(screen.getByText('Appearance')).toBeInTheDocument();
     expect(screen.getByText('Local SQLite (AppData)')).toBeInTheDocument();
     expect(screen.getByText('Analysis')).toBeInTheDocument();

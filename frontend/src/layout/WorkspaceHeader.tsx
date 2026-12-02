@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Search, X, RefreshCw, Cpu } from 'lucide-react';
+import { Search, X, RefreshCw, Cpu, Keyboard } from 'lucide-react';
 import { aiStateMeta } from '../lib/aiState';
 
 export interface WorkspaceHeaderProps {
@@ -17,6 +17,7 @@ export interface WorkspaceHeaderProps {
   accountEmail?: string;
   onSync?: () => void;
   syncing?: boolean;
+  onOpenShortcuts?: () => void;
 }
 
 /** True on Windows/Linux, where the shortcut really is Ctrl. */
@@ -44,6 +45,7 @@ export function WorkspaceHeader({
   accountEmail,
   onSync,
   syncing,
+  onOpenShortcuts,
 }: WorkspaceHeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   // Where focus came from before the search took it, so Escape can hand it back
@@ -145,6 +147,18 @@ export function WorkspaceHeader({
           <Cpu size={13} aria-hidden="true" />
           <span className="status-chip-label">{ai.chip}</span>
         </span>
+
+        {onOpenShortcuts && (
+          <button
+            type="button"
+            className="btn btn-surface btn-sm"
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts (?)"
+            onClick={onOpenShortcuts}
+          >
+            <Keyboard size={13} aria-hidden="true" />
+          </button>
+        )}
 
         {accountEmail && (
           <span className="avatar-chip" title={accountEmail}>

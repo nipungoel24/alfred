@@ -104,7 +104,7 @@ describe('OverviewPage — state distinction', () => {
     renderPage();
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 2, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
     });
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -130,7 +130,7 @@ describe('OverviewPage — state distinction', () => {
 
     await waitFor(() => expect(api.briefing).toHaveBeenCalledTimes(2));
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 2, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
     });
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -145,12 +145,12 @@ describe('OverviewPage — state distinction', () => {
     expect(screen.getByText("Your briefing couldn't load")).toBeInTheDocument();
   });
 
-  it('keeps an h1 so the page is never unlabelled', async () => {
+  it('keeps a page heading so the page is never unlabelled', async () => {
     vi.mocked(api.briefing).mockRejectedValue(new Error('down'));
     renderPage();
     await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
 
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 
   it('exposes an assertive alert with a keyboard-reachable retry', async () => {

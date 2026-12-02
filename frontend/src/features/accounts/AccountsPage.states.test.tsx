@@ -286,12 +286,12 @@ describe('AccountsPage — connect failure', () => {
 });
 
 describe('AccountsPage — accessibility', () => {
-  it('has one h1 and a named main region', async () => {
+  it('renders a level-2 page heading (WorkspaceHeader owns the page h1)', async () => {
     fetchAccountsMock.mockResolvedValue([connected]);
     renderPage();
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Connected Accounts' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(await screen.findByRole('heading', { level: 2, name: 'Connected Accounts' })).toBeInTheDocument();
+    expect(screen.queryAllByRole('heading', { level: 1 })).toHaveLength(0);
   });
 
   it('exposes every action as a real button with an accessible name', async () => {

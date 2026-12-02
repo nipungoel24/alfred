@@ -33,7 +33,7 @@ export function SettingsPage() {
     <div className="page-scroll">
       <div className="page-container page-container-narrow">
         <div className="reveal">
-          <h1 className="page-title">Settings</h1>
+          <h2 className="page-title">Settings</h2>
           <p className="page-subtitle">Preferences and runtime information</p>
         </div>
 

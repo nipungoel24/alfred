@@ -128,7 +128,7 @@ describe('TasksPage — state distinction', () => {
     renderPage();
     await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Tasks' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Tasks' })).toBeInTheDocument();
   });
 
   it('exposes an assertive alert with a keyboard-reachable retry', async () => {

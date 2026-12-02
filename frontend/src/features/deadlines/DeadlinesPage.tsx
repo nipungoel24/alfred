@@ -27,7 +27,7 @@ export function DeadlinesPage({ onOpenInMail }: DeadlinesPageProps) {
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       <div className="page-head">
         <div>
-          <h1 className="page-title">Deadlines</h1>
+          <h2 className="page-title">Deadlines</h2>
           <div className="page-subtitle">
             {isError ? 'Runtime information unavailable' : `${brief?.deadlines?.length ?? 0} upcoming`}
           </div>
