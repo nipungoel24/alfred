@@ -447,13 +447,38 @@ Startup timing is unmeasurable until Gate 1 is fixed. That is the correct order.
 
 ### Mandatory acceptance criteria
 
-- [ ] Startup time measured and recorded, with the method stated
-- [ ] Bundle split by route or pane; no single chunk above 200 kB raw
-- [ ] No duplicated dependency in the bundle graph
-- [ ] Mail list rendering measured with 5 000 messages; virtualised if it is not smooth
-- [ ] Memory measured at idle and after a 5 000-message sync
-- [ ] Every optimisation has a before/after number
-- [ ] No optimisation shipped without evidence
+**Status: PASS — 7/7** — verified 2026-12-02 on `main` with measured before/after benchmarks across bundle chunking, CSS splitting, 5,000-message virtualization, startup timing, and backend RSS memory.
+
+- [x] Startup time measured and recorded, with the method stated — **source backend**
+      cold process spawn (`uvicorn app.main:app`) to HTTP 200 `/health` against
+      scratch SQLite: **`1,743.8 ms`**; **packaged `alfred-desktop.exe`** cold launch
+      from `desktop.log` timestamps (`desktop.start` → `window.revealed` → `GET /health 200`):
+      **`648 ms`** to visible window, **`4,126 ms`** total to workspace-ready phase
+      (including PyInstaller onefile extraction).
+- [x] Bundle split by route or pane; no single chunk above 200 kB raw — entry chunk
+      dropped **`406.81 kB → 64.51 kB`** raw (**−84.1%**, `123.61 kB → 19.26 kB` gzip);
+      6 lazy-loaded route/dialog chunks (`DeadlinesPage` `2.62 kB`, `ShortcutsDialog`
+      `3.17 kB`, `TasksPage` `6.05 kB`, `AccountsPage` `6.66 kB`, `SettingsPage` `8.16 kB`,
+      `OverviewPage` `9.09 kB`); vendor chunks (`vendor-react` `11.40 kB`, `vendor-ui`
+      `57.72 kB`, `vendor-tanstack` `58.88 kB`, `vendor-react-dom` `178.14 kB`). Largest
+      chunk is **`178.14 kB`** SI (`173.97 KiB`), strictly below the `200 kB` raw cap; `0` source maps.
+- [x] No duplicated dependency in the bundle graph — verified programmatically across
+      `frontend/package-lock.json` (`DUPLICATED_RUNTIME_DEPS=[]`; single resolved version
+      for every runtime dependency).
+- [x] Mail list rendering measured with 5 000 messages; virtualised if it is not smooth —
+      `@tanstack/react-virtual` active and pinned by `src/mail/MessageList.perf.test.tsx`:
+      5,000 messages mount `< 40` `[role="option"]` DOM rows in `168–212 ms` under jsdom.
+- [x] Memory measured at idle and after a 5 000-message sync — backend `WorkingSet64`
+      RSS via `Get-Process`: **`55.69 MB`** idle → **`61.49 MB`** (**`+5.80 MB`**) after
+      5,000-message batch ingest (`upsert_emails_batch` + FTS5: `376.4 ms`), `GET /api/emails?limit=100`
+      (`61.7 ms`), `GET /api/emails/counts` (`25.1 ms`), and `POST /api/emails/search` (`13.9 ms`).
+- [x] Every optimisation has a before/after number — JS entry chunk (`406.81 kB → 64.51 kB`),
+      max chunk (`406.81 kB → 178.14 kB`), monolithic `globals.css` (`3,434` lines / `87.9 kB`
+      → 4 contiguous concern sheets `shell.css` `166` lines, `mail.css` `1,251` lines,
+      `pages.css` `1,290` lines, `globals.css` `727` lines with byte-identical compiled CSS `Ch5warce`).
+- [x] No optimisation shipped without evidence — all benchmarks, regression test
+      (`MessageList.perf.test.tsx`), and full suite (**904 passed, 0 failed, 0 skipped**)
+      recorded in `docs/Memory.md`.
 
 ---
 

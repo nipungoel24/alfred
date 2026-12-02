@@ -516,7 +516,7 @@ function stripComments(css: string): string {
  * undefined token, or a rule stranded in a container query that matches
  * nothing, renders perfectly in a DOM test and does nothing on screen.
  */
-const STYLESHEETS = ['globals.css', 'tokens.css', 'themes.css', 'surfaces.css', 'motion.css', 'reset.css'];
+const STYLESHEETS = ['shell.css', 'mail.css', 'pages.css', 'globals.css', 'tokens.css', 'themes.css', 'surfaces.css', 'motion.css', 'reset.css'];
 const stylesDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'styles');
 
 function readAllCss(): string {

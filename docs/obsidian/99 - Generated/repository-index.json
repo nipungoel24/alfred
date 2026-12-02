@@ -732,6 +732,7 @@
     "frontend.src.mail.MailWorkspace.persistLaterIds",
     "frontend.src.mail.MailWorkspace.readLaterIds",
     "frontend.src.mail.MailWorkspace.test.renderWorkspace",
+    "frontend.src.mail.MessageList.perf.test.buildEmails",
     "frontend.src.mail.MessageReader.describeAttachments",
     "frontend.src.mail.MessageReader.formatSize",
     "frontend.src.mail.MessageReader.formatTimeLong",
@@ -775,7 +776,7 @@
   "languages": {
     "python": 56,
     "rust": 1,
-    "typescript": 70
+    "typescript": 71
   },
   "methods": [
     "backend.app.ai.ollama_client.InferenceMetrics.__init__",
@@ -1297,6 +1298,7 @@
     "frontend.src.mail.MailWorkspace.focus.test",
     "frontend.src.mail.MailWorkspace.test",
     "frontend.src.mail.MessageList",
+    "frontend.src.mail.MessageList.perf.test",
     "frontend.src.mail.MessageReader",
     "frontend.src.mail.MessageReader.test",
     "frontend.src.mail.MessageRow",
@@ -2000,6 +2002,7 @@
     "frontend.src.mail.MailWorkspace.test.sync in All-accounts mode requests a sync-all (undefined account)",
     "frontend.src.mail.MailWorkspace.test.toggling Later persists across interactions",
     "frontend.src.mail.MailWorkspace.test.uses the structured search endpoint when the query has operators",
+    "frontend.src.mail.MessageList.perf.test.mounts only a bounded virtualized slice of DOM rows for 5,000 messages",
     "frontend.src.mail.MessageReader.test.acknowledges a copy and does not leave the state stuck",
     "frontend.src.mail.MessageReader.test.caps the reading measure at 68ch",
     "frontend.src.mail.MessageReader.test.contains no off-scale spacing values",

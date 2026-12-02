@@ -5986,6 +5986,11 @@
       "source": "frontend/src/mail/MessageList.tsx"
     },
     {
+      "id": "frontend.src.mail.MessageList.perf.test.buildEmails",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageList.perf.test.tsx"
+    },
+    {
       "id": "frontend.src.mail.MessageReader.AttachmentInfo",
       "type": "types",
       "source": "frontend/src/mail/MessageReader.tsx"

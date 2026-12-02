@@ -9,6 +9,7 @@ function buildEmails(count: number): Email[] {
     id: `msg_${i}`,
     sender: `sender${i}@example.com`,
     sender_name: `Sender ${i}`,
+    recipients: ['user@example.com'],
     subject: `Quarterly update #${i}`,
     body: `Body text for message number ${i} discussing project milestones.`,
     received_at: new Date(base - i * 60_000).toISOString(),

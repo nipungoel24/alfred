@@ -1,8 +1,8 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-12-02, worktree merged to `main`, repo standards + CI added,
-and Gate 3 automated/accessibility/design-system work landed (12/15 PASS; 900 tests)
+Last updated: 2026-12-02, Gate 3 closed (15/15 PASS) and Gate 4 closed (7/7 PASS)
+with 904 passing tests and canonical NSIS release build verified
 
 ---
 
@@ -10,14 +10,14 @@ and Gate 3 automated/accessibility/design-system work landed (12/15 PASS; 900 te
 
 | Field | Value |
 | --- | --- |
-| Current phase | **3 — UX, design system, accessibility (in progress: 12/15 PASS)** |
-| Gate 3 | **12/15 PASS** — 3 live visual/runtime QA criteria remain (recorded keyboard pass, 900px overflow visual check in both themes, live production console check) |
+| Current phase | **4 — Performance (PASS: 7/7)**; Gate 3 closed **15/15 PASS** |
+| Gate 4 | **7/7 PASS** — entry JS `406.81 kB → 64.51 kB`, max chunk `178.14 kB < 200 kB`, 0 dup deps, 4-sheet CSS split, 5,000-msg virtualization + startup & RSS measured |
+| Gate 3 | **15/15 PASS** — live production browser QA verified `0` console errors, `11/11` keyboard-only checks, and `0` horizontal overflow at `900x700` across all 6 pages in both Dark & Light themes |
 | Gate 2 | **12/14 PASS** (with 2 documented qualifications / external constraints) — see `docs/Phases.md` §Gate 2 |
 | Gate 1 | **16/16 PASS** — criterion 13 closed 2026-11-18 and merged to `main` on 2026-12-02 |
-| Visual QA | open backlog for Gate 3 in `docs/VISUAL-QA-PHASE1.md` |
 | Branch | `main` (sole long-lived branch; `fix/startup-reliability` merged and removed) |
-| CI | `.github/workflows/ci.yml` added 2026-12-02 (backend, frontend, tools, Rust/Tauri on `windows-latest`) |
-| Next milestone | Complete the 3 live visual/runtime Gate 3 QA checks, then proceed to **Gate 4** (Performance) |
+| CI | `.github/workflows/ci.yml` (backend, frontend, tools, Rust/Tauri on `windows-latest`) |
+| Next milestone | **Gate 5** (Security remaining hardening: `/docs` gating, bare `except` cleanup, uniform error envelope, OAuth credential rotation) |
 
 ### Branch history note
 
@@ -406,6 +406,40 @@ and that is a refactor across the whole app — not attempted here.
 | Release build | `powershell -File tools/release/build_release.ps1` | exit 0, `Alfred_0.1.0_x64-setup.exe` (27.1 MB), freshness OK, secret scan **PASS** |
 
 **Total: 900 passed, 0 failed, 0 skipped.** Three live visual/runtime Gate 3 criteria remain explicitly open (recorded keyboard pass, 900px overflow check in both themes, live production console check).
+
+## GATE 3 LIVE QA CLOSURE & GATE 4 PERFORMANCE (2026-12-02)
+
+### Gate 3 live production browser QA (`c6f633e` — 15/15 PASS)
+
+Executed against the built production bundle (`frontend/dist` via `vite preview` at `http://127.0.0.1:5173`) backed by an isolated scratch FastAPI backend (`127.0.0.1:8765`, seeded scratch SQLite DB, live user mailbox untouched):
+
+- **Console errors:** `0` across all 18 steps (note: browser HUD tracks console errors; non-error `console.warn` is not enumerated separately by the sandbox harness). One scratch `/api/briefing` request returned `504` when local Ollama `qwen3:4b` timed out after 120s; Alfred handled it cleanly with zero JS console errors.
+- **Recorded keyboard-only walkthrough (`1280x850` & `900x700`):** `11/11` PASS — `Tab`→`a.skip-link`→`Enter`→`#main-content`, `Ctrl+K`→`Escape`, `?`→`Escape`, `Ctrl+1..6` with `h1Count=1` on all 6 pages, and Mail `listbox` single `tabIndex=0` + `ArrowDown`/`ArrowUp` + `Enter` → reader `<h2>`.
+- **900px width overflow (`900x700`, Dark & Light themes):** `12/12` cells PASS (`900/900`, `0` overflowing elements, `scrolledHorizontally=false`) across `Overview`, `Mail` (message selected), `Tasks`, `Deadlines`, `Accounts`, and `Settings`.
+- **Visual micro-polish caught in 900px screenshot:** fixed collapsed `.rail-item` width (`width: 36px`) inside `@media (max-width: 1100px)` so the left active accent bar never crowds the icon.
+
+### Gate 4 performance (`f0a3131`, `5163960` — 7/7 PASS)
+
+| Metric | Before | After | Method |
+| --- | --- | --- | --- |
+| Entry JS chunk | `406.81 kB` raw / `123.61 kB` gzip | **`64.51 kB`** raw / **`19.26 kB`** gzip (**−84.1%**) | `vite build` |
+| Largest JS chunk | `406.81 kB` raw (1 monolith) | **`178.14 kB`** raw (`vendor-react-dom`, **< 200 kB**) | `vite build` + `manualChunks` + `React.lazy` |
+| Route / dialog chunks | 0 (eager) | 6 lazy chunks (`2.62–9.09 kB` raw) | `React.lazy` + `<Suspense>` in `App.tsx` |
+| Duplicated runtime deps | unchecked | **`0`** (`DUPLICATED_RUNTIME_DEPS=[]`) | `package-lock.json` inspection |
+| Component CSS | `globals.css`: `3,434` lines (`87.9 kB`) | 4 contiguous sheets (`shell` `166`, `mail` `1,251`, `pages` `1,290`, `globals` `727` lines); compiled CSS byte-identical (`64.62 kB` / `Ch5warce`) | `vite build` + `styles.test.ts` (37 tests) |
+| 5,000-msg list render | unmeasured | **`< 40`** mounted `[role="option"]` DOM rows (`168–212 ms` test time) | `MessageList.perf.test.tsx` (`@tanstack/react-virtual`) |
+| Cold backend `/health` | unmeasured | **`1,743.8 ms`** (source uvicorn → HTTP 200); **`648 ms`** window reveal / **`4,126 ms`** packaged cold launch → `/health` 200 | Scratch uvicorn bench + `desktop.log` |
+| 5,000-msg ingest & query | unmeasured | Ingest `376.4 ms`, list(100) `61.7 ms`, counts `25.1 ms`, FTS5 search `13.9 ms` | Scratch SQLite + live HTTP endpoints |
+| Backend RSS memory | unmeasured | **`55.69 MB`** idle → **`61.49 MB`** post-5,000-msg sync (**`+5.80 MB`**) | PowerShell `Get-Process WorkingSet64` |
+
+### Post-Gate-4 full verification (2026-12-02)
+
+- **Rust:** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` → **64 passed**, 0 warnings
+- **Backend:** `py -3.12 -m pytest backend/app backend/tests -q` → **414 passed**
+- **Tools:** `py -3.12 -m pytest tools -q` → **24 passed, 0 skipped**
+- **Frontend:** `eslint` (0 warnings), `vitest` (**402 passed / 34 files**), `tsc -b && vite build` (0 warnings, 0 source maps)
+- **Canonical release build:** `powershell -File tools/release/build_release.ps1 -SkipSidecar` → `Alfred_0.1.0_x64-setup.exe` (27.1 MB), freshness OK, secret scan **PASS**
+- **Total: 904 passed, 0 failed, 0 skipped.**
 
 ## CLOSING THE BACKLOG 2026-11-18
 
