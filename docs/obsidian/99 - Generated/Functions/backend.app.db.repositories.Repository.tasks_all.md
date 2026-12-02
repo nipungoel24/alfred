@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.tasks_all
 source: backend/app/db/repositories.py
-line: 793
+line: 869
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Every persisted task row in every state, including dismissed.
 
 ## Location
 
-`backend/app/db/repositories.py:793`
+`backend/app/db/repositories.py:869`
 
 ## Signature
 

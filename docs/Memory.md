@@ -1,9 +1,8 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-11-09, startup defects closed, the fixed build installed, and
-user data moved out of the install directory (see §STARTUP DEFECTS 2026-11-06 and
-§USER DATA AND THE INSTALLER 2026-11-09)
+Last updated: 2026-11-18, Gate 1 criterion 13 closed and findings 1-5 and 7
+cleared (see CLOSING THE BACKLOG 2026-11-18)
 
 ---
 
@@ -242,23 +241,23 @@ finding 1 predicts.
 
 ### Open, found here, not fixed
 
-1. **A clean shutdown logs `phase=FATAL_ERROR diag=SIDECAR_EXITED`.** The sidecar
+1. ~~**A clean shutdown logs `phase=FATAL_ERROR diag=SIDECAR_EXITED`.**~~ **FIXED 2026-11-18.** Was: The sidecar
    exiting on purpose during `desktop.exit_requested` still drives the fatal
    transition. Cosmetic today because the window is closing, but it pollutes the
    one log a startup failure is diagnosed from. Pre-existing, visible in the
    October logs too.
-2. **`pytest tools` is not hermetic** — it regenerates the Obsidian vault into the
+2. ~~**`pytest tools` is not hermetic**~~ **FIXED 2026-11-18.** Was: — it regenerates the Obsidian vault into the
    working tree as a side effect.
-3. **The TypeScript half of `generate_knowledge_graph.py` fails in a worktree**
+3. ~~**The TypeScript half of `generate_knowledge_graph.py` fails in a worktree**~~ **FIXED 2026-11-18 - and this diagnosis was wrong.** Was:
    with a Node path-length error. The Python and Rust halves complete.
-4. **`npm ci` reports 16 vulnerabilities (12 moderate, 4 high).** Not triaged;
+4. ~~**`npm ci` reports 16 vulnerabilities.**~~ **TRIAGED 2026-11-18**, reduced to 12, none reaching the shipped artifact. Was:
    Gate 5 material.
-5. **The single-instance race.** Five `desktop.start` lines were logged in three
+5. ~~**The single-instance race.**~~ **FIXED 2026-11-18** (the logging half). Was: Five `desktop.start` lines were logged in three
    seconds on 2026-10-12 because the line is written before `Builder::build()`
    arbitrates. S3 removes the damage, not the race.
 6. ~~**The uninstaller's "delete app data" checkbox deletes nothing.**~~
    **FIXED 2026-11-09 — see ADR-012 and §USER DATA AND THE INSTALLER below.**
-7. **`backend.app.main` binds a module-level `Repository` at import time.**
+7. ~~**`backend.app.main` binds a module-level `Repository` at import time.**~~ **FIXED 2026-11-18.** Was:
    `repo = Repository(settings.database_path)` runs on import, so any reload with
    the `ALFRED_DATABASE_PATH` guard absent opens the user's live mailbox. This is
    the root cause behind the fixture hole fixed under ADR-012, and it is why
@@ -371,6 +370,123 @@ direction is covered there and on the real install.
 root cause behind both the fixture hole and the migration misplacement. The
 guard and the contract test contain it; making the binding lazy would remove it,
 and that is a refactor across the whole app — not attempted here.
+
+## CLOSING THE BACKLOG 2026-11-18
+
+Gate 1 criterion 13 and findings 1-5 and 7. With finding 6 closed under ADR-012
+on 2026-11-09, every recorded finding is now addressed.
+
+### Gate 1 criterion 13 - closed, and the old estimate was wrong
+
+See `docs/Phases.md`. A `[dev-dependencies]` `tauri` with the `test` feature plus
+`struct BackendSupervisor<R: Runtime = Wry>` was enough; the default type
+parameter meant the eight production sites the earlier note said needed rewriting
+compiled **unchanged**. Seven new tests drive the struct. **Gate 1 is 16/16.**
+
+### Finding 1 - a clean quit no longer logs FATAL_ERROR
+
+`ShutdownRegistry` gained `shutting_down: AtomicBool`, set at the top of
+`terminate()` before the target is taken, so the exit watcher cannot see the
+sidecar die while it still reads false. A requested exit logs
+`sidecar.exited ... requested=true` at **info** and publishes no phase; only an
+unrequested exit is an ERROR plus a `FATAL_ERROR/SIDECAR_EXITED` transition.
+Four new Rust tests.
+
+### Finding 2 - `pytest tools` no longer writes to the working tree
+
+The generator grew `--out DIR`; its test fixture generates into
+`tmp_path_factory`. `pytest tools` previously rewrote ~155 tracked vault files
+per run, which is why vault churn kept turning up in unrelated commits. Measured
+after: `git status docs/obsidian` reports **0** changes before and after a full
+`pytest tools`.
+
+Regenerating the committed vault is now explicit -
+`py tools/docs/generate_knowledge_graph.py` - and `test_check_mode_current` tells
+you it is due. Run the suite **after** a release build: before one,
+`test_release_integrity` skips on a sidecar older than the Python just changed.
+
+### Finding 3 - the recorded diagnosis was wrong
+
+It was recorded as "fails in a worktree with a Node path-length error". It is not
+a path-length error. The TS analyzer names note files from the `it(...)` string,
+and one test name contains double quotes. Windows forbids `"` in a filename, so
+`open` returned ENOENT and aborted the whole TypeScript pass. `writeNote` now
+sanitises the basename.
+
+**The vault had never contained frontend notes.** It now has **69 TypeScript
+modules and 41 components**, 547 new files. Nothing had been lost - a check for
+deletions confirmed the committed vault simply never had them.
+
+### Finding 4 - triaged, and the blocker was self-inflicted
+
+`npm audit fix` crashed with an npm internal error (`Cannot read properties of
+null (reading 'edgesOut')`) on every invocation, `--dry-run` and
+`--package-lock-only` included. Cause, proved in an isolated copy: **nine**
+dependencies were specified as `latest`. Pinning them to `^<already-installed>`
+- a manifest-only change, every resolved version identical - unblocked the tool.
+
+Advisories went from 9 moderate + 10 high (19) to **12 high**. All nine
+moderates cleared.
+
+**Every remaining advisory is build- or test-time tooling and none reaches the
+shipped artifact**: `undici` arrives via `jsdom` (a devDependency), `npm ls
+sharp` finds no sharp in the tree, and the rest are `vite`, `vitest`, `eslint`,
+`typescript-eslint` and their glob matchers. The shipped bundle is app source
+plus React, TanStack, lucide and linkify-it.
+
+`--force` was **not** applied: every remaining "fix" is a major *downgrade* -
+`vite@6.2.7` against 8.3.8, `vitest@3.1.4` against 4.1.12. Going backwards is
+not a fix. Accepted risk, recorded rather than silently carried.
+
+Verified after the bumps (vite 8.2.1 -> 8.3.8, vitest 4.1.10 -> 4.1.12, eslint
+10.8.1 -> 10.15.0): lint 0, 395 tests, build 401.58 kB JS / 122.00 kB gzip
+against the 401.35 / 121.88 baseline, CSS byte-identical. `dist/index.html`
+shrank 3.93 -> 3.01 kB; all 13 `alfred-boot` occurrences are present and the
+branded shell markup is intact - an earlier count of 5 was `grep -c` counting
+lines in minified output, not occurrences.
+
+**Still open from this:** `vite` sits in `dependencies`, not `devDependencies`.
+It does not ship either way, but the placement is wrong.
+
+### Finding 5 - one `desktop.start` per launch
+
+`main()` runs in every launched process and single-instance arbitration happens
+during `Builder::build()`, so an info-level start line before that point came
+from processes about to exit. The authoritative line moved into `setup()`, which
+only the surviving instance reaches; pre-arbitration is now
+`desktop.process_launched` at **debug**; and the primary logs
+`desktop.second_launch reason=focused_existing_window` when it handles one.
+Pinned by `test_the_start_line_is_logged_after_single_instance_arbitration`,
+mutation-checked against three regressions.
+
+### Finding 7 - fixed, not merely contained
+
+`backend.app.main` bound a real `Repository` at module scope, so importing it ran
+`connect()`: created the file, applied the schema, ran migrations. Now
+`LazyRepository` connects on first use, `lifespan` calls `connect_now()` so an
+unopenable database is still a startup failure, and `close()` is a no-op while
+unresolved. One line of `main.py` changed; the ~120 call sites are untouched.
+
+`Repository` also gained `connect_now()`/`is_connected` so the two are
+interchangeable - `test_model_endpoints` substitutes a real Repository for the
+module binding, and adding the method only to the proxy raised AttributeError on
+startup in 13 tests.
+
+### Tests - all run 2026-11-18, after the release build
+
+| Suite | Result |
+| --- | --- |
+| Rust `cargo test` | **64 passed** (was 53) |
+| Backend | **414 passed** (was 402) |
+| Tools | **24 passed, 0 skipped** (was 22 + 1 skip) |
+| Frontend | **395 passed / 33 files** |
+| Lint / fmt / clippy | exit 0, no warnings |
+
+**Total: 897 passed, 0 skipped, 0 failures.** The live mailbox's SHA-256 was
+unchanged across the suite.
+
+**Not verified:** none of this was re-checked on the installed app; the rebuilt
+installer was produced but not run.
 
 ## Toolchain
 

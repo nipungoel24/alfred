@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.ai_model_select
 source: backend/app/main.py
-line: 1038
+line: 1046
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Select the model Alfred analyses with (Settings, criterion 2.7).
 
 ## Location
 
-`backend/app/main.py:1038`
+`backend/app/main.py:1046`
 
 ## Parameters
 

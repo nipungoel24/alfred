@@ -905,7 +905,7 @@ def emit_canvases(out: Path, vault: Path) -> int:
 # ════════════════════════════════════════════════════════════════
 # MAIN
 # ════════════════════════════════════════════════════════════════
-def run(check: bool = False, skip_ts: bool = False):
+def run(check: bool = False, skip_ts: bool = False, out_dir: str | None = None):
     cfg = load_config()
     vault = ROOT / cfg["vault"]["path"]
     gen_dir = vault / cfg["vault"]["generated_dir"]
@@ -914,12 +914,24 @@ def run(check: bool = False, skip_ts: bool = False):
     ts_roots = [ROOT / r for r in cfg["sources"]["typescript_roots"]]
     rust_roots = [ROOT / r for r in cfg["sources"]["rust_roots"]]
 
-    out_dir = tempfile.mkdtemp(prefix="alfred-docs-") if check else str(gen_dir)
+    # `--out` exists so a test can generate into a temporary directory
+    # instead of the committed vault. Running the full generator from the
+    # test suite rewrote ~155 tracked files on every `pytest tools`, which
+    # is why regenerating the vault used to show up as working-tree noise
+    # in unrelated commits (Memory.md finding 2). Regenerating for real is
+    # now an explicit step: `py tools/docs/generate_knowledge_graph.py`.
+    if out_dir is not None:
+        out_dir = str(out_dir)
+    elif check:
+        out_dir = tempfile.mkdtemp(prefix="alfred-docs-")
+    else:
+        out_dir = str(gen_dir)
     out = Path(out_dir)
 
-    if not check and gen_dir.exists():
-        # Safe clean: ONLY the generated section is wiped. Curated notes
-        # and everything else in the vault are never touched.
+    if not check and out == gen_dir and gen_dir.exists():
+        # Safe clean: ONLY the generated section is wiped, and only when the
+        # generated section is in fact the destination. Curated notes and
+        # everything else in the vault are never touched.
         shutil.rmtree(gen_dir)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -1055,5 +1067,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Alfred knowledge graph generator")
     parser.add_argument("--check", action="store_true", help="exit non-zero if generated docs are stale")
     parser.add_argument("--skip-ts", action="store_true", help="skip TypeScript analysis")
+    parser.add_argument(
+        "--out",
+        default=None,
+        metavar="DIR",
+        help="write generated notes here instead of the committed vault",
+    )
     args = parser.parse_args()
-    run(check=args.check, skip_ts=args.skip_ts)
+    run(check=args.check, skip_ts=args.skip_ts, out_dir=args.out)

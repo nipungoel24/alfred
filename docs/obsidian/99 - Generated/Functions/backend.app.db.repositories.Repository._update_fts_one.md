@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository._update_fts_one
 source: backend/app/db/repositories.py
-line: 528
+line: 604
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Keep the FTS5 index in sync for a single upsert.
 
 ## Location
 
-`backend/app/db/repositories.py:528`
+`backend/app/db/repositories.py:604`
 
 ## Signature
 

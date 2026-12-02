@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.upsert_emails_batch
 source: backend/app/db/repositories.py
-line: 80
+line: 156
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Batch insert/update emails in a single transaction.
 
 ## Location
 
-`backend/app/db/repositories.py:80`
+`backend/app/db/repositories.py:156`
 
 ## Signature
 

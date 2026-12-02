@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.append_record
 source: desktop/src-tauri/src/main.rs
-line: 946
+line: 981
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `append_record` in `desktop/src-tauri/src/main.rs`.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:946`
+`desktop/src-tauri/src/main.rs:981`
 
 ## Signature
 

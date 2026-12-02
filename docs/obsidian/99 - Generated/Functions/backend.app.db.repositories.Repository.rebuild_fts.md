@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.rebuild_fts
 source: backend/app/db/repositories.py
-line: 583
+line: 659
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Rebuild the FTS5 index from the emails table.
 
 ## Location
 
-`backend/app/db/repositories.py:583`
+`backend/app/db/repositories.py:659`
 
 ## Signature
 

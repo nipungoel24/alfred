@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._analysis_worker
 source: backend/app/main.py
-line: 245
+line: 248
 status: active
 tags: [backend, function, critical-path]
 ---
@@ -21,7 +21,7 @@ Background worker that processes analysis jobs from SQLite.
 
 ## Location
 
-`backend/app/main.py:245`
+`backend/app/main.py:248`
 
 ## Signature
 

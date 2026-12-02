@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.enabled
 source: desktop/src-tauri/src/main.rs
-line: 971
+line: 1006
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `enabled` in `desktop/src-tauri/src/main.rs`.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:971`
+`desktop/src-tauri/src/main.rs:1006`
 
 ## Signature
 

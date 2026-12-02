@@ -26,12 +26,12 @@ Purpose inferred from usage: `new` in `desktop/src-tauri/src/main.rs`.
 ## Signature
 
 ```rust
-fn new(app: AppHandle, registry: Arc<ShutdownRegistry>) -> Self
+fn new(app: AppHandle<R>, registry: Arc<ShutdownRegistry>) -> Self
 ```
 
 ## Parameters
 
-- `app` (`AppHandle`)
+- `app` (`AppHandle<R>`)
 - `registry` (`Arc<ShutdownRegistry>`)
 
 ## Returns

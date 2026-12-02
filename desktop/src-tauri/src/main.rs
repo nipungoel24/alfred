@@ -21,12 +21,12 @@ use std::fs::{self, OpenOptions};
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde::Serialize;
-use tauri::{AppHandle, Emitter, Manager, State};
+use tauri::{AppHandle, Emitter, Manager, Runtime, State, Wry};
 use tauri_plugin_shell::process::{CommandChild, CommandEvent};
 use tauri_plugin_shell::ShellExt;
 use tokio::sync::watch;
@@ -323,9 +323,19 @@ struct ShutdownTarget {
 #[derive(Default)]
 struct ShutdownRegistry {
     target: Mutex<Option<ShutdownTarget>>,
+    /// Set once the app has decided to stop. The sidecar's exit watcher reads
+    /// it to tell a requested exit from a crash: without it, quitting
+    /// normally ended the log with `phase=FATAL_ERROR diag=SIDECAR_EXITED`,
+    /// which is the one log a real startup failure is diagnosed from.
+    shutting_down: AtomicBool,
 }
 
 impl ShutdownRegistry {
+    /// True once `terminate()` has begun, i.e. this exit was asked for.
+    fn is_shutting_down(&self) -> bool {
+        self.shutting_down.load(Ordering::SeqCst)
+    }
+
     fn set(&self, target: ShutdownTarget) {
         if let Ok(mut slot) = self.target.lock() {
             *slot = Some(target);
@@ -341,6 +351,10 @@ impl ShutdownRegistry {
     /// Take the target and terminate the sidecar. Always attempts a kill,
     /// even if the graceful request fails, and never returns early.
     fn terminate(&self) {
+        // Before the target is taken, so the exit watcher cannot observe the
+        // sidecar dying while this still reads false.
+        self.shutting_down.store(true, Ordering::SeqCst);
+
         let target = match self.target.lock() {
             Ok(mut slot) => slot.take(),
             Err(poisoned) => poisoned.into_inner().take(),
@@ -376,16 +390,26 @@ impl ShutdownRegistry {
 
 // ── Supervisor ──────────────────────────────────────────────────────
 
-struct BackendSupervisor {
+/// Generic over the Tauri runtime, defaulting to `Wry`.
+///
+/// The default parameter is what lets production keep spelling this
+/// `BackendSupervisor` — in the four command signatures, the `setup()`
+/// registration and `spawn_with_retry` — while a test can construct a
+/// `BackendSupervisor<MockRuntime>`. `app` is used only for `emit`,
+/// `shell().sidecar()` and clones, all of which are available for any
+/// `R: Runtime`, so nothing about the behaviour changes. Gate 1 criterion 13
+/// requires a test that drives this type; before this it was unconstructible
+/// outside a live Wry event loop.
+struct BackendSupervisor<R: Runtime = Wry> {
     state_tx: watch::Sender<BackendRuntimeState>,
     child: Option<LiveChild>,
-    app: AppHandle,
+    app: AppHandle<R>,
     registry: Arc<ShutdownRegistry>,
     generation: AtomicU64,
 }
 
-impl BackendSupervisor {
-    fn new(app: AppHandle, registry: Arc<ShutdownRegistry>) -> Self {
+impl<R: Runtime> BackendSupervisor<R> {
+    fn new(app: AppHandle<R>, registry: Arc<ShutdownRegistry>) -> Self {
         let (state_tx, _) = watch::channel(BackendRuntimeState::new());
         Self {
             state_tx,
@@ -505,6 +529,7 @@ impl BackendSupervisor {
         let generation_child = generation;
         let state_tx_child = self.state_tx.clone();
         let app_child = self.app.clone();
+        let registry_child = Arc::clone(&self.registry);
         tauri::async_runtime::spawn(async move {
             let mut death_tx = Some(death_tx);
             while let Some(event) = rx.recv().await {
@@ -519,24 +544,34 @@ impl BackendSupervisor {
                         log::error!("sidecar.error pid={} error={}", pid, e);
                     }
                     CommandEvent::Terminated(payload) => {
-                        log::error!(
-                            // Not "code=": the global redaction filter treats a
-                            // bare `code=` as the OAuth authorization code and
-                            // replaced the process exit status with [redacted],
-                            // hiding the one value that explains a sidecar exit.
-                            "sidecar.exited pid={} exit={:?} generation={}",
-                            pid,
-                            payload.code,
-                            generation_child
+                        // A requested exit is not an error. Logging it as one
+                        // meant a normal quit left ERROR lines and a
+                        // FATAL_ERROR phase in the log a real startup failure
+                        // is read from.
+                        let requested = registry_child.is_shutting_down();
+                        // Not "code=": the global redaction filter treats a
+                        // bare `code=` as the OAuth authorization code and
+                        // replaced the process exit status with [redacted],
+                        // hiding the one value that explains a sidecar exit.
+                        let line = format!(
+                            "sidecar.exited pid={} exit={:?} generation={} requested={}",
+                            pid, payload.code, generation_child, requested
                         );
+                        if requested {
+                            log::info!("{line}");
+                        } else {
+                            log::error!("{line}");
+                        }
                         if let Some(tx) = death_tx.take() {
                             let _ = tx.send(payload.code);
                         }
                         // Only publish if we are still the current generation,
                         // otherwise a dying old sidecar would clobber a healthy
-                        // new one.
+                        // new one — and never when the exit was requested,
+                        // because there is no failure to surface and the
+                        // window is already closing.
                         let current = state_tx_child.borrow().generation;
-                        if current == generation_child {
+                        if current == generation_child && !requested {
                             let next = BackendRuntimeState {
                                 phase: StartupPhase::FatalError,
                                 code: DiagnosticCode::SidecarExited,
@@ -1452,10 +1487,14 @@ fn main() {
     let exe = std::env::current_exe()
         .map(|p| p.display().to_string())
         .unwrap_or_else(|_| "unknown".to_string());
-    log::info!(
-        "desktop.start version={} build={} pid={} exe={}",
-        env!("CARGO_PKG_VERSION"),
-        env!("ALFRED_GIT_COMMIT"),
+    // NOT `desktop.start`, and not at info: at this point the process does
+    // not yet know whether it is the one that will run. Every double-click
+    // gets this far, so logging a start here put five `desktop.start` lines
+    // in three seconds (2026-10-12) and made one app launch look like five.
+    // The authoritative line is emitted from `setup()`, which only the
+    // surviving instance reaches. Memory.md finding 5.
+    log::debug!(
+        "desktop.process_launched pid={} exe={}",
         std::process::id(),
         exe
     );
@@ -1466,13 +1505,24 @@ fn main() {
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             // A second launch surfaces the running window. It must never be
             // the only thing that reveals the window.
+            log::info!("desktop.second_launch reason=focused_existing_window");
             reveal_main_window(app);
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }
         }))
-        .setup(|app| {
+        .setup(move |app| {
+            // Single-instance arbitration is settled: this process is the one
+            // that runs, so this is the one true start line per launch.
+            log::info!(
+                "desktop.start version={} build={} pid={} exe={}",
+                env!("CARGO_PKG_VERSION"),
+                env!("ALFRED_GIT_COMMIT"),
+                std::process::id(),
+                exe
+            );
+
             let handle = app.handle().clone();
             // The registry is owned by Tauri, so the run loop can reach it
             // without borrowing anything out of `main`. This is what makes
@@ -2472,5 +2522,196 @@ mod tests {
             name.to_lowercase().ends_with(".exe") || !cfg!(windows),
             "unexpected image name: {name}"
         );
+    }
+
+    // ── Gate 1 criterion 13: tests that drive BackendSupervisor itself ──
+    //
+    // Everything above exercises the machinery the supervisor owns — the
+    // registry, the state channel, the poller — but never the struct. These
+    // construct a real `BackendSupervisor` on Tauri's mock runtime, which is
+    // possible because the type is generic over `R: Runtime` and
+    // `tauri = { features = ["test"] }` is a dev-dependency.
+    //
+    // `spawn_and_watch` is deliberately NOT called: it would launch the real
+    // sidecar and needs the shell plugin registered. These cover the
+    // supervisor's own logic — state publication, generation accounting and
+    // the port/token carry-forward — which is what the criterion asks for.
+
+    fn mock_supervisor() -> BackendSupervisor<tauri::test::MockRuntime> {
+        let app = tauri::test::mock_app();
+        let registry = Arc::new(ShutdownRegistry::default());
+        BackendSupervisor::new(app.handle().clone(), registry)
+    }
+
+    #[test]
+    fn a_new_supervisor_starts_at_boot_with_no_connection_details() {
+        let supervisor = mock_supervisor();
+
+        let state = supervisor.snapshot();
+        assert_eq!(state.phase, StartupPhase::Boot);
+        assert_eq!(state.code, DiagnosticCode::None);
+        assert_eq!(state.generation, 0);
+        assert!(state.port.is_none(), "a fresh supervisor has no port");
+        assert!(state.token.is_none(), "a fresh supervisor has no token");
+        assert!(supervisor.child.is_none(), "nothing is spawned by `new`");
+    }
+
+    #[test]
+    fn publishing_a_phase_through_the_supervisor_updates_its_snapshot() {
+        let supervisor = mock_supervisor();
+
+        supervisor.publish(StartupPhase::Initializing, DiagnosticCode::None);
+
+        let state = supervisor.snapshot();
+        assert_eq!(state.phase, StartupPhase::Initializing);
+        assert_eq!(state.code, DiagnosticCode::None);
+    }
+
+    #[test]
+    fn publish_carries_the_port_and_token_forward() {
+        // The documented contract on `publish`: a phase change must never
+        // lose the connection details, or the frontend cannot reach the
+        // backend it was just told about.
+        let supervisor = mock_supervisor();
+        supervisor.transition(
+            StartupPhase::WaitingForBackend,
+            DiagnosticCode::None,
+            Some(49_999),
+            Some("a-runtime-token".to_string()),
+            1,
+        );
+
+        supervisor.publish(StartupPhase::CheckingDatabase, DiagnosticCode::None);
+
+        let state = supervisor.snapshot();
+        assert_eq!(state.phase, StartupPhase::CheckingDatabase);
+        assert_eq!(state.port, Some(49_999), "port survived the phase change");
+        assert_eq!(
+            state.token.as_deref(),
+            Some("a-runtime-token"),
+            "token survived the phase change"
+        );
+    }
+
+    #[test]
+    fn publish_reports_the_supervisors_current_generation() {
+        let supervisor = mock_supervisor();
+        supervisor.generation.store(7, Ordering::SeqCst);
+
+        supervisor.publish(StartupPhase::Ready, DiagnosticCode::None);
+
+        assert_eq!(
+            supervisor.snapshot().generation,
+            7,
+            "publish reads the generation off the supervisor, not the channel"
+        );
+    }
+
+    #[test]
+    fn a_transition_overrides_the_generation_it_is_given() {
+        // `transition` is the low-level form the poller uses: it writes the
+        // generation it was handed, so a stale poller's write is identifiable
+        // rather than silently stamped with the current one.
+        let supervisor = mock_supervisor();
+        supervisor.generation.store(3, Ordering::SeqCst);
+
+        supervisor.transition(StartupPhase::Ready, DiagnosticCode::None, None, None, 2);
+
+        assert_eq!(supervisor.snapshot().generation, 2);
+        assert_eq!(supervisor.generation.load(Ordering::SeqCst), 3);
+    }
+
+    #[test]
+    fn a_fatal_phase_published_through_the_supervisor_keeps_its_diagnostic() {
+        let supervisor = mock_supervisor();
+
+        supervisor.publish(StartupPhase::FatalError, DiagnosticCode::SidecarExited);
+
+        let state = supervisor.snapshot();
+        assert_eq!(state.phase, StartupPhase::FatalError);
+        assert_eq!(state.code, DiagnosticCode::SidecarExited);
+    }
+
+    #[tokio::test]
+    async fn a_state_subscriber_sees_every_supervisor_publish() {
+        // How the frontend actually follows startup: it subscribes to the
+        // watch channel the supervisor owns.
+        let supervisor = mock_supervisor();
+        let mut rx = supervisor.state_tx.subscribe();
+
+        supervisor.publish(StartupPhase::StartingBackend, DiagnosticCode::None);
+        rx.changed().await.expect("subscriber received the publish");
+        assert_eq!(rx.borrow().phase, StartupPhase::StartingBackend);
+
+        supervisor.publish(StartupPhase::Ready, DiagnosticCode::None);
+        rx.changed()
+            .await
+            .expect("subscriber received the second publish");
+        assert_eq!(rx.borrow().phase, StartupPhase::Ready);
+    }
+
+    // ── A requested exit is not a crash (Memory.md finding 1) ──────────
+
+    #[test]
+    fn a_fresh_registry_is_not_shutting_down() {
+        let registry = ShutdownRegistry::default();
+        assert!(!registry.is_shutting_down());
+    }
+
+    #[test]
+    fn terminate_marks_the_shutdown_before_taking_the_target() {
+        // The exit watcher reads this flag the moment the sidecar dies. If
+        // terminate() set it after killing, the watcher could still see
+        // `false` and publish FATAL_ERROR on a normal quit.
+        let registry = ShutdownRegistry::default();
+        registry.set(ShutdownTarget {
+            // A pid that is not running: terminate() must not block on it.
+            pid: u32::MAX,
+            port: reserved_port(),
+            token: "t".to_string(),
+        });
+
+        registry.terminate();
+
+        assert!(registry.is_shutting_down());
+    }
+
+    #[test]
+    fn terminate_marks_the_shutdown_even_with_no_target() {
+        // Exit paths can run terminate() when nothing was ever spawned. The
+        // flag must still flip, or a sidecar that dies during teardown is
+        // reported as a crash.
+        let registry = ShutdownRegistry::default();
+
+        registry.terminate();
+
+        assert!(registry.is_shutting_down());
+    }
+
+    #[test]
+    fn the_flag_survives_clearing_the_target() {
+        let registry = ShutdownRegistry::default();
+        registry.set(ShutdownTarget {
+            pid: u32::MAX,
+            port: reserved_port(),
+            token: "t".to_string(),
+        });
+        registry.terminate();
+
+        registry.clear();
+
+        assert!(
+            registry.is_shutting_down(),
+            "clearing the target does not un-request the shutdown"
+        );
+    }
+
+    /// A port with nothing listening, so the graceful HTTP request in
+    /// `terminate()` fails fast instead of waiting on a real backend.
+    fn reserved_port() -> u16 {
+        let listener = StdListener::bind("127.0.0.1:0").expect("bind");
+        let port = listener.local_addr().expect("addr").port();
+        drop(listener);
+        port
     }
 }

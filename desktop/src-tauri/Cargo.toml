@@ -28,6 +28,12 @@ tokio = { version = "1", features = ["sync", "time"] }
 
 [dev-dependencies]
 tauri-cli = { version = "2", features = [] }
+# `tauri::test::mock_app()` lives behind this feature (tauri 2.11.5
+# src/lib.rs:1098, `#[cfg(any(test, feature = "test"))]`). It is a
+# dev-dependency only, so no production build gains the mock runtime.
+# Without it `BackendSupervisor` cannot be constructed in a test at all,
+# which is what kept Gate 1 criterion 13 open.
+tauri = { version = "2", features = ["test"] }
 
 # `tauri` derives `cfg(dev)` as `!custom-protocol` (tauri 2.11.5 build.rs:257).
 # Under `cfg(dev)` the webview navigates to `build.devUrl`

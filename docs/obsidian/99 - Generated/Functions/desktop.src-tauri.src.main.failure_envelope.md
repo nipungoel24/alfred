@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.failure_envelope
 source: desktop/src-tauri/src/main.rs
-line: 1358
+line: 1393
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `failure_envelope` in `desktop/src-tauri/src/main.r
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1358`
+`desktop/src-tauri/src/main.rs:1393`
 
 ## Signature
 

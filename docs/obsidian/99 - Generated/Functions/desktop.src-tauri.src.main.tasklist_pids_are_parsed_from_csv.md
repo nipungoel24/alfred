@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.tasklist_pids_are_parsed_from_csv
 source: desktop/src-tauri/src/main.rs
-line: 2417
+line: 2467
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `tasklist_pids_are_parsed_from_csv` in `desktop/src
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2417`
+`desktop/src-tauri/src/main.rs:2467`
 
 ## Signature
 

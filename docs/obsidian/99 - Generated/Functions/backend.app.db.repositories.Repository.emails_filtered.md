@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.emails_filtered
 source: backend/app/db/repositories.py
-line: 212
+line: 288
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Fetch emails with typed filters, DB-side (no JS filtering).
 
 ## Location
 
-`backend/app/db/repositories.py:212`
+`backend/app/db/repositories.py:288`
 
 ## Signature
 

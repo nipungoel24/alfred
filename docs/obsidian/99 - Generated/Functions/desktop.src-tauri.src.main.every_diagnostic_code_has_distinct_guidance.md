@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.every_diagnostic_code_has_distinct_guidance
 source: desktop/src-tauri/src/main.rs
-line: 2311
+line: 2361
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `every_diagnostic_code_has_distinct_guidance` in `d
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2311`
+`desktop/src-tauri/src/main.rs:2361`
 
 ## Signature
 

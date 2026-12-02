@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.mark_email_excluded
 source: backend/app/db/repositories.py
-line: 180
+line: 256
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Exclude a cached message from all current-attention projections.
 
 ## Location
 
-`backend/app/db/repositories.py:180`
+`backend/app/db/repositories.py:256`
 
 ## Signature
 

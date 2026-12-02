@@ -122,7 +122,7 @@ belongs to Phase 3 / Gate 3.
 - [x] Quit leaves zero `alfred-backend.exe` processes, verified by `tasklist` after quit
 - [x] The runtime token is 256 bits from a CSPRNG
 - [x] `cargo fmt --check`, `cargo clippy --all-targets`, `cargo test` all pass
-- [ ] `cargo test` includes at least one test that drives `BackendSupervisor`
+- [x] `cargo test` includes at least one test that drives `BackendSupervisor`
   — **unresolved, see below**
 - [x] Rust tests stop referencing the nonexistent `SIDECAR_EXITED` state
 - [x] Production CSP contains no development origin
@@ -146,39 +146,33 @@ is hidden by the ticks above.
   shell competes for foreground. The invariants that matter — no second window, no
   second backend, exit code 0, window restored — were deterministic on every run.
 
-### The one criterion left unresolved
+### Criterion 13 - closed 2026-11-18
 
-`cargo test` includes at least one test that drives `BackendSupervisor`.
+`cargo test` now includes seven tests that construct and drive a real
+`BackendSupervisor`, from `a_new_supervisor_starts_at_boot_with_no_connection_details`
+through `a_state_subscriber_sees_every_supervisor_publish`.
 
-`BackendSupervisor::new` is called only in production code (`main.rs:1410`, the Tauri
-`setup()` handler). The lifecycle tests exercise the machinery the supervisor owns —
-`ShutdownRegistry` ownership with a real child process and a real `terminate()`
-(`a_terminal_failure_terminates_the_owned_child_and_leaves_no_orphan`), and the
-generation-guarded state channel (`readiness_after_a_generation_survives_a_restart`) —
-but no test constructs a `BackendSupervisor` instance.
+Two changes made it constructible:
 
-Closing this needs a new Rust test, but a missing test is not the only obstacle: the
-supervisor is unconstructible in a test as written. Both constraints were measured, not
-assumed.
+- `tauri = { version = "2", features = ["test"] }` as a **dev-dependency**, which
+  supplies `tauri::test::mock_app()`. No production build gains the mock runtime.
+- `struct BackendSupervisor<R: Runtime = Wry>`, generic over the runtime.
 
-- **`tauri::test` is unavailable.** A compile probe calling `tauri::test::mock_app()`
-  fails with `could not find 'test' in 'tauri'`. `desktop/src-tauri/Cargo.toml` enables
-  `tauri = { version = "2", features = [] }`, and tauri 2.11.5 gates the module at
-  `src/lib.rs:1098` behind `#[cfg(any(test, feature = "test"))]`. No feature unification
-  supplies it — `tauri-cli`, the only other tauri dependency, does not depend on the
-  `tauri` library. Turning it on needs a `[dev-dependencies]` entry in `Cargo.toml`.
-- **Even with that feature, `AppHandle<Wry>` cannot be fabricated in a test.**
-  `main.rs:382` stores `app: AppHandle`, which defaults to `AppHandle<Wry>`, while
-  `mock_app()` returns `AppHandle<MockRuntime>` — a distinct, unassignable type. Wry, the
-  only other `Runtime`, requires a live windowing event loop. Bridging them means making
-  `BackendSupervisor` generic over `R: Runtime` and rewriting eight production sites
-  (struct `:379`, impl `:387`, four command signatures `:1235`, `:1299`, `:1314`,
-  `:1326`, the `setup()` registration `:1410`, `spawn_with_retry` `:1458`) — a
-  behaviour-preserving production refactor, not a test-only change.
+**The earlier note on this criterion overestimated the cost.** It said bridging
+`AppHandle<Wry>` and `AppHandle<MockRuntime>` meant "rewriting eight production
+sites - a behaviour-preserving production refactor". The default type parameter
+absorbs all of them: every site that spells `BackendSupervisor` still resolves to
+`BackendSupervisor<Wry>`, and `cargo build --release` compiled with **zero**
+changes at those eight sites. `app` is used only for `emit`, `shell().sidecar()`
+and clones, all available for any `R: Runtime`.
 
-The existing lifecycle tests are deliberate substitutes, not oversights: they drive the
-machinery the supervisor owns rather than the struct wrapper. Criterion 13 stays open
-until a `Cargo.toml` feature change plus that type-level refactor is explicitly authorised.
+`spawn_and_watch` is deliberately not driven by these tests: it would launch the
+real sidecar and needs the shell plugin registered. The existing lifecycle tests
+still cover spawning, readiness and termination with a real child process.
+`publish_carries_the_port_and_token_forward` was mutation-checked - dropping the
+carry-forward in `publish` fails it.
+
+**Gate 1 is now 16/16.**
 
 ### Evidence required
 Manual run of the packaged app with `desktop.log` attached; `tasklist` output before and

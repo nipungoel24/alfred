@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.ai_model
 source: backend/app/main.py
-line: 997
+line: 1005
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ The configured model, the models really installed, and a preflight.
 
 ## Location
 
-`backend/app/main.py:997`
+`backend/app/main.py:1005`
 
 ## Signature
 

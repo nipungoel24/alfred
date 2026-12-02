@@ -14,7 +14,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, HTMLResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from .config import get_settings
-from .db.repositories import Repository
+from .db.repositories import LazyRepository, Repository
 from .db import secure_store as secure_store_mod
 from .db.secure_store import (
     SecureStoreUnavailable,
@@ -45,7 +45,10 @@ settings = get_settings()
 logger = logging.getLogger("alfred.oauth")
 
 # ── Shared state ──
-repo = Repository(settings.database_path)
+# Connects on first use, not at import: see LazyRepository and ADR-012
+# finding 7. `lifespan` calls connect_now(), so a database that cannot
+# be opened is still a startup failure.
+repo = LazyRepository(settings.database_path)
 ollama_client = OllamaClient(settings.ollama_base_url)
 ai = AIService(ollama_client, settings.ollama_model)
 ai_supervisor = AISupervisor(ollama_client, settings.ollama_model)
@@ -548,6 +551,11 @@ async def lifespan(app: FastAPI):
     # resume) runs in _startup_background AFTER the server starts serving,
     # so the desktop shell's authenticated /health probe answers within
     # seconds of socket bind — never hanging on a cold Ollama load.
+    # Open the database here, not at import. An unopenable database must
+    # fail at startup, the way it did when the binding was eager — see
+    # LazyRepository and ADR-012 finding 7.
+    repo.connect_now()
+
     _worker_task = asyncio.create_task(_analysis_worker())
     _backfill_task = asyncio.create_task(_backfill_worker())
     label_task = asyncio.create_task(_label_backfill())

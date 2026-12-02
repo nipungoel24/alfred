@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.diagnostic_codes_are_stable_strings
 source: desktop/src-tauri/src/main.rs
-line: 2339
+line: 2389
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `diagnostic_codes_are_stable_strings` in `desktop/s
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2339`
+`desktop/src-tauri/src/main.rs:2389`
 
 ## Signature
 

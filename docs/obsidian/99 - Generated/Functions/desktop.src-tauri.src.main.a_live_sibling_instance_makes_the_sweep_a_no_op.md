@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.a_live_sibling_instance_makes_the_sweep_a_no_op
 source: desktop/src-tauri/src/main.rs
-line: 2449
+line: 2499
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `a_live_sibling_instance_makes_the_sweep_a_no_op` i
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2449`
+`desktop/src-tauri/src/main.rs:2499`
 
 ## Signature
 

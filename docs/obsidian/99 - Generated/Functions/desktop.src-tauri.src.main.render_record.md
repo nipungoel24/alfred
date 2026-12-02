@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.render_record
 source: desktop/src-tauri/src/main.rs
-line: 932
+line: 967
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `render_record` in `desktop/src-tauri/src/main.rs`.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:932`
+`desktop/src-tauri/src/main.rs:967`
 
 ## Signature
 

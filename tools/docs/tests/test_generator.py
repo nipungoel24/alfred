@@ -12,14 +12,30 @@ VAULT_GEN = ROOT / "docs" / "obsidian" / "99 - Generated"
 
 
 @pytest.fixture(scope="session")
-def graph_data():
-    # Run the FULL generator once (keeps the committed generated docs
-    # complete, including TypeScript notes).
-    res = subprocess.run([sys.executable, str(GEN)],
+def generated(tmp_path_factory):
+    """Run the FULL generator into a temporary directory.
+
+    It used to run into `docs/obsidian/99 - Generated/`, so every
+    `pytest tools` rewrote ~155 tracked files and the regenerated vault
+    turned up as working-tree noise in unrelated commits — Memory.md
+    finding 2. `--out` keeps the run real while leaving the repository
+    alone.
+
+    Regenerating the committed vault is now an explicit step:
+    `py tools/docs/generate_knowledge_graph.py`. `test_check_mode_current`
+    below is what tells you it is due.
+    """
+    out = tmp_path_factory.mktemp("generated-vault")
+    res = subprocess.run([sys.executable, str(GEN), "--out", str(out)],
                          capture_output=True, text=True, timeout=900)
     assert res.returncode == 0, res.stderr[-1000:]
-    index = json.loads((VAULT_GEN / "repository-index.json").read_text(encoding="utf-8"))
-    dep = json.loads((VAULT_GEN / "dependency-graph.json").read_text(encoding="utf-8"))
+    return out
+
+
+@pytest.fixture(scope="session")
+def graph_data(generated):
+    index = json.loads((generated / "repository-index.json").read_text(encoding="utf-8"))
+    dep = json.loads((generated / "dependency-graph.json").read_text(encoding="utf-8"))
     return index, dep
 
 
@@ -70,8 +86,8 @@ def test_reverse_call_links(graph_data):
         assert e["to"] in nodes
 
 
-def test_generated_marker():
-    sample = VAULT_GEN / "Functions" / "backend.app.ai.service.AIService.analyze_email.md"
+def test_generated_marker(generated):
+    sample = generated / "Functions" / "backend.app.ai.service.AIService.analyze_email.md"
     assert sample.exists()
     text = sample.read_text(encoding="utf-8")
     assert "Auto-generated from source code" in text
@@ -92,7 +108,9 @@ def test_check_mode_current():
 
 
 def test_check_mode_detects_staleness(tmp_path):
-    # Simulate drift by touching a generated file, then restore.
+    # The one place this suite still writes into the repository: `--check`
+    # compares a fresh generation against the committed vault, so drift has
+    # to be simulated there. One file, restored in `finally`.
     target = VAULT_GEN / "repository-index.json"
     original = target.read_text(encoding="utf-8")
     try:

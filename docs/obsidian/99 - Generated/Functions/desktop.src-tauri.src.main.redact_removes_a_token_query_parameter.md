@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.redact_removes_a_token_query_parameter
 source: desktop/src-tauri/src/main.rs
-line: 1719
+line: 1769
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `redact_removes_a_token_query_parameter` in `deskto
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1719`
+`desktop/src-tauri/src/main.rs:1769`
 
 ## Signature
 

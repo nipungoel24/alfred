@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.the_sweep_identifies_this_process_by_its_real_image_name
 source: desktop/src-tauri/src/main.rs
-line: 2466
+line: 2516
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `the_sweep_identifies_this_process_by_its_real_imag
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2466`
+`desktop/src-tauri/src/main.rs:2516`
 
 ## Signature
 

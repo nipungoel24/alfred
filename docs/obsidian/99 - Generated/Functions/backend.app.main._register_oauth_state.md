@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._register_oauth_state
 source: backend/app/main.py
-line: 81
+line: 84
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Record a pending handshake under the size bound.
 
 ## Location
 
-`backend/app/main.py:81`
+`backend/app/main.py:84`
 
 ## Signature
 

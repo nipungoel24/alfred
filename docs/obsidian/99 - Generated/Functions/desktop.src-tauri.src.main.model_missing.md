@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.model_missing
 source: desktop/src-tauri/src/main.rs
-line: 719
+line: 754
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `model_missing` in `desktop/src-tauri/src/main.rs`.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:719`
+`desktop/src-tauri/src/main.rs:754`
 
 ## Signature
 

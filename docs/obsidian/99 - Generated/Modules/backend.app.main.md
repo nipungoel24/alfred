@@ -37,6 +37,7 @@ tags: [module, backend]
 - `HTTPException` ← `fastapi.HTTPException`
 - `InboxBriefing` ← `backend.app.schemas.InboxBriefing`
 - `JSONResponse` ← `fastapi.responses.JSONResponse`
+- `LazyRepository` ← `backend.app.db.repositories.LazyRepository`
 - `MailEligibilityPolicy` ← `backend.app.mail.eligibility.MailEligibilityPolicy`
 - `ModelPullRequest` ← `backend.app.schemas.ModelPullRequest`
 - `ModelSelectRequest` ← `backend.app.schemas.ModelSelectRequest`

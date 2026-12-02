@@ -23,9 +23,85 @@ from ..mail.eligibility import (
 )
 
 
+class LazyRepository:
+    """A `Repository` that connects on first use, not when it is created.
+
+    `backend.app.main` binds a module-level `repo` that around 120 call sites
+    use as a plain Repository. Binding a real one eagerly meant *importing*
+    that module ran `connect()` — which creates the file, applies the schema
+    and runs migrations. Two test fixtures reload `backend.app.main` after
+    clearing ALFRED_DATABASE_PATH, so `pytest` did all of that to whatever
+    %LOCALAPPDATA% held: the user's real mailbox. ADR-012 finding 7.
+
+    Dependency injection would have been the textbook fix and would have
+    touched every one of those call sites. This changes one line and removes
+    the hazard at its source, because the hazard was the import, not the
+    global.
+
+    Every unknown attribute forwards to the real Repository, so the proxy can
+    be passed to anything that just calls methods on it. Two methods are its
+    own:
+
+    - `connect_now()` so the lifespan can force the connection and keep an
+      unopenable database a startup failure rather than a first-request 500.
+    - `close()`, which stays a no-op while unresolved, so shutting down
+      without ever touching the database does not connect in order to close.
+    """
+
+    __slots__ = ("_path", "_real")
+
+    def __init__(self, path):
+        object.__setattr__(self, "_path", path)
+        object.__setattr__(self, "_real", None)
+
+    def connect_now(self) -> "Repository":
+        real = self._real
+        if real is None:
+            real = Repository(self._path)
+            object.__setattr__(self, "_real", real)
+        return real
+
+    @property
+    def is_connected(self) -> bool:
+        return self._real is not None
+
+    def close(self):
+        real = self._real
+        if real is not None:
+            real.close()
+
+    def __getattr__(self, name):
+        # Only reached for names that are not slots, methods or properties
+        # of this class, i.e. everything Repository actually exposes.
+        return getattr(self.connect_now(), name)
+
+    def __setattr__(self, name, value):
+        if name in LazyRepository.__slots__:
+            object.__setattr__(self, name, value)
+        else:
+            setattr(self.connect_now(), name, value)
+
+    def __repr__(self):
+        state = "connected" if self.is_connected else "not connected"
+        return f"<LazyRepository {self._path} ({state})>"
+
+
 class Repository:
     def __init__(self, path):
         self.con = connect(path)
+
+    def connect_now(self) -> "Repository":
+        """Already connected; here it is.
+
+        Present so a Repository and a LazyRepository are interchangeable.
+        Tests substitute a real Repository for `backend.app.main.repo`, and
+        `lifespan` calls this on whatever happens to be bound.
+        """
+        return self
+
+    @property
+    def is_connected(self) -> bool:
+        return self.con is not None
 
     def close(self):
         """Close the database connection."""

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.upsert_email_commit
 source: backend/app/db/repositories.py
-line: 75
+line: 151
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Insert or update a single email with immediate commit.
 
 ## Location
 
-`backend/app/db/repositories.py:75`
+`backend/app/db/repositories.py:151`
 
 ## Signature
 

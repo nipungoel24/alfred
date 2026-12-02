@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.ai_model_pull
 source: backend/app/main.py
-line: 1060
+line: 1068
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Start downloading a model. Idempotent — returns live progress.
 
 ## Location
 
-`backend/app/main.py:1060`
+`backend/app/main.py:1068`
 
 ## Parameters
 

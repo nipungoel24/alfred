@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.duplicate_and_malformed_tasklist_rows_are_discarded
 source: desktop/src-tauri/src/main.rs
-line: 2432
+line: 2482
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `duplicate_and_malformed_tasklist_rows_are_discarde
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2432`
+`desktop/src-tauri/src/main.rs:2482`
 
 ## Signature
 

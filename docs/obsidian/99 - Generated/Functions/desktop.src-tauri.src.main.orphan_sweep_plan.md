@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.orphan_sweep_plan
 source: desktop/src-tauri/src/main.rs
-line: 1126
+line: 1161
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `orphan_sweep_plan` in `desktop/src-tauri/src/main.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1126`
+`desktop/src-tauri/src/main.rs:1161`
 
 ## Signature
 

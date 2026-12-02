@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.dismiss_task
 source: backend/app/main.py
-line: 1299
+line: 1307
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Durable "Not a task": hides the task and suppresses re-derivation.
 
 ## Location
 
-`backend/app/main.py:1299`
+`backend/app/main.py:1307`
 
 ## Signature
 

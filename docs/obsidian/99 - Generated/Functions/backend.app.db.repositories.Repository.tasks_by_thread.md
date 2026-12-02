@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.tasks_by_thread
 source: backend/app/db/repositories.py
-line: 827
+line: 903
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Get tasks linked to a specific thread, optionally account-scoped.
 
 ## Location
 
-`backend/app/db/repositories.py:827`
+`backend/app/db/repositories.py:903`
 
 ## Signature
 

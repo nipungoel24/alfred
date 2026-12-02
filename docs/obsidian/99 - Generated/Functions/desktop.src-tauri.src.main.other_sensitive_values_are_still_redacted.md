@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.other_sensitive_values_are_still_redacted
 source: desktop/src-tauri/src/main.rs
-line: 2179
+line: 2229
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `other_sensitive_values_are_still_redacted` in `des
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2179`
+`desktop/src-tauri/src/main.rs:2229`
 
 ## Signature
 

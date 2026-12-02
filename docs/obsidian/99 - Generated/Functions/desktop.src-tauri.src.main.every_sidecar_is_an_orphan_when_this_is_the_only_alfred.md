@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.every_sidecar_is_an_orphan_when_this_is_the_only_alfred
 source: desktop/src-tauri/src/main.rs
-line: 2442
+line: 2492
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `every_sidecar_is_an_orphan_when_this_is_the_only_a
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2442`
+`desktop/src-tauri/src/main.rs:2492`
 
 ## Signature
 

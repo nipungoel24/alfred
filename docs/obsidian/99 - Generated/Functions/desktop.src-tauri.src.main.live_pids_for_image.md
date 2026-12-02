@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.live_pids_for_image
 source: desktop/src-tauri/src/main.rs
-line: 1087
+line: 1122
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `live_pids_for_image` in `desktop/src-tauri/src/mai
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1087`
+`desktop/src-tauri/src/main.rs:1122`
 
 ## Signature
 

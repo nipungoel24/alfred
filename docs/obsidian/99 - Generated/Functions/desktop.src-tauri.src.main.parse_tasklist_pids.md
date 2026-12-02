@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.parse_tasklist_pids
 source: desktop/src-tauri/src/main.rs
-line: 1062
+line: 1097
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `parse_tasklist_pids` in `desktop/src-tauri/src/mai
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1062`
+`desktop/src-tauri/src/main.rs:1097`
 
 ## Signature
 

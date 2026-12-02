@@ -69,9 +69,27 @@ function displayName(file, symbolName) {
   return `${relSource(file).replace(/\.(ts|tsx)$/, "").replace(/\//g, ".")}.${symbolName}`;
 }
 
+// Windows forbids \ / : * ? " < > | in a filename and rejects trailing dots
+// or spaces. TypeScript test notes are named from the `it(...)` string, so a
+// test called
+//   renders an error state, never "no deadlines", when the request fails
+// produced ENOENT and aborted the whole TypeScript pass — which is why the
+// vault has had no frontend notes. docs/Memory.md finding 3 recorded this as
+// a path-length error; it is not, it is the quotes. The qualified name is
+// unchanged inside the note, only the filename is sanitised.
+function safeNoteName(name) {
+  return name
+    .replace(/[\\/:*?"<>|]/g, "-")
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f]/g, "")
+    .replace(/[. ]+$/, "");
+}
+
 function writeNote(filePath, content) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, content, "utf8");
+  const dir = path.dirname(filePath);
+  const base = safeNoteName(path.basename(filePath, ".md"));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${base}.md`), content, "utf8");
 }
 
 function unwrapJsx(expr) {

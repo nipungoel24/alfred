@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.config
 source: backend/app/main.py
-line: 695
+line: 703
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Purpose inferred from usage: `config` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:695`
+`backend/app/main.py:703`
 
 ## Signature
 

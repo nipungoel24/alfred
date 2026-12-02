@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.reveal_main_window
 source: desktop/src-tauri/src/main.rs
-line: 1439
+line: 1474
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `reveal_main_window` in `desktop/src-tauri/src/main
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1439`
+`desktop/src-tauri/src/main.rs:1474`
 
 ## Signature
 

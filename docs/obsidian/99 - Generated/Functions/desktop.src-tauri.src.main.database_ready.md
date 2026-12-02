@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.database_ready
 source: desktop/src-tauri/src/main.rs
-line: 713
+line: 748
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `database_ready` in `desktop/src-tauri/src/main.rs`
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:713`
+`desktop/src-tauri/src/main.rs:748`
 
 ## Signature
 

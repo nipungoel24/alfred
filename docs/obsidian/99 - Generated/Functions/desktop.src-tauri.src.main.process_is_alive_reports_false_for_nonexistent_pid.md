@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.process_is_alive_reports_false_for_nonexistent_pid
 source: desktop/src-tauri/src/main.rs
-line: 2411
+line: 2461
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `process_is_alive_reports_false_for_nonexistent_pid
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2411`
+`desktop/src-tauri/src/main.rs:2461`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.provider_message_id_for
 source: backend/app/db/repositories.py
-line: 115
+line: 191
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Persisted provider message id for a local id (None when unknown).
 
 ## Location
 
-`backend/app/db/repositories.py:115`
+`backend/app/db/repositories.py:191`
 
 ## Signature
 

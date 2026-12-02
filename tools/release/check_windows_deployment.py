@@ -417,3 +417,38 @@ def test_credential_store_is_fail_closed() -> None:
     # Check the struct field, not the history note that mentions it.
     assert "POINTER(ctypes.BYTE)" not in store
     assert "POINTER(ctypes.c_ubyte)" in store
+
+def test_the_start_line_is_logged_after_single_instance_arbitration() -> None:
+    """One `desktop.start` per launch, not one per double-click.
+
+    `main()` runs in every launched process. The single-instance plugin
+    decides which one survives during `Builder::build()`, so an info-level
+    start line before that point is emitted by processes that are about to
+    exit — five `desktop.start` lines in three seconds on 2026-10-12, which
+    read as five app starts. Memory.md finding 5.
+
+    The authoritative line therefore belongs in `setup()`, which only the
+    surviving instance reaches.
+    """
+    source = _read(ROOT / "desktop/src-tauri/src/main.rs")
+    start_of_main = source.index("fn main() {")
+    builder = source.index("tauri::Builder::default()", start_of_main)
+    setup = source.index(".setup(", builder)
+
+    # Comments in this region legitimately explain the defect by name, so
+    # only code counts.
+    pre_arbitration = "\n".join(
+        line
+        for line in source[start_of_main:builder].splitlines()
+        if not line.lstrip().startswith("//")
+    )
+    assert "desktop.start" not in pre_arbitration, (
+        "desktop.start is logged before single-instance arbitration; every "
+        "launched process reaches it, including the ones that exit"
+    )
+    after_setup = source[setup:]
+    assert '"desktop.start version=' in after_setup, (
+        "the authoritative start line should be emitted from setup()"
+    )
+    # A second launch is still visible, from the instance that handles it.
+    assert "desktop.second_launch" in source

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories
 qualified_name: backend.app.db.repositories.Repository
 source: backend/app/db/repositories.py
-line: 26
+line: 89
 status: active
 tags: [database, class]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `Repository` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:26`
+`backend/app/db/repositories.py:89`
 
 ## Called By
 
@@ -60,6 +60,7 @@ Purpose inferred from usage: `Repository` in `backend/app/db/repositories.py`.
 - [[backend.tests.test_identity_migration.test_non_hex_scoped_identities_never_double_prefix|test_non_hex_scoped_identities_never_double_prefix]]
 - [[backend.tests.test_identity_migration.test_null_provider_rows_exempt_from_uniqueness|test_null_provider_rows_exempt_from_uniqueness]]
 - [[backend.tests.test_identity_migration.test_provider_uniqueness_enforced|test_provider_uniqueness_enforced]]
+- [[backend.tests.test_lazy_repository.test_a_real_repository_satisfies_the_same_contract|test_a_real_repository_satisfies_the_same_contract]]
 - [[backend.tests.test_model_endpoints.client|client]]
 - [[backend.tests.test_multi_account.test_account_credentials_isolation|test_account_credentials_isolation]]
 - [[backend.tests.test_multi_account.test_account_id_stored_correctly|test_account_id_stored_correctly]]

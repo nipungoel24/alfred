@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.own_image_name
 source: desktop/src-tauri/src/main.rs
-line: 1105
+line: 1140
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `own_image_name` in `desktop/src-tauri/src/main.rs`
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1105`
+`desktop/src-tauri/src/main.rs:1140`
 
 ## Signature
 

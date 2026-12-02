@@ -147,3 +147,7 @@ def test_no_fixture_unsets_the_live_mailbox_guard():
         "these unset the live-mailbox guard; redirect to "
         f"conftest.SESSION_DATABASE instead: {offenders}"
     )
+
+
+def test_the_start_line_is_logged_after_single_instance_arbitration():
+    contract.test_the_start_line_is_logged_after_single_instance_arbitration()

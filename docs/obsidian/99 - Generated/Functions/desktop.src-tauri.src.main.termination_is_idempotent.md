@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.termination_is_idempotent
 source: desktop/src-tauri/src/main.rs
-line: 2146
+line: 2196
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `termination_is_idempotent` in `desktop/src-tauri/s
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2146`
+`desktop/src-tauri/src/main.rs:2196`
 
 ## Signature
 

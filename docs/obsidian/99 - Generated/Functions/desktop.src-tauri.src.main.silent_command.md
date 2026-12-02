@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.silent_command
 source: desktop/src-tauri/src/main.rs
-line: 1027
+line: 1062
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `silent_command` in `desktop/src-tauri/src/main.rs`
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1027`
+`desktop/src-tauri/src/main.rs:1062`
 
 ## Signature
 

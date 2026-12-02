@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.nothing_running_means_nothing_to_kill
 source: desktop/src-tauri/src/main.rs
-line: 2460
+line: 2510
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `nothing_running_means_nothing_to_kill` in `desktop
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:2460`
+`desktop/src-tauri/src/main.rs:2510`
 
 ## Signature
 

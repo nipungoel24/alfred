@@ -546,6 +546,46 @@
       "source": "backend/app/db/database.py"
     },
     {
+      "id": "backend.app.db.repositories.LazyRepository",
+      "type": "class",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.__getattr__",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.__init__",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.__repr__",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.__setattr__",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.close",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.connect_now",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.LazyRepository.is_connected",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
       "id": "backend.app.db.repositories.Repository",
       "type": "class",
       "source": "backend/app/db/repositories.py"
@@ -619,6 +659,11 @@
       "id": "backend.app.db.repositories.Repository.con.execute",
       "type": "external",
       "source": null
+    },
+    {
+      "id": "backend.app.db.repositories.Repository.connect_now",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
     },
     {
       "id": "backend.app.db.repositories.Repository.credentials",
@@ -722,6 +767,11 @@
     },
     {
       "id": "backend.app.db.repositories.Repository.failed_job_count",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.Repository.is_connected",
       "type": "function",
       "source": "backend/app/db/repositories.py"
     },
@@ -2621,6 +2671,66 @@
       "source": "backend/tests/test_identity_migration.py"
     },
     {
+      "id": "backend.tests.test_lazy_repository.reloaded_main",
+      "type": "function",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_a_real_repository_satisfies_the_same_contract",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_attribute_writes_reach_the_real_repository",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_close_closes_a_connected_repository",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_close_on_an_unused_repository_does_not_connect",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_creating_one_opens_nothing",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_importing_backend_app_main_creates_no_database",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_methods_forward_to_a_real_repository",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_repeated_access_reuses_one_connection",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_repr_says_whether_it_is_connected",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_the_app_lifespan_opens_the_database",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
+      "id": "backend.tests.test_lazy_repository.test_the_first_attribute_access_connects",
+      "type": "test",
+      "source": "backend/tests/test_lazy_repository.py"
+    },
+    {
       "id": "backend.tests.test_legacy_data_migration._make_legacy",
       "type": "function",
       "source": "backend/tests/test_legacy_data_migration.py"
@@ -4246,6 +4356,11 @@
       "source": "backend/tests/test_windows_deployment_contract.py"
     },
     {
+      "id": "backend.tests.test_windows_deployment_contract.test_the_start_line_is_logged_after_single_instance_arbitration",
+      "type": "test",
+      "source": "backend/tests/test_windows_deployment_contract.py"
+    },
+    {
       "id": "backend.tests.test_windows_deployment_contract.test_user_data_deletion_is_guarded_by_the_checkbox_and_skips_upgrades",
       "type": "test",
       "source": "backend/tests/test_windows_deployment_contract.py"
@@ -4326,7 +4441,17 @@
       "source": null
     },
     {
+      "id": "desktop.src-tauri.src.main.a_fatal_phase_published_through_the_supervisor_keeps_its_diagnostic",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
       "id": "desktop.src-tauri.src.main.a_filter_that_matches_nothing_yields_no_pids",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.a_fresh_registry_is_not_shutting_down",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4346,7 +4471,17 @@
       "source": "desktop/src-tauri/src/main.rs"
     },
     {
+      "id": "desktop.src-tauri.src.main.a_new_supervisor_starts_at_boot_with_no_connection_details",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
       "id": "desktop.src-tauri.src.main.a_restart_hands_ownership_to_the_new_child_only",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.a_state_subscriber_sees_every_supervisor_publish",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4357,6 +4492,11 @@
     },
     {
       "id": "desktop.src-tauri.src.main.a_terminal_failure_terminates_the_owned_child_and_leaves_no_orphan",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.a_transition_overrides_the_generation_it_is_given",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4546,6 +4686,11 @@
       "source": "desktop/src-tauri/src/main.rs"
     },
     {
+      "id": "desktop.src-tauri.src.main.is_shutting_down",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
       "id": "desktop.src-tauri.src.main.is_terminal_failure",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
@@ -4597,6 +4742,11 @@
     },
     {
       "id": "desktop.src-tauri.src.main.main",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.mock_supervisor",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4706,6 +4856,21 @@
       "source": "desktop/src-tauri/src/main.rs"
     },
     {
+      "id": "desktop.src-tauri.src.main.publish_carries_the_port_and_token_forward",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.publish_reports_the_supervisors_current_generation",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.publishing_a_phase_through_the_supervisor_updates_its_snapshot",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
       "id": "desktop.src-tauri.src.main.readiness_after_a_generation_survives_a_restart",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
@@ -4742,6 +4907,11 @@
     },
     {
       "id": "desktop.src-tauri.src.main.render_record",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.reserved_port",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4841,7 +5011,22 @@
       "source": "desktop/src-tauri/src/main.rs"
     },
     {
+      "id": "desktop.src-tauri.src.main.terminate_marks_the_shutdown_before_taking_the_target",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.terminate_marks_the_shutdown_even_with_no_target",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
       "id": "desktop.src-tauri.src.main.termination_is_idempotent",
+      "type": "function",
+      "source": "desktop/src-tauri/src/main.rs"
+    },
+    {
+      "id": "desktop.src-tauri.src.main.the_flag_survives_clearing_the_target",
       "type": "function",
       "source": "desktop/src-tauri/src/main.rs"
     },
@@ -4921,6 +5106,1141 @@
       "source": null
     },
     {
+      "id": "frontend.src.App.App",
+      "type": "react_components",
+      "source": "frontend/src/App.tsx"
+    },
+    {
+      "id": "frontend.src.App.SyncOutcome",
+      "type": "types",
+      "source": "frontend/src/App.tsx"
+    },
+    {
+      "id": "frontend.src.api.client.BackendRuntimeInfo",
+      "type": "types",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.StartupPhase",
+      "type": "types",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.StartupStatus",
+      "type": "types",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.api",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.apiBase",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.fetchStartupDiagnostics",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.fetchStartupStatus",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.initApi",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.isTauri",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.isTauriRuntime",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.parseStartupFailure",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.retryStartup",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.setApiCredentials",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.client.sseUrl",
+      "type": "functions",
+      "source": "frontend/src/api/client.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.AIState",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.AiModelInfo",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Analysis",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.AnalysisStatus",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.BackfillStatus",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Briefing",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.BriefingItem",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Email",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.EmailAccount",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.EmailCounts",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Health",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.MailCategory",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.MailFilter",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.MailKind",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.MailScope",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.ModelPullProgress",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Priority",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.SearchFilters",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.Task",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.TaskPriority",
+      "type": "types",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.accounts",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.aiModel",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.analysisRetry",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.analysisStatus",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.analyze",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.backfillAccount",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.briefing",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.cancelAiModelPull",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.connectGmail",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.deleteAccount",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.deleteTask",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.dismissTask",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.draft",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.emailCounts",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.emailDetails",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.emails",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.health",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.patchTaskPriority",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.pauseBackfill",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.pullAiModel",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.regenerateBriefing",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.searchEmailsStructured",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.selectAiModel",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.syncAccount",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.tasks",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.api.emails.toggleTask",
+      "type": "functions",
+      "source": "frontend/src/api/emails.ts"
+    },
+    {
+      "id": "frontend.src.components.ui.AnalysisProgress.AnalysisProgress",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/AnalysisProgress.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.AnalysisProgress.ProgressEvent",
+      "type": "types",
+      "source": "frontend/src/components/ui/AnalysisProgress.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.AnalysisProgress.test.renderWithStatus",
+      "type": "functions",
+      "source": "frontend/src/components/ui/AnalysisProgress.test.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.Settings.SettingsRow",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/Settings.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.Settings.SettingsSection",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/Settings.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.Settings.SettingsValue",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/Settings.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.Settings.StatusIndicator",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/Settings.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.AiUnavailableState",
+      "type": "functions",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.EmptySearchState",
+      "type": "functions",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.EmptyState",
+      "type": "functions",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.ErrorState",
+      "type": "functions",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.NoAccountState",
+      "type": "functions",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.StateBlock",
+      "type": "react_components",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.components.ui.States.Tone",
+      "type": "types",
+      "source": "frontend/src/components/ui/States.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.AccountRow",
+      "type": "react_components",
+      "source": "frontend/src/features/accounts/AccountsPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.AccountRowProps",
+      "type": "types",
+      "source": "frontend/src/features/accounts/AccountsPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.AccountsPage",
+      "type": "react_components",
+      "source": "frontend/src/features/accounts/AccountsPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.backfillSummary",
+      "type": "functions",
+      "source": "frontend/src/features/accounts/AccountsPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.states.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/accounts/AccountsPage.states.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.accounts.AccountsPage.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/accounts/AccountsPage.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.deadlines.DeadlinesPage.DeadlinesPage",
+      "type": "react_components",
+      "source": "frontend/src/features/deadlines/DeadlinesPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.deadlines.DeadlinesPage.DeadlinesPageProps",
+      "type": "types",
+      "source": "frontend/src/features/deadlines/DeadlinesPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.deadlines.DeadlinesPage.error.test.briefing",
+      "type": "functions",
+      "source": "frontend/src/features/deadlines/DeadlinesPage.error.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.deadlines.DeadlinesPage.error.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/deadlines/DeadlinesPage.error.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.deadlines.DeadlinesPage.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/deadlines/DeadlinesPage.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.focus.retention.test.Shell",
+      "type": "react_components",
+      "source": "frontend/src/features/focus.retention.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.focus.retention.test.wrap",
+      "type": "functions",
+      "source": "frontend/src/features/focus.retention.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.focus.retry.test.Probe",
+      "type": "react_components",
+      "source": "frontend/src/features/focus.retry.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.focus.retry.test.Shell",
+      "type": "react_components",
+      "source": "frontend/src/features/focus.retry.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.focus.retry.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/focus.retry.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.onboarding.FirstRunChecklist.FirstRunChecklist",
+      "type": "react_components",
+      "source": "frontend/src/features/onboarding/FirstRunChecklist.tsx"
+    },
+    {
+      "id": "frontend.src.features.onboarding.FirstRunChecklist.Step",
+      "type": "types",
+      "source": "frontend/src/features/onboarding/FirstRunChecklist.tsx"
+    },
+    {
+      "id": "frontend.src.features.onboarding.FirstRunChecklist.StepState",
+      "type": "types",
+      "source": "frontend/src/features/onboarding/FirstRunChecklist.tsx"
+    },
+    {
+      "id": "frontend.src.features.overview.OverviewPage.Metric",
+      "type": "react_components",
+      "source": "frontend/src/features/overview/OverviewPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.overview.OverviewPage.OverviewPage",
+      "type": "react_components",
+      "source": "frontend/src/features/overview/OverviewPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.overview.OverviewPage.OverviewPageProps",
+      "type": "types",
+      "source": "frontend/src/features/overview/OverviewPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.overview.OverviewPage.error.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/overview/OverviewPage.error.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.overview.OverviewPage.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/overview/OverviewPage.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.ModelSetup.ModelDownload",
+      "type": "react_components",
+      "source": "frontend/src/features/settings/ModelSetup.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.ModelSetup.ModelDownloadProps",
+      "type": "types",
+      "source": "frontend/src/features/settings/ModelSetup.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.ModelSetup.ModelSetup",
+      "type": "react_components",
+      "source": "frontend/src/features/settings/ModelSetup.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.SettingsPage.SettingsPage",
+      "type": "react_components",
+      "source": "frontend/src/features/settings/SettingsPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.SettingsPage.error.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/settings/SettingsPage.error.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.settings.SettingsPage.states.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/settings/SettingsPage.states.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.TasksPage",
+      "type": "react_components",
+      "source": "frontend/src/features/tasks/TasksPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.TasksPageProps",
+      "type": "types",
+      "source": "frontend/src/features/tasks/TasksPage.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.error.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/tasks/TasksPage.error.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.layout.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/tasks/TasksPage.layout.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.layout.test.rows",
+      "type": "functions",
+      "source": "frontend/src/features/tasks/TasksPage.layout.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.layout.test.task",
+      "type": "functions",
+      "source": "frontend/src/features/tasks/TasksPage.layout.test.tsx"
+    },
+    {
+      "id": "frontend.src.features.tasks.TasksPage.test.renderPage",
+      "type": "functions",
+      "source": "frontend/src/features/tasks/TasksPage.test.tsx"
+    },
+    {
+      "id": "frontend.src.intelligence.IntelligencePanel.IntelligencePanel",
+      "type": "react_components",
+      "source": "frontend/src/intelligence/IntelligencePanel.tsx"
+    },
+    {
+      "id": "frontend.src.intelligence.IntelligencePanel.IntelligencePanelProps",
+      "type": "types",
+      "source": "frontend/src/intelligence/IntelligencePanel.tsx"
+    },
+    {
+      "id": "frontend.src.intelligence.IntelligencePanel.test.email",
+      "type": "functions",
+      "source": "frontend/src/intelligence/IntelligencePanel.test.tsx"
+    },
+    {
+      "id": "frontend.src.intelligence.IntelligencePanel.test.renderPanel",
+      "type": "functions",
+      "source": "frontend/src/intelligence/IntelligencePanel.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.AppPage",
+      "type": "types",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.IconRail",
+      "type": "react_components",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.IconRailProps",
+      "type": "types",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.NavCounts",
+      "type": "types",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.NavItem",
+      "type": "types",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.NavSection",
+      "type": "types",
+      "source": "frontend/src/layout/IconRail.tsx"
+    },
+    {
+      "id": "frontend.src.layout.IconRail.test.renderRail",
+      "type": "functions",
+      "source": "frontend/src/layout/IconRail.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.GateState",
+      "type": "types",
+      "source": "frontend/src/layout/StartupGate.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.StartupGate",
+      "type": "react_components",
+      "source": "frontend/src/layout/StartupGate.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.StartupGateProps",
+      "type": "types",
+      "source": "frontend/src/layout/StartupGate.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.client",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.flush",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.renderGate",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.renderReadyAndCaptureListener",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.statusFor",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.test.terminalStatus",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.StartupGate.toStartupError",
+      "type": "functions",
+      "source": "frontend/src/layout/StartupGate.tsx"
+    },
+    {
+      "id": "frontend.src.layout.WorkspaceHeader.WorkspaceHeader",
+      "type": "react_components",
+      "source": "frontend/src/layout/WorkspaceHeader.tsx"
+    },
+    {
+      "id": "frontend.src.layout.WorkspaceHeader.WorkspaceHeaderProps",
+      "type": "types",
+      "source": "frontend/src/layout/WorkspaceHeader.tsx"
+    },
+    {
+      "id": "frontend.src.layout.WorkspaceHeader.modifierKey",
+      "type": "functions",
+      "source": "frontend/src/layout/WorkspaceHeader.tsx"
+    },
+    {
+      "id": "frontend.src.layout.WorkspaceHeader.test.renderHeader",
+      "type": "functions",
+      "source": "frontend/src/layout/WorkspaceHeader.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.focus.test.makeIntent",
+      "type": "functions",
+      "source": "frontend/src/layout/focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.focus.test.renderHeader",
+      "type": "functions",
+      "source": "frontend/src/layout/focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.layout.focus.test.renderRail",
+      "type": "functions",
+      "source": "frontend/src/layout/focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.lib.aiState.AiStateMeta",
+      "type": "types",
+      "source": "frontend/src/lib/aiState.ts"
+    },
+    {
+      "id": "frontend.src.lib.aiState.AiTone",
+      "type": "types",
+      "source": "frontend/src/lib/aiState.ts"
+    },
+    {
+      "id": "frontend.src.lib.aiState.aiStateMeta",
+      "type": "functions",
+      "source": "frontend/src/lib/aiState.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.FocusIntent",
+      "type": "types",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.FocusTarget",
+      "type": "types",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.focusTarget",
+      "type": "functions",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.isAttached",
+      "type": "functions",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.useFocusIntent",
+      "type": "hooks",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.focus.useRetryPreservingFocus",
+      "type": "hooks",
+      "source": "frontend/src/lib/focus.ts"
+    },
+    {
+      "id": "frontend.src.lib.openExternal.openExternalUrl",
+      "type": "functions",
+      "source": "frontend/src/lib/openExternal.ts"
+    },
+    {
+      "id": "frontend.src.lib.urlSecurity.isAllowedExternalUrl",
+      "type": "functions",
+      "source": "frontend/src/lib/urlSecurity.ts"
+    },
+    {
+      "id": "frontend.src.mail.CategoryTabs.CategoryTabs",
+      "type": "react_components",
+      "source": "frontend/src/mail/CategoryTabs.tsx"
+    },
+    {
+      "id": "frontend.src.mail.CategoryTabs.CategoryTabsProps",
+      "type": "types",
+      "source": "frontend/src/mail/CategoryTabs.tsx"
+    },
+    {
+      "id": "frontend.src.mail.LinkifiedBody.LinkifiedBody",
+      "type": "react_components",
+      "source": "frontend/src/mail/LinkifiedBody.tsx"
+    },
+    {
+      "id": "frontend.src.mail.LinkifiedBody.LinkifiedBodyProps",
+      "type": "types",
+      "source": "frontend/src/mail/LinkifiedBody.tsx"
+    },
+    {
+      "id": "frontend.src.mail.LinkifiedBody.isSafeUrl",
+      "type": "functions",
+      "source": "frontend/src/mail/LinkifiedBody.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.BackfillStatusLine",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.BackfillStatusList",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.FilterButton",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.KindButton",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.MailWorkspace",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.MailWorkspaceProps",
+      "type": "types",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.SyncReportLine",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.ViewButton",
+      "type": "react_components",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.focus.test.activeInfo",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.focus.test.makeIntent",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.focus.test.renderWorkspace",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.focus.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.persistLaterIds",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.readLaterIds",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MailWorkspace.test.renderWorkspace",
+      "type": "functions",
+      "source": "frontend/src/mail/MailWorkspace.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageList.MessageList",
+      "type": "react_components",
+      "source": "frontend/src/mail/MessageList.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageList.MessageListProps",
+      "type": "types",
+      "source": "frontend/src/mail/MessageList.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.AttachmentInfo",
+      "type": "types",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.MessageReader",
+      "type": "react_components",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.MessageReaderProps",
+      "type": "types",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.RawMeta",
+      "type": "types",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.describeAttachments",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.formatSize",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.formatTimeLong",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.readMeta",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.Meta",
+      "type": "types",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.orderOf",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.readAllCss",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.readReaderCss",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.renderReader",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageReader.test.stripComments",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageReader.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageRow.MessageRow",
+      "type": "react_components",
+      "source": "frontend/src/mail/MessageRow.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageRow.MessageRowProps",
+      "type": "types",
+      "source": "frontend/src/mail/MessageRow.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageRow.RowFilter",
+      "type": "types",
+      "source": "frontend/src/mail/MessageRow.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageRow.bodySnippet",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageRow.tsx"
+    },
+    {
+      "id": "frontend.src.mail.MessageRow.formatTime",
+      "type": "functions",
+      "source": "frontend/src/mail/MessageRow.tsx"
+    },
+    {
+      "id": "frontend.src.mail.SourceEmailPreview.SourceEmailPreview",
+      "type": "react_components",
+      "source": "frontend/src/mail/SourceEmailPreview.tsx"
+    },
+    {
+      "id": "frontend.src.mail.SourceEmailPreview.SourceEmailPreviewProps",
+      "type": "types",
+      "source": "frontend/src/mail/SourceEmailPreview.tsx"
+    },
+    {
+      "id": "frontend.src.mail.SourceEmailPreview.formatDate",
+      "type": "functions",
+      "source": "frontend/src/mail/SourceEmailPreview.tsx"
+    },
+    {
+      "id": "frontend.src.mail.SourceEmailPreview.test.Harness",
+      "type": "react_components",
+      "source": "frontend/src/mail/SourceEmailPreview.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.SourceEmailPreview.test.renderHarness",
+      "type": "functions",
+      "source": "frontend/src/mail/SourceEmailPreview.test.tsx"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.PaneLayout",
+      "type": "types",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.isValidPane",
+      "type": "functions",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.persistLayout",
+      "type": "functions",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.readSavedLayout",
+      "type": "functions",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.validateLayout",
+      "type": "functions",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.SearchFilters",
+      "type": "types",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.buildSearchQueryString",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.escapeValue",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.getSearchFilterChips",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.isValidDate",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.parseSearchQuery",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.search.searchParser.unescapeValue",
+      "type": "functions",
+      "source": "frontend/src/search/searchParser.ts"
+    },
+    {
+      "id": "frontend.src.styles.styles.test.containerQueryBlocks",
+      "type": "functions",
+      "source": "frontend/src/styles/styles.test.ts"
+    },
+    {
+      "id": "frontend.src.styles.styles.test.definedTokens",
+      "type": "functions",
+      "source": "frontend/src/styles/styles.test.ts"
+    },
+    {
+      "id": "frontend.src.styles.styles.test.selectorsIn",
+      "type": "functions",
+      "source": "frontend/src/styles/styles.test.ts"
+    },
+    {
+      "id": "frontend.src.styles.styles.test.stripComments",
+      "type": "functions",
+      "source": "frontend/src/styles/styles.test.ts"
+    },
+    {
+      "id": "frontend.src.styles.styles.test.varReferences",
+      "type": "functions",
+      "source": "frontend/src/styles/styles.test.ts"
+    },
+    {
+      "id": "frontend.src.theme.ThemeProvider.ThemeContextValue",
+      "type": "types",
+      "source": "frontend/src/theme/ThemeProvider.tsx"
+    },
+    {
+      "id": "frontend.src.theme.ThemeProvider.ThemeProvider",
+      "type": "react_components",
+      "source": "frontend/src/theme/ThemeProvider.tsx"
+    },
+    {
+      "id": "frontend.src.theme.ThemeProvider.test.Probe",
+      "type": "react_components",
+      "source": "frontend/src/theme/ThemeProvider.test.tsx"
+    },
+    {
+      "id": "frontend.src.theme.ThemeProvider.useTheme",
+      "type": "hooks",
+      "source": "frontend/src/theme/ThemeProvider.tsx"
+    },
+    {
+      "id": "frontend.src.theme.ThemeToggle.ThemeToggle",
+      "type": "react_components",
+      "source": "frontend/src/theme/ThemeToggle.tsx"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.ResolvedTheme",
+      "type": "types",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.ThemePreference",
+      "type": "types",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.applyTheme",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.readStoredPreference",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.resolveTheme",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.storePreference",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.systemTheme",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.ts"
+    },
+    {
+      "id": "frontend.src.theme.themeStore.test.mockSystemTheme",
+      "type": "functions",
+      "source": "frontend/src/theme/themeStore.test.ts"
+    },
+    {
       "id": "hashlib.sha256",
       "type": "external",
       "source": null
@@ -4952,6 +6272,11 @@
     },
     {
       "id": "httpx.URL",
+      "type": "external",
+      "source": null
+    },
+    {
+      "id": "importlib.reload",
       "type": "external",
       "source": null
     },
@@ -5332,6 +6657,11 @@
     },
     {
       "id": "tools.release.check_windows_deployment.test_the_only_installer_hook_is_the_user_data_deletion_hook",
+      "type": "external",
+      "source": null
+    },
+    {
+      "id": "tools.release.check_windows_deployment.test_the_start_line_is_logged_after_single_instance_arbitration",
       "type": "external",
       "source": null
     },
@@ -8518,6 +9848,61 @@
       "relation": "calls-inferred"
     },
     {
+      "from": "backend.tests.test_lazy_repository.reloaded_main",
+      "to": "importlib.reload",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_a_real_repository_satisfies_the_same_contract",
+      "to": "backend.app.db.repositories.Repository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_attribute_writes_reach_the_real_repository",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_close_closes_a_connected_repository",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_close_on_an_unused_repository_does_not_connect",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_creating_one_opens_nothing",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_methods_forward_to_a_real_repository",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_repeated_access_reuses_one_connection",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_repr_says_whether_it_is_connected",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_the_app_lifespan_opens_the_database",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_lazy_repository.test_the_first_attribute_access_connects",
+      "to": "backend.app.db.repositories.LazyRepository",
+      "relation": "calls"
+    },
+    {
       "from": "backend.tests.test_legacy_data_migration.test_a_blank_override_is_treated_as_absent",
       "to": "backend.app.config.resolve_database_path",
       "relation": "calls"
@@ -10880,6 +12265,11 @@
     {
       "from": "backend.tests.test_windows_deployment_contract.test_the_only_installer_hook_is_the_user_data_deletion_hook",
       "to": "tools.release.check_windows_deployment.test_the_only_installer_hook_is_the_user_data_deletion_hook",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_windows_deployment_contract.test_the_start_line_is_logged_after_single_instance_arbitration",
+      "to": "tools.release.check_windows_deployment.test_the_start_line_is_logged_after_single_instance_arbitration",
       "relation": "calls-inferred"
     },
     {

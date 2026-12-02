@@ -6,7 +6,7 @@ layer: backend
 module: desktop.src-tauri.src.main
 qualified_name: desktop.src-tauri.src.main.start
 source: desktop/src-tauri/src/main.rs
-line: 1370
+line: 1405
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `start` in `desktop/src-tauri/src/main.rs`.
 
 ## Location
 
-`desktop/src-tauri/src/main.rs:1370`
+`desktop/src-tauri/src/main.rs:1405`
 
 ## Signature
 
