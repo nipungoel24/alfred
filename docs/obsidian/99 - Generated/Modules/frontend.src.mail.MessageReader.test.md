@@ -23,7 +23,7 @@ tags: [module, frontend]
 - `node:fs` â† readFileSync
 - `node:url` â† fileURLToPath
 - `node:path` â† dirname, join
-- `@testing-library/react` â† render, screen, fireEvent, waitFor, within
+- `@testing-library/react` â† act, render, screen, fireEvent, waitFor, within
 - `@tanstack/react-query` â† QueryClient, QueryClientProvider
 - `./MessageReader` â† MessageReader
 - `../api/emails` â† Email

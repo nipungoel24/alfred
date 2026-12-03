@@ -1,0 +1,36 @@
+name: Feature Request
+description: Propose an enhancement that fits Alfred's local-first, read-only architecture.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing a feature, please review the deliberate non-goals in [`docs/PRD.md`](https://github.com/nipungoel24/alfred/blob/main/docs/PRD.md#15-non-goals)
+        (Alfred is local-first, Windows-first, Gmail read-only, and zero-telemetry).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What user workflow or pain point does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the desired behavior and any UI, API, or privacy considerations.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Architecture alignment
+      options:
+        - label: Works strictly locally without sending mail content to external cloud AI services
+          required: true
+        - label: Preserves Gmail read-only scope (no send/modify/delete)
+          required: true

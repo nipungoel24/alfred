@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MessageReader } from './MessageReader';
 import type { Email } from '../api/emails';
@@ -344,10 +344,14 @@ describe('MessageReader — actions', () => {
     vi.useFakeTimers();
     try {
       fireEvent.click(screen.getByRole('button', { name: /copy/i }));
-      await vi.advanceTimersByTimeAsync(0);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
       expect(screen.getByRole('button', { name: /copied/i })).toBeInTheDocument();
 
-      await vi.advanceTimersByTimeAsync(2000);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
     } finally {
       vi.useRealTimers();
     }

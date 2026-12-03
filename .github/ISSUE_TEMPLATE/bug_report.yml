@@ -1,0 +1,67 @@
+name: Bug Report
+description: Report a reproducible defect in Alfred (Windows desktop app, backend, or installer).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Alfred. **Do not include OAuth tokens, `.env` contents, or private email bodies.**
+        For security vulnerabilities, please use [GitHub Security Advisories](https://github.com/nipungoel24/alfred/security/advisories/new) instead of opening a public issue.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to reproduce the issue.
+      placeholder: |
+        1. Launch Alfred
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Startup / Desktop shell (Tauri / Rust)
+        - Mail workspace / UI (React)
+        - Gmail sync / OAuth
+        - Local AI / Ollama
+        - Tasks / Deadlines / Briefing
+        - Installer / Build / Packaging
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit SHA
+      description: Run `git rev-parse --short HEAD` or copy `version` / `git_commit` from `release-manifest.json`.
+      placeholder: "e.g. 0.1.0 (1d40b74)"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Windows & Ollama version
+      placeholder: "e.g. Windows 11 23H2 x64, Ollama 0.x.x, qwen3:4b"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt (redacted)
+      description: Paste relevant lines from `%LOCALAPPDATA%\AlfredData\logs\desktop.log` if applicable. Verify no personal email addresses or secrets are included.
+      render: text

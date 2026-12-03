@@ -1,3 +1,7 @@
+> [!WARNING]
+> **LEGACY — DO NOT USE (`ADR-006`)**
+> This document describes the retired January 2026 Streamlit/CSV prototype (`src/`, `config/`, `Data_clean/`). It is preserved in-tree for project history only. For the modern Alfred desktop architecture (FastAPI + SQLite FTS5 + local Ollama + React + Tauri), see [README.md](README.md) and [docs/PRD.md](docs/PRD.md).
+
 # Email Inbox Organizer - Data Pipeline
 
 ## Overview

@@ -1,5 +1,5 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { EmailAccount } from '../../api/emails';
 
@@ -224,12 +224,14 @@ describe('AccountsPage — account needing authentication', () => {
 
     // The callback page is served by the backend, so only its origin may
     // report a completed handshake.
-    window.dispatchEvent(
-      new MessageEvent('message', {
-        data: 'auth_success',
-        origin: 'http://127.0.0.1:8765',
-      }),
-    );
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: 'auth_success',
+          origin: 'http://127.0.0.1:8765',
+        }),
+      );
+    });
 
     await waitFor(() => expect(fetchAccountsMock.mock.calls.length).toBeGreaterThan(before));
   });

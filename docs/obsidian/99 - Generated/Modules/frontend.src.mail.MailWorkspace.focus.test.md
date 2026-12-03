@@ -20,7 +20,7 @@ tags: [module, frontend]
 ## Imports
 
 - `vitest` â† beforeEach, describe, it, expect, vi
-- `@testing-library/react` â† render, screen, fireEvent, waitFor
+- `@testing-library/react` â† act, render, screen, fireEvent, waitFor
 - `@tanstack/react-query` â† QueryClient, QueryClientProvider
 - `./MailWorkspace` â† MailWorkspace
 - `../lib/focus` â† FocusIntentContext

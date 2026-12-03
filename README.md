@@ -1,6 +1,13 @@
 # Alfred
 
+[![CI](https://github.com/nipungoel24/alfred/actions/workflows/ci.yml/badge.svg)](https://github.com/nipungoel24/alfred/actions/workflows/ci.yml)
+![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0f8484)
+![Gmail: Read-Only](https://img.shields.io/badge/Gmail-read--only-0f8484)
+![AI: Local Ollama](https://img.shields.io/badge/AI-local%20Ollama-0f8484)
+
 **A local-first Gmail command center for Windows.**
+
+[Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Architecture Decisions](docs/decisions/) · [Product Requirements](docs/PRD.md)
 
 Alfred keeps a local mirror of your Gmail mailbox and uses a local Ollama model to help surface what matters: summaries, priority, replies needed, tasks, deadlines, search, and briefing-style views.
 
@@ -418,9 +425,7 @@ Check `backend/.env` and make sure `GMAIL_CLIENT_ID` is not the placeholder valu
 If you are running an installed build, changing the source `.env` after packaging is not enough. Re-run:
 
 ```powershell
-python backend\build_sidecar.py
-cd desktop\src-tauri
-cargo tauri build
+powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 ```
 
 Then reinstall the new build.
@@ -444,53 +449,46 @@ Alfred searches its **local synchronized cache**. Confirm the relevant account/h
 # Current alpha limitations
 
 - Windows + Gmail only.
-- No Gmail sending/modification; Alfred currently uses read-only Gmail access.
+- No Gmail sending/modification; Alfred uses read-only Gmail access (`gmail.readonly`).
 - Ollama is an external prerequisite for AI features.
 - Local-model classifications, tasks, deadlines, and drafts can be wrong; always verify important output against the source message.
-- The public installer/update/signing pipeline is not complete.
 - No official GitHub Release binary is currently published.
-- Preview installers are unsigned.
-- Repository CI is not yet enforced as a required merge gate.
-- Public OAuth/distribution onboarding still needs hardening before Alfred should be presented as production-ready software.
+- Preview installers are unsigned ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)); SHA-256 checksums (`SHA256SUMS.txt`) are generated alongside every build.
+- Branch protection / required CI merge gates and clean-machine uninstall verification are still pending before a public production release.
 
 ## What should happen before a public production release
 
 At minimum, Alfred should have:
 
-- a reproducible GitHub release workflow;
-- required CI checks and branch protection;
-- Authenticode/code signing for Windows releases;
+- a verified clean-runner GitHub Actions release build (`.github/workflows/release.yml` with `GMAIL_CLIENT_ID`);
+- required CI checks and branch protection on `main`;
+- Authenticode code signing for Windows releases (or explicit preview distribution notice per [ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md));
 - a deliberate Google OAuth production/verification strategy;
-- tested installer upgrade/uninstall behavior across clean machines;
-- documented backup/recovery and data migration policy;
-- public security/privacy documentation and issue-reporting process;
+- tested installer install → launch → quit → uninstall behavior on a clean Windows profile;
 - broader real-world testing across Windows machines, Gmail accounts, mailbox sizes, and failure scenarios.
 
 ---
 
 # Repository notes
 
-The modern product lives primarily in:
+The modern product lives in:
 
 ```text
-backend/             FastAPI backend, Gmail integration, SQLite, local AI
+backend/             FastAPI backend, Gmail integration, SQLite FTS5, local AI
 frontend/            React + TypeScript + Vite desktop UI
-desktop/src-tauri/   Tauri/Rust Windows shell and installer configuration
+desktop/src-tauri/   Tauri 2 / Rust Windows shell and NSIS installer configuration
+tools/               Release pipeline, secret scanner, install verifier, docs generator
+docs/decisions/      Architecture Decision Records (ADR-001 through ADR-014)
 docs/obsidian/       Engineering knowledge base
+.github/workflows/   Windows CI (ci.yml) and NSIS release build (release.yml)
 ```
 
-An earlier Streamlit/LangGraph prototype remains in legacy paths in the repository for historical reference. Do not use the root legacy `requirements.txt` as the dependency file for the modern application.
+An earlier Streamlit/LangGraph prototype remains in legacy paths (`src/`, `config/`, `Data_clean/`, `PIPELINE.md`, root `requirements.txt`) strictly for historical reference under [ADR-006](docs/decisions/ADR-006-legacy-streamlit-stays-marked.md). Do not use it.
 
 ---
 
-## Contributing / testing
+## Contributing & Security
 
-Alfred is still a preview project. If you test it, useful bug reports include:
-
-- the Alfred build ID from **Settings → About**;
-- Windows version;
-- whether the problem occurred in an installed build or development mode;
-- the relevant feature (startup, Gmail sync, search, AI, tasks, resizing, etc.);
-- sanitized logs/error text and clear reproduction steps.
-
-Never attach OAuth tokens, credentials, raw private email content, or your live Alfred SQLite database to a public issue.
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, coding standards, and verification commands across Python, TypeScript, and Rust.
+- **Security:** See [SECURITY.md](SECURITY.md) for Alfred's security architecture, Windows DPAPI threat model, and private vulnerability reporting.
+- **Bug reports:** Use the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.yml) and include the Alfred build ID from **Settings → About**, Windows version, and redacted logs. Never attach OAuth tokens, credentials, raw private email content, or your live Alfred SQLite database to a public issue.

@@ -75,7 +75,7 @@ describe('OverviewPage', () => {
   });
 
   it('falls back to the loaded email list when counts are missing', async () => {
-    fetchCountsMock.mockResolvedValue(undefined);
+    fetchCountsMock.mockResolvedValue(null as never);
     fetchEmailsMock.mockResolvedValue([{ id: 'e1', subject: 'A', sender: 'x', recipients: [], body: '', label_ids: [], received_at: '2026-08-01T00:00:00Z' }]);
     fetchBriefingMock.mockResolvedValue({ executive_summary: '', total_emails: 0 });
 
@@ -133,6 +133,14 @@ describe('OverviewPage', () => {
     const onOpenEmail = vi.fn();
     fetchCountsMock.mockResolvedValue({ active_inbox: 1, all_mail: 1, excluded: 0, categories: {} as never });
     fetchEmailsMock.mockResolvedValue([]);
+    fetchDetailsMock.mockResolvedValue({
+      id: 'email_exact_1',
+      sender: 'boss@work.com',
+      sender_name: 'Boss',
+      subject: 'Q3 planning needed',
+      body: 'Please send the plan.',
+      received_at: '2026-08-17T09:00:00Z',
+    });
     fetchBriefingMock.mockResolvedValue({
       executive_summary: '',
       total_emails: 1,

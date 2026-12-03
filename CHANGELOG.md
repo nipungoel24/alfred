@@ -1,171 +1,40 @@
-# 📋 CHANGELOG - Bug Fixes Applied
+# Changelog
 
-**Date:** January 17, 2026  
-**Status:** ✅ ALL ISSUES FIXED - APP RUNNING WITH MULTI-LLM SUPPORT (AZURE, GEMINI, OPENAI)
+All notable changes to Alfred are documented in this file.
 
----
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## ✅ FIX #5: Google Gemini Flash 1.5 Integration (LATEST!)
+> **Note:** Alfred is currently pre-release alpha software (`0.1.0` on `main`). No official GitHub Release binary has been published yet; build from source using `tools/release/build_release.ps1` as documented in [README.md](README.md).
 
-**Date Applied:** January 17, 2026, 02:15:00  
-**Status:** ✅ ACTIVE AND TESTED
+## [Unreleased] — 0.1.0 Alpha
 
-**Problem:** App supported only Azure OpenAI; needed multi-LLM provider support for flexibility
-
-**Solution:** Integrated Google Gemini Flash 1.5 as secondary provider with intelligent fallback hierarchy
-
-**Provider Priority:**
-1. **Azure OpenAI (gpt-4o)** - Primary (Enterprise tier)
-2. **Google Gemini Flash 1.5** - Secondary (Free tier)
-3. **Standard OpenAI (gpt-4-turbo)** - Fallback
-
-**Files Modified:**
-- `requirements.txt` - Added `langchain-google-genai>=0.0.10`
-- `.env` - Added GEMINI_API_KEY and GEMINI_MODEL
-- `config/settings.py` - Added load_dotenv(), Gemini configuration, provider selection logic
-- `src/agents.py` - Enhanced get_llm() function with Gemini support
-
-**Packages Installed:**
-- langchain-google-genai (4.2.0)
-- google-genai (1.59.0)
-- google-auth (2.47.0)
-- Additional auth/crypto dependencies
-
-**Testing Results:** ✅ PASSED
-- Google Generative AI import: OK
-- Configuration loading: OK
-- Provider selection: OK (Azure selected as primary)
-- Fallback chain: Ready to test
-
-**Documentation:** See [GEMINI_INTEGRATION.md](GEMINI_INTEGRATION.md)
+### Added
+- **Desktop shell & startup reliability (Gate 1):**
+  - Tauri 2 desktop shell (`desktop/src-tauri`) with single-instance guard, ownership-tracked FastAPI sidecar lifecycle (`ADR-011`), zero flashing Windows console windows, and structured `StartupGate` diagnostic phases.
+  - Per-user data-directory isolation (`%LOCALAPPDATA%\AlfredData`) separated from install binaries (`%LOCALAPPDATA%\Alfred`), with verified NSIS uninstall hooks (`ADR-012`).
+- **Local AI & Gmail OAuth onboarding (Gate 2):**
+  - Local Ollama supervisor (`backend/app/ai/supervisor.py`) with detached auto-start, model catalog selection, live streaming download progress, clean cancellation, and interrupted-download recovery.
+  - Gmail OAuth 2.0 + PKCE via system browser (`@tauri-apps/plugin-opener`), bounded TTL OAuth state registry, strict `postMessage` origin validation, multi-account sync, and read-only scopes (`gmail.readonly`, `userinfo.email`).
+  - Local SQLite FTS5/BM25 full-text search with structured filters (`from:`, `subject:`, `is:unread`, `is:important`, `in:inbox`) and traceable AI-derived tasks/deadlines.
+- **Design system, UX & accessibility (Gate 3):**
+  - Teal brand design system (`ADR-005`) across Dark and Light themes, zero ambient orbs or decorative motion loops, and global `prefers-reduced-motion` support.
+  - Single `<h1>` per page, skip-to-content link, WAI-ARIA `listbox`/`option` roving-tabindex message navigation (`ArrowDown`/`ArrowUp`/`Home`/`End`), `Ctrl+1`–`Ctrl+6` page shortcuts, `Ctrl+K` search focus, and discoverable `?` keyboard shortcuts dialog.
+  - Verified zero horizontal overflow at `900px` and `1280px` in both themes.
+- **Performance & virtualization (Gate 4):**
+  - Route-level `React.lazy` code splitting and Vite vendor chunking (entry JS reduced `406.81 kB → 64.51 kB`, largest chunk `178.14 kB`), four-sheet CSS architecture, and `@tanstack/react-virtual` message list virtualization (5,000 messages mount `< 40` DOM rows).
+- **Security hardening (Gate 5):**
+  - Secret-free packaged sidecar builds (`ADR-010`) with byte-level `scan_release_secrets.py` verification and runtime refusal of `GMAIL_CLIENT_SECRET` in frozen mode.
+  - Windows DPAPI credential encryption (fail-closed, version-tagged), 256-bit OS CSPRNG session token with constant-time comparison, disabled `/docs`/`/openapi.json` in packaged runs, uniform JSON error envelope, RFC-3986 OAuth URL encoding, and redacting desktop logs.
+  - Pinned `allowDowngrades: false` and `downloadBootstrapper` WebView2 policy (`ADR-013`).
+- **Distribution, branding & CI (Gate 7):**
+  - Full teal Alfred brand icon asset set (`tools/generate_icons.py`, SVG, 16–512 px PNGs, multi-size `icon.ico`, NSIS `installerIcon`) and complete publisher metadata in `tauri.conf.json`.
+  - Documented NSIS-only Windows packaging and unsigned preview checksum policy (`ADR-014`).
+  - Canonical build pipeline (`tools/release/build_release.ps1`) emitting single-source `release-manifest.json` and `SHA256SUMS.txt`, extended `tools/release/verify_windows_install.ps1` (orphan process & ADR-012 checks), and GitHub Actions CI (`.github/workflows/ci.yml`) + Windows release workflow (`.github/workflows/release.yml`).
+- **Governance & documentation:**
+  - Architecture Decision Records (`docs/decisions/ADR-001` through `ADR-014`), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and automated Obsidian knowledge-graph generation.
 
 ---
 
-## ✅ FIX #4: Azure OpenAI Integration
+## Historical Archive — Pre-Alfred Prototype (2026-01)
 
-**Date Applied:** January 17, 2026, 01:50:00  
-**Status:** ✅ ACTIVE AND WORKING
-
-**Problem:** App was configured for standard OpenAI only, but .env file contained Azure OpenAI credentials
-
-**Solution:** Updated configuration to support both Azure OpenAI and standard OpenAI
-
-**Files Modified:**
-- `config/settings.py` - Added Azure OpenAI configuration variables
-- `src/agents.py` - Created get_llm() function to switch between Azure and OpenAI
-
-**Changes Made:**
-
-```python
-# settings.py - Added Azure support
-AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY", None)
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT", None)
-AZURE_OPENAI_GPT_4o_DEPLOYMENT = os.getenv("AZURE_OPENAI_GPT_4o_DEPLOYMENT", "gpt-4o")
-USE_AZURE = bool(AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT)
-
-# agents.py - New get_llm() function
-def get_llm():
-    """Create and return appropriate LLM instance (Azure or standard OpenAI)"""
-    if USE_AZURE:
-        logger.info("Using Azure OpenAI for LLM")
-        return ChatOpenAI(
-            model=MODEL_NAME,
-            api_key=AZURE_OPENAI_API_KEY,
-            api_version="2024-02-15-preview",
-            azure_endpoint=AZURE_OPENAI_ENDPOINT
-        )
-    else:
-        logger.info("Using standard OpenAI for LLM")
-        return ChatOpenAI(
-            model=MODEL_NAME,
-            api_key=OPENAI_API_KEY
-        )
-```
-
-**Updated All Agents:**
-- EmailClassifierAgent: `self.llm = get_llm()`
-- EmailPrioritizationAgent: `self.llm = get_llm()`
-- ResponseArchitectAgent: `self.llm = get_llm()`
-
-**Test Result:**
-```
-✅ Agents imported successfully with Azure support
-✅ App launching with Azure OpenAI configuration
-✅ 789 emails loaded
-✅ Email processing initialized
-✅ Streamlit server running on http://localhost:8501
-```
-
----
-
-## Summary of All Fixes
-
-| # | Issue | Status | Date |
-|---|-------|--------|------|
-| 1 | Import Path Issues | ✅ FIXED | 01/17 |
-| 2 | Python 3.14 Incompatibility | ✅ FIXED | 01/17 |
-| 3 | CSV File Path | ✅ FIXED | 01/17 |
-| 4 | Azure OpenAI Integration | ✅ FIXED | 01/17 |
-
----
-
-## ✅ FIX #1: Import Path Issues
-
-**Problem:** ModuleNotFoundError - 'src' module not found  
-**Solution:** Converted all imports to absolute style with sys.path manipulation
-
-**Files Fixed:**
-- `src/app.py` - lines 14-25
-- `src/email_processor.py` - lines 5-13  
-- `src/utils.py` - lines 1-10
-- `src/agents.py` - lines 1-26
-
----
-
-## ✅ FIX #2: Python 3.14 Incompatibility
-
-**Problem:** LangGraph MessageState import failing on Python 3.14  
-**Solution:** Created Python 3.12 conda environment
-
-**Environment:** Python 3.12.12 (Python 3.14 incompatible)
-
----
-
-## ✅ FIX #3: CSV File Path
-
-**Problem:** FileNotFoundError - CSV file not found  
-**Solution:** Updated config to use correct filename
-
-**File:** `config/settings.py` **Line:** 62
-**Change:** `emails_dataset.csv` → `dataset_emails - Sheet1.csv`
-**Result:** 789 emails loaded successfully
-
----
-
-## Current Status
-
-| Component | Status | Details |
-|-----------|--------|---------|
-| Python Environment | ✅ | 3.12.12 (Conda assistfAI) |
-| Dependencies | ✅ | All 50+ installed |
-| Imports | ✅ | All working |
-| CSV Loading | ✅ | 789 emails loaded |
-| Azure OpenAI | ✅ | Connected and ready |
-| Streamlit Server | ✅ | Running |
-| Dashboard | ✅ | Accessible |
-
----
-
-## How to Run
-
-```bash
-conda activate assistfAI
-cd c:\Kaam_Dhanda\AssistfAI
-python -m streamlit run src/app.py
-```
-
-**URL:** http://localhost:8501  
-**Status:** ✅ FULLY OPERATIONAL
-
-
-
+Before Alfred became a local-first Windows desktop application, an early Streamlit + CSV prototype existed under `src/`, `config/`, and `Data_clean/`. That prototype was retired and is preserved in-tree strictly for historical context under [ADR-006](docs/decisions/ADR-006-legacy-streamlit-stays-marked.md). Do not use it.

@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { FocusIntentContext, focusTarget, isAttached } from '../lib/focus';
@@ -121,7 +121,9 @@ describe('Accounts â€” retry keeps focus somewhere real', () => {
     expect(document.activeElement).toBe(outside);
 
     // A background failure must not move the user.
-    await new Promise((r) => setTimeout(r, 40));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 40));
+    });
     expect(document.activeElement).toBe(outside);
     expect(container).toBeTruthy();
   });
@@ -174,7 +176,9 @@ describe('Settings â€” retry and background status polls', () => {
       worker_running: false, queue_paused: false,
   pull: null,
     });
-    await new Promise((r) => setTimeout(r, 40));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 40));
+    });
     expect(document.activeElement).toBe(theme);
   });
 
@@ -241,7 +245,9 @@ describe('Tasks and Deadlines â€” error and empty states hold focus still',
     await screen.findByRole('alert');
     const outside = screen.getByRole('button', { name: 'outside' });
     outside.focus();
-    await new Promise((r) => setTimeout(r, 40));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 40));
+    });
     expect(document.activeElement).toBe(outside);
     expect(container).toBeTruthy();
   });
@@ -271,7 +277,9 @@ describe('Tasks and Deadlines â€” error and empty states hold focus still',
     expect(document.activeElement).toBe(control);
 
     // The briefing repaints under the user; focus must stay put.
-    await new Promise((r) => setTimeout(r, 40));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 40));
+    });
     expect(document.activeElement).toBe(control);
   });
 });

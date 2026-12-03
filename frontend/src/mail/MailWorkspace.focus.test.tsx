@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MailWorkspace } from './MailWorkspace';
 import { FocusIntentContext } from '../lib/focus';
@@ -175,7 +175,9 @@ describe('message activation moves focus into the reader', () => {
 
     const second = await screen.findByText('Second message');
     const secondRow = second.closest('[role="option"]') as HTMLElement;
-    secondRow.focus();
+    act(() => {
+      secondRow.focus();
+    });
     fireEvent.keyDown(secondRow, { key: ' ' });
 
     await waitFor(() => {

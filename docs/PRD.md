@@ -2,7 +2,7 @@
 
 Status: active
 Baseline established: Gate 0, 2026-09-26
-Repository state at time of writing: branch `feature/mail-workspace-productization-20260907`, HEAD `3cea34f`
+Last updated: 2026-12-03 (branch `main`; Gates 0–5 & 7 in-repo controls evidenced)
 
 Every claim in this document is traceable to code, a running command, or an ADR.
 Anything not yet true is written in the future tense and marked **NOT YET BUILT**.
@@ -186,11 +186,17 @@ Two constraints on the website plan, stated now so they are not discovered late:
 
 ## 14. Installer and distribution
 
-Present: NSIS per-user installer, configured and built locally; `externalBin` sidecar;
-release manifest with SHA-256 checksums; a read-only install verifier.
+Present: NSIS per-user installer (`ADR-014`, `allowDowngrades: false` per `ADR-013`),
+real teal brand icon asset set (`ADR-005`), publisher/installer metadata, `externalBin`
+secret-free sidecar (`ADR-010`), single-source `release-manifest.json` + `SHA256SUMS.txt`,
+extended `verify_windows_install.ps1` (orphan-process and `ADR-012` checks), GitHub
+Actions CI (`.github/workflows/ci.yml`), and clean-runner release workflow
+(`.github/workflows/release.yml`).
 
-**NOT YET BUILT:** MSI, Authenticode signing, publisher metadata, any published
-release, any update mechanism, CI that produces artifacts.
+**NOT YET BUILT / EXTERNAL:** Authenticode code signing (explicitly deferred for preview
+builds per `ADR-014`), MSI (explicitly declined per `ADR-014`), any published GitHub
+Release binary, in-app auto-update, live GitHub Actions release-workflow run, and
+clean-profile destructive uninstall verification.
 
 ## 15. Non-goals
 
@@ -213,76 +219,97 @@ The product is production-ready only when all of the following are evidenced. Ea
 to a gate in `docs/Phases.md`.
 
 ### Startup and process
-- [ ] AC-1 A single launch produces exactly one visible Alfred window. **Currently
-      fails** — `desktop/src-tauri/tauri.conf.json:20` sets `"visible": false` and the
-      only `window.show()` (`desktop/src-tauri/src/main.rs:481`) is inside the
-      single-instance callback, so the first launch shows nothing.
-- [ ] AC-2 No console window appears in a release build.
-      (`main.rs:1` sets `windows_subsystem = "windows"`; needs installer-level proof.)
-- [ ] AC-3 Closing Alfred leaves no `alfred-backend.exe` process. **Currently
-      unproven** — `main.rs:510` uses `try_lock()`, which silently skips shutdown when
-      the supervisor mutex is contended.
-- [ ] AC-4 A cold backend start that exceeds the timeout produces a named failure
-      state with a diagnostic code, not a raw error string.
-- [ ] AC-5 Backend stdout/stderr reach the log in a packaged build. **Currently
-      fails** — `main.rs:105,108` call `log::debug!` and no logger is ever installed.
+- [x] AC-1 A single launch produces exactly one visible Alfred window. Verified in Gate 1
+      (`16/16` PASS; `StartupGate` reveals the single window once ready and single-instance
+      refocuses existing window).
+- [x] AC-2 No console window appears in a release build. Verified in Gate 1 (`main.rs`
+      `windows_subsystem = "windows"`, `CREATE_NO_WINDOW` on all child commands, and
+      `supervisor.py` detached Ollama spawn without `DETACHED_PROCESS` conflict).
+- [x] AC-3 Closing Alfred leaves no `alfred-backend.exe` process. Verified in Gate 1
+      (ownership-tracked `ProcessRegistry` per `ADR-011`, Rust unit tests, and
+      `verify_windows_install.ps1 -ExpectStopped`).
+- [x] AC-4 A cold backend start that exceeds the timeout produces a named failure
+      state with a diagnostic code, not a raw error string. Verified in `main.rs`
+      (`StartupPhase` + `DiagnosticCode`) and `StartupGate.test.tsx`.
+- [x] AC-5 Backend stdout/stderr reach the log in a packaged build. Verified in Gate 1
+      (redacting file logger writes to `%LOCALAPPDATA%\AlfredData\logs\desktop.log`).
 
 ### Gmail
-- [ ] AC-6 Consent opens in the system browser. **Currently fails** — popup is used.
-- [ ] AC-7 A denied or cancelled consent shows a real message and leaves the app usable.
-- [ ] AC-8 Expired authorization refreshes transparently; unrecoverable expiry prompts
-      reconnect.
-- [ ] AC-9 The connected account is visibly identified, with disconnect and reconnect.
+- [ ] AC-6 Consent opens in the system browser. Implemented via `@tauri-apps/plugin-opener`
+      and unit-tested (`openExternal.test.ts`, `AccountsPage.states.test.tsx`); live OS
+      browser consent with real user Google credentials remains interactive (Gate 2).
+- [x] AC-7 A denied or cancelled consent shows a real message and leaves the app usable.
+      Verified in Gate 2 (`test_a_denied_callback_releases_its_state_immediately`).
+- [x] AC-8 Expired authorization refreshes transparently; unrecoverable expiry prompts
+      reconnect. Verified in Gate 2 (`AccountsPage.states.test.tsx`).
+- [x] AC-9 The connected account is visibly identified, with disconnect and reconnect.
+      Verified in Gate 2 (`AccountsPage.states.test.tsx`).
 
 ### Local AI
-- [ ] AC-10 A machine with no Ollama reaches a usable first-run state with clear
-      instructions. **Currently fails** — no first-run model flow exists.
+- [x] AC-10 A machine with no Ollama reaches a usable first-run state with clear
+      instructions. Verified in Gate 2 (`FirstRunChecklist`, `SettingsPage.states.test.tsx`).
 - [ ] AC-11 Model download shows real progress, real size, and supports cancel/retry.
-      **NOT YET BUILT.**
-- [ ] AC-12 Killing Ollama mid-session pauses AI work and the mailbox stays usable.
-      (Believed to hold; needs a manual test.)
+      Streaming progress, cancellation, and interrupted-download recovery verified live
+      with `smollm:135m` (Gate 2); remote unpulled size before download start is not
+      exposed by Ollama's local API and is honestly reported as unknown until streaming begins.
+- [x] AC-12 Killing Ollama mid-session pauses AI work and the mailbox stays usable.
+      Verified in Gate 1/2 (`AISupervisor` degradation state keeps mailbox operational).
 
 ### Data and correctness
-- [ ] AC-13 Schema migration is fail-closed and leaves a restorable backup.
-      (Believed to hold — `MigrationSafetyError`, `database.py:503-505`.)
-- [ ] AC-14 Search never returns a message the user cannot open.
-- [ ] AC-15 Every AI-derived task and deadline is traceable to a source message.
+- [x] AC-13 Schema migration is fail-closed and leaves a restorable backup. Verified in
+      `backend/tests/test_database_migrations.py` (`MigrationSafetyError`).
+- [x] AC-14 Search never returns a message the user cannot open. Verified across FTS5
+      repository queries and frontend search/reader tests.
+- [x] AC-15 Every AI-derived task and deadline is traceable to a source message. Verified
+      via `source_email_id` and `SourceEmailPreview` (`TasksPage.test.tsx`,
+      `DeadlinesPage.test.tsx`, `OverviewPage.test.tsx`).
 
 ### Interface
-- [ ] AC-16 One primary H1 per page; the default Mail view currently has none.
-- [ ] AC-17 Skip-to-content exists; currently absent.
-- [ ] AC-18 Full keyboard operation, including the `radiogroup` in `ThemeToggle`, which
-      currently has no arrow-key handling.
-- [ ] AC-19 `prefers-reduced-motion` honoured. (Believed to hold; CSS-only.)
-- [ ] AC-20 No unexpected console errors. **Currently fails** — a React
-      setState-during-render warning is emitted by `MailWorkspace` in the test run.
+- [x] AC-16 One primary H1 per page. Verified in Gate 3 (`WorkspaceHeader` owns the single
+      `<h1>` on all 6 views; tested in `app.test.tsx` and verified live at `1280px` & `900px`).
+- [x] AC-17 Skip-to-content exists. Verified in Gate 3 (`focus.test.tsx` and live browser pass).
+- [x] AC-18 Full keyboard operation, including the `radiogroup` in `ThemeToggle`, `Ctrl+1..6`,
+      `Ctrl+K`, `?` shortcuts dialog, and roving-tabindex Mail `listbox`. Verified in Gate 3
+      (`11/11` live keyboard checks).
+- [x] AC-19 `prefers-reduced-motion` honoured. Verified in Gate 3 (`motion.css`, `tokens.css`,
+      `styles.test.ts`).
+- [x] AC-20 No unexpected console errors. Verified in Gate 3 (F20 `MailWorkspace` warning fixed,
+      `0` live browser console errors across all 6 pages, and `0` Vitest stderr warnings).
 
 ### Build and distribution
-- [ ] AC-21 No source maps in the production bundle. **Currently holds** — verified,
-      0 `.map` files in `frontend/dist`.
-- [ ] AC-22 Document title is `Alfred`, never Vite/React/localhost. **Currently holds.**
+- [x] AC-21 No source maps in the production bundle. Verified (`0` `.map` files in
+      `frontend/dist`; enforced in `ci.yml`, `release.yml`, and `test_distribution_gate7.py`).
+- [x] AC-22 Document title is `Alfred`, never Vite/React/localhost. Verified in Gate 0/3.
 - [ ] AC-23 The installer is built from source in CI, not only on one machine.
-- [ ] AC-24 Install, upgrade, and uninstall are verified on a clean machine.
-- [ ] AC-25 Release artifacts carry checksums. (Manifest generator exists; no release
-      is published.)
+      `.github/workflows/release.yml` is authored and contract-tested; requires live GitHub
+      Actions execution with `GMAIL_CLIENT_ID` configured (Gate 7).
+- [ ] AC-24 Install, upgrade, and uninstall are verified on a clean machine. Reinstall and
+      upgrade data preservation were verified 2026-11-09 and NSIS uninstall hooks are
+      `makensis`-tested; full clean-profile destructive uninstall remains (Gate 7).
+- [x] AC-25 Release artifacts carry checksums. `tools/release/make_release_manifest.py` emits
+      `release-manifest.json` and `SHA256SUMS.txt` alongside `Alfred_<version>_x64-setup.exe`
+      in both `build_release.ps1` and `.github/workflows/release.yml` (Gate 7).
 
 ### Public website
-- [ ] AC-26 Every page has unique title, description, and canonical URL.
-- [ ] AC-27 `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `favicon.ico` resolve.
+- [ ] AC-26 Every page has unique title, description, and canonical URL. *(Separate repo per `ADR-009`.)*
+- [ ] AC-27 `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `favicon.ico` resolve. *(Separate repo per `ADR-009`.)*
 - [ ] AC-28 Structured data validates and contains no fabricated ratings, reviews,
-      counts, or locations.
-- [ ] AC-29 No fake testimonials, metrics, or customer photography anywhere.
+      counts, or locations. *(Separate repo per `ADR-009`.)*
+- [ ] AC-29 No fake testimonials, metrics, or customer photography anywhere. *(Separate repo per `ADR-009`.)*
 
 ### Security
-- [ ] AC-30 The Google OAuth client secret is not extractable from the shipped binary.
-      **Currently fails** — `backend/build_sidecar.py:33-38` embeds it in
-      `production.env`, which PyInstaller extracts at runtime.
-- [ ] AC-31 DPAPI failure is loud, not a silent downgrade to base64.
-- [ ] AC-32 The runtime session token comes from a CSPRNG. **Currently fails** —
-      `main.rs:224-240` derives it from `RandomState` hashing of clock and PID.
-- [ ] AC-33 Token comparison is constant-time. **Currently fails** — `main.py:566`.
-- [ ] AC-34 `postMessage` from the OAuth popup is origin-checked. **Currently fails** —
-      `AccountsPage.tsx:41-45` does not check `event.origin`.
-- [ ] AC-35 No Gmail content, token, or credential appears in any log.
-- [ ] AC-36 The production CSP does not permit the Vite dev origin. **Currently fails**
-      — `tauri.conf.json:25` allows `http://localhost:5173`.
+- [x] AC-30 The Google OAuth client secret is not extractable from the shipped binary.
+      Verified in Gate 5 (`ADR-010`: `build_sidecar.py` refuses to stage a secret, frozen
+      `config.py` rejects it, and `scan_release_secrets.py` passes on all release artifacts).
+- [x] AC-31 DPAPI failure is loud, not a silent downgrade to base64. Verified in Gate 5
+      (`SecureStoreUnavailable` → `HTTP 503 CREDENTIAL_STORE_UNAVAILABLE`, `test_secure_store.py`).
+- [x] AC-32 The runtime session token comes from a CSPRNG. Verified in Gate 5 (256-bit OS
+      CSPRNG via `getrandom` in `main.rs`, 5 unit tests).
+- [x] AC-33 Token comparison is constant-time. Verified in Gate 5 (`secrets.compare_digest`
+      in `backend/app/main.py`).
+- [x] AC-34 `postMessage` from the OAuth popup is origin-checked. Verified in Gate 2/5
+      (D17 in `AccountsPage.tsx` and `AccountsPage.states.test.tsx`).
+- [x] AC-35 No Gmail content, token, or credential appears in any log. Verified in Gate 5
+      (redacting Rust logger unit tests + `0` hits across `5,058` lines of live `desktop.log`).
+- [x] AC-36 The production CSP does not permit the Vite dev origin. Verified in Gate 5
+      (`tauri.conf.json` pinned by `check_windows_deployment.py`).

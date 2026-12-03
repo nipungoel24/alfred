@@ -20,7 +20,7 @@ tags: [module, frontend]
 ## Imports
 
 - `vitest` â† beforeEach, describe, it, expect, vi
-- `@testing-library/react` â† render, screen, fireEvent, waitFor, within
+- `@testing-library/react` â† act, render, screen, fireEvent, waitFor, within
 - `@tanstack/react-query` â† QueryClient, QueryClientProvider
 - `../../api/emails` â† EmailAccount
 - `./AccountsPage` â† AccountsPage

@@ -124,3 +124,26 @@ def test_shipped_frontend_dist_has_zero_source_maps():
         return
     maps = list(dist.rglob("*.map"))
     assert maps == [], f"Source maps found in frontend/dist: {maps}"
+
+
+def test_repository_governance_and_ci_contracts():
+    for rel in (
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        ".github/dependabot.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/ISSUE_TEMPLATE/config.yml",
+    ):
+        path = ROOT / rel
+        assert path.exists() and path.stat().st_size > 0, f"missing governance file: {rel}"
+
+    ci_text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "pillow" in ci_text, "ci.yml tools job must install pillow for icon contract tests"
+    assert "npm --prefix frontend run build" in ci_text
+
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "Keep a Changelog" in changelog
+    assert "AssistfAI" not in changelog

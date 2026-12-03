@@ -48,12 +48,12 @@ jobs:
       - name: Build backend sidecar (secret-free per ADR-010)
         shell: pwsh
         env:
-          GMAIL_CLIENT_ID: ${{ inputs.gmail_client_id || secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_ID: ${{ inputs.gmail_client_id || vars.GMAIL_CLIENT_ID || secrets.GMAIL_CLIENT_ID }}
           OLLAMA_BASE_URL: http://127.0.0.1:11434
           OLLAMA_MODEL: qwen3:4b
         run: |
           if (-not $env:GMAIL_CLIENT_ID) {
-            Write-Error "GMAIL_CLIENT_ID secret or workflow_dispatch input is required to build a working OAuth-capable installer."
+            Write-Error "GMAIL_CLIENT_ID (workflow_dispatch input, Actions variable, or Actions secret) is required to build a working OAuth-capable installer."
             exit 1
           }
           Remove-Item Env:GMAIL_CLIENT_SECRET -ErrorAction SilentlyContinue
