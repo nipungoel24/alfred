@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories
 qualified_name: backend.app.db.repositories.Repository
 source: backend/app/db/repositories.py
-line: 89
+line: 91
 status: active
 tags: [database, class]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `Repository` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:89`
+`backend/app/db/repositories.py:91`
 
 ## Called By
 
@@ -71,6 +71,7 @@ Purpose inferred from usage: `Repository` in `backend/app/db/repositories.py`.
 - [[backend.tests.test_multi_account.test_label_update_by_account|test_label_update_by_account]]
 - [[backend.tests.test_multi_account.test_same_provider_message_id_collision|test_same_provider_message_id_collision]]
 - [[backend.tests.test_multi_account.test_search_respects_account_isolation|test_search_respects_account_isolation]]
+- [[backend.tests.test_security_gate5.test_repository_ping_and_requeue_interrupted_jobs|test_repository_ping_and_requeue_interrupted_jobs]]
 - [[backend.tests.test_structured_search.test_account_scoped_structured_search|test_account_scoped_structured_search]]
 - [[backend.tests.test_structured_search.test_filter_before_limit|test_filter_before_limit]]
 - [[backend.tests.test_structured_search.test_structured_search_by_date|test_structured_search_by_date]]

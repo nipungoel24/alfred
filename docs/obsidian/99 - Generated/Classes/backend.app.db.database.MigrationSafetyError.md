@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database.MigrationSafetyError
 source: backend/app/db/database.py
-line: 12
+line: 15
 status: active
 tags: [database, class]
 ---
@@ -21,7 +21,7 @@ Refusing to open the database for normal writes.
 
 ## Location
 
-`backend/app/db/database.py:12`
+`backend/app/db/database.py:15`
 
 ## Bases
 

@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config._default_database_path
 source: backend/app/config.py
-line: 43
+line: 46
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ The database location, legacy installs included.
 
 ## Location
 
-`backend/app/config.py:43`
+`backend/app/config.py:46`
 
 ## Signature
 

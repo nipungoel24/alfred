@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.search_emails_structured
 source: backend/app/db/repositories.py
-line: 482
+line: 497
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Structured search with filters applied at the database level.
 
 ## Location
 
-`backend/app/db/repositories.py:482`
+`backend/app/db/repositories.py:497`
 
 ## Signature
 

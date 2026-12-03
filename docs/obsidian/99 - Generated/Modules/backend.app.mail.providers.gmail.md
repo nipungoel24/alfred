@@ -29,11 +29,14 @@ tags: [module, backend]
 - `content_fingerprint` ← `backend.app.mail.fingerprint.content_fingerprint`
 - `datetime` ← `datetime.datetime`
 - `httpx` ← `httpx`
+- `logging` ← `logging`
+- `quote` ← `urllib.parse.quote`
 - `scoped_email_id` ← `backend.app.mail.identity.scoped_email_id`
 - `scoped_thread_id` ← `backend.app.mail.identity.scoped_thread_id`
 - `timedelta` ← `datetime.timedelta`
 - `timezone` ← `datetime.timezone`
 - `unescape` ← `html.unescape`
+- `urlencode` ← `urllib.parse.urlencode`
 
 ## Classes
 

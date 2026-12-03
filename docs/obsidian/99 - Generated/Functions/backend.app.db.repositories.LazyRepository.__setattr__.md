@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.__setattr__
 source: backend/app/db/repositories.py
-line: 78
+line: 80
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__setattr__` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:78`
+`backend/app/db/repositories.py:80`
 
 ## Signature
 

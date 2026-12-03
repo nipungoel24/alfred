@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.ollama_model_missing_handler
 source: backend/app/main.py
-line: 672
+line: 735
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `ollama_model_missing_handler` in `backend/app/main
 
 ## Location
 
-`backend/app/main.py:672`
+`backend/app/main.py:735`
 
 ## Signature
 
@@ -33,10 +33,6 @@ Purpose inferred from usage: `ollama_model_missing_handler` in `backend/app/main
 
 - `_`
 - `e`
-
-## Calls
-
-- `JSONResponse` (`fastapi.responses.JSONResponse`, calls-inferred)
 
 ## Side Effects
 

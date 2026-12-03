@@ -21,6 +21,16 @@
       "source": null
     },
     {
+      "id": "ast.parse",
+      "type": "external",
+      "source": null
+    },
+    {
+      "id": "ast.walk",
+      "type": "external",
+      "source": null
+    },
+    {
       "id": "asyncio.Event",
       "type": "external",
       "source": null
@@ -796,6 +806,11 @@
       "source": "backend/app/db/repositories.py"
     },
     {
+      "id": "backend.app.db.repositories.Repository.ping",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
       "id": "backend.app.db.repositories.Repository.promote_due_jobs",
       "type": "function",
       "source": "backend/app/db/repositories.py"
@@ -817,6 +832,11 @@
     },
     {
       "id": "backend.app.db.repositories.Repository.record_inference_metric",
+      "type": "function",
+      "source": "backend/app/db/repositories.py"
+    },
+    {
+      "id": "backend.app.db.repositories.Repository.requeue_interrupted_jobs",
       "type": "function",
       "source": "backend/app/db/repositories.py"
     },
@@ -1326,6 +1346,11 @@
       "source": "backend/app/main.py"
     },
     {
+      "id": "backend.app.main._error_response",
+      "type": "function",
+      "source": "backend/app/main.py"
+    },
+    {
       "id": "backend.app.main._label_backfill",
       "type": "function",
       "source": "backend/app/main.py"
@@ -1501,6 +1526,11 @@
       "source": "backend/app/main.py"
     },
     {
+      "id": "backend.app.main.http_exception_handler",
+      "type": "function",
+      "source": "backend/app/main.py"
+    },
+    {
       "id": "backend.app.main.import_csv",
       "type": "function",
       "source": "backend/app/main.py"
@@ -1551,6 +1581,11 @@
       "source": "backend/app/main.py"
     },
     {
+      "id": "backend.app.main.secure_store_unavailable_handler",
+      "type": "function",
+      "source": "backend/app/main.py"
+    },
+    {
       "id": "backend.app.main.shutdown_backend",
       "type": "function",
       "source": "backend/app/main.py"
@@ -1562,6 +1597,16 @@
     },
     {
       "id": "backend.app.main.toggle_task",
+      "type": "function",
+      "source": "backend/app/main.py"
+    },
+    {
+      "id": "backend.app.main.unhandled_exception_handler",
+      "type": "function",
+      "source": "backend/app/main.py"
+    },
+    {
+      "id": "backend.app.main.validation_exception_handler",
       "type": "function",
       "source": "backend/app/main.py"
     },
@@ -3751,6 +3796,86 @@
       "source": "backend/tests/test_secure_store.py"
     },
     {
+      "id": "backend.tests.test_security_gate5._assert_uniform_error",
+      "type": "function",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_docs_and_openapi_are_blocked_when_frozen",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_docs_and_openapi_are_blocked_when_runtime_token_is_set",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_http_404_uses_uniform_error_envelope",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_openapi_remains_available_in_dev_mode",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_repository_ping_and_requeue_interrupted_jobs",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope._boom",
+      "type": "function",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_tauri_capabilities_are_least_privilege",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_tauri_installer_disables_downgrades_and_pins_webview_mode",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_unauthorized_401_uses_uniform_error_envelope",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_validation_422_uses_uniform_error_envelope",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_zero_bare_except_or_broad_except_pass_in_backend",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_zero_print_calls_in_backend_app",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
+      "id": "backend.tests.test_security_gate5.test_zero_raw_sql_in_main_py",
+      "type": "test",
+      "source": "backend/tests/test_security_gate5.py"
+    },
+    {
       "id": "backend.tests.test_structured_search._seed_search_mail",
       "type": "function",
       "source": "backend/tests/test_structured_search.py"
@@ -5086,6 +5211,11 @@
       "source": null
     },
     {
+      "id": "fastapi.encoders.jsonable_encoder",
+      "type": "external",
+      "source": null
+    },
+    {
       "id": "fastapi.responses.HTMLResponse",
       "type": "external",
       "source": null
@@ -6291,11 +6421,6 @@
       "source": null
     },
     {
-      "id": "httpx.URL",
-      "type": "external",
-      "source": null
-    },
-    {
       "id": "importlib.reload",
       "type": "external",
       "source": null
@@ -6711,6 +6836,21 @@
       "source": null
     },
     {
+      "id": "urllib.parse.parse_qs",
+      "type": "external",
+      "source": null
+    },
+    {
+      "id": "urllib.parse.urlencode",
+      "type": "external",
+      "source": null
+    },
+    {
+      "id": "urllib.parse.urlparse",
+      "type": "external",
+      "source": null
+    },
+    {
       "id": "uuid.uuid4",
       "type": "external",
       "source": null
@@ -6975,6 +7115,11 @@
     {
       "from": "backend.app.config.resolve_database_path",
       "to": "pathlib.Path",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.app.db.database._migrate",
+      "to": "logging.getLogger",
       "relation": "calls-inferred"
     },
     {
@@ -7429,7 +7574,7 @@
     },
     {
       "from": "backend.app.mail.providers.gmail.GmailProvider.get_auth_url",
-      "to": "httpx.URL",
+      "to": "urllib.parse.urlencode",
       "relation": "calls-inferred"
     },
     {
@@ -7566,6 +7711,11 @@
       "from": "backend.app.main._derive_and_save_tasks",
       "to": "backend.app.services.task_derivation.derive_tasks",
       "relation": "calls"
+    },
+    {
+      "from": "backend.app.main._error_response",
+      "to": "fastapi.responses.JSONResponse",
+      "relation": "calls-inferred"
     },
     {
       "from": "backend.app.main._label_backfill",
@@ -7893,26 +8043,6 @@
       "relation": "calls-inferred"
     },
     {
-      "from": "backend.app.main.ollama_invalid_handler",
-      "to": "fastapi.responses.JSONResponse",
-      "relation": "calls-inferred"
-    },
-    {
-      "from": "backend.app.main.ollama_model_missing_handler",
-      "to": "fastapi.responses.JSONResponse",
-      "relation": "calls-inferred"
-    },
-    {
-      "from": "backend.app.main.ollama_timeout_handler",
-      "to": "fastapi.responses.JSONResponse",
-      "relation": "calls-inferred"
-    },
-    {
-      "from": "backend.app.main.ollama_unavailable_handler",
-      "to": "fastapi.responses.JSONResponse",
-      "relation": "calls-inferred"
-    },
-    {
       "from": "backend.app.main.patch_task",
       "to": "fastapi.HTTPException",
       "relation": "calls-inferred"
@@ -8010,6 +8140,11 @@
     {
       "from": "backend.app.main.toggle_task",
       "to": "fastapi.HTTPException",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.app.main.validation_exception_handler",
+      "to": "fastapi.encoders.jsonable_encoder",
       "relation": "calls-inferred"
     },
     {
@@ -11076,6 +11211,106 @@
       "from": "backend.tests.test_secure_store.TestRealDpapiIsActuallyUsed.test_two_encryptions_of_the_same_value_differ",
       "to": "backend.app.db.secure_store.encrypt_token",
       "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_docs_and_openapi_are_blocked_when_frozen",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_docs_and_openapi_are_blocked_when_runtime_token_is_set",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters",
+      "to": "asyncio.run",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters",
+      "to": "backend.app.mail.providers.gmail.GmailProvider",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters",
+      "to": "urllib.parse.parse_qs",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters",
+      "to": "urllib.parse.urlparse",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_http_404_uses_uniform_error_envelope",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_openapi_remains_available_in_dev_mode",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_repository_ping_and_requeue_interrupted_jobs",
+      "to": "backend.app.db.repositories.Repository",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope",
+      "to": "backend.app.db.secure_store.SecureStoreUnavailable",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope._boom",
+      "to": "backend.app.db.secure_store.SecureStoreUnavailable",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_tauri_capabilities_are_least_privilege",
+      "to": "json.loads",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_tauri_installer_disables_downgrades_and_pins_webview_mode",
+      "to": "json.loads",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_unauthorized_401_uses_uniform_error_envelope",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_validation_422_uses_uniform_error_envelope",
+      "to": "fastapi.testclient.TestClient",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_zero_bare_except_or_broad_except_pass_in_backend",
+      "to": "ast.parse",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_zero_bare_except_or_broad_except_pass_in_backend",
+      "to": "ast.walk",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_zero_print_calls_in_backend_app",
+      "to": "ast.parse",
+      "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_security_gate5.test_zero_print_calls_in_backend_app",
+      "to": "ast.walk",
+      "relation": "calls-inferred"
     },
     {
       "from": "backend.tests.test_structured_search._seed_search_mail",

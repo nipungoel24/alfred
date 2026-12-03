@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.ollama_unavailable_handler
 source: backend/app/main.py
-line: 651
+line: 720
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `ollama_unavailable_handler` in `backend/app/main.p
 
 ## Location
 
-`backend/app/main.py:651`
+`backend/app/main.py:720`
 
 ## Signature
 
@@ -33,10 +33,6 @@ Purpose inferred from usage: `ollama_unavailable_handler` in `backend/app/main.p
 
 - `_`
 - `e`
-
-## Calls
-
-- `JSONResponse` (`fastapi.responses.JSONResponse`, calls-inferred)
 
 ## Side Effects
 

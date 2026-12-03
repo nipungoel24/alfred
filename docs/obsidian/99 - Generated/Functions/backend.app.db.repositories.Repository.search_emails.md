@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.search_emails
 source: backend/app/db/repositories.py
-line: 445
+line: 460
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Full-text search using FTS5 if available, falling back to LIKE.
 
 ## Location
 
-`backend/app/db/repositories.py:445`
+`backend/app/db/repositories.py:460`
 
 ## Signature
 

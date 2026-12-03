@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database.ensure_fts_schema
 source: backend/app/db/database.py
-line: 249
+line: 252
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Idempotent FTS schema + content guarantee, run on every connect().
 
 ## Location
 
-`backend/app/db/database.py:249`
+`backend/app/db/database.py:252`
 
 ## Signature
 

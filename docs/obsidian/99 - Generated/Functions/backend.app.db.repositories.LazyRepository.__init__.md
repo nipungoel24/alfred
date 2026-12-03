@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.__init__
 source: backend/app/db/repositories.py
-line: 53
+line: 55
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__init__` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:53`
+`backend/app/db/repositories.py:55`
 
 ## Signature
 

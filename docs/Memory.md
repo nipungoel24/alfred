@@ -1,8 +1,8 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-12-02, Gate 3 closed (15/15 PASS) and Gate 4 closed (7/7 PASS)
-with 904 passing tests and canonical NSIS release build verified
+Last updated: 2026-12-03, Gate 5 engineering controls closed (12/13 PASS; 1 owner
+OAuth-rotation action remaining), 918 passing tests, canonical release build PASS
 
 ---
 
@@ -10,14 +10,15 @@ with 904 passing tests and canonical NSIS release build verified
 
 | Field | Value |
 | --- | --- |
-| Current phase | **4 — Performance (PASS: 7/7)**; Gate 3 closed **15/15 PASS** |
+| Current phase | **5 — Security (12/13 PASS — 1 external owner credential-rotation action remaining)** |
+| Gate 5 | **12/13 PASS** — `/docs` & `/openapi.json` gated, uniform error envelope (`F23`), `get_auth_url` RFC-3986 encoding (`F22`), 0 bare/broad-pass excepts, 0 `print()`, 0 raw SQL in `main.py`, `allowDowngrades: false` + `ADR-013`, 5,058-line log scan clean; only external Google Cloud Console OAuth secret rotation remains for owner |
 | Gate 4 | **7/7 PASS** — entry JS `406.81 kB → 64.51 kB`, max chunk `178.14 kB < 200 kB`, 0 dup deps, 4-sheet CSS split, 5,000-msg virtualization + startup & RSS measured |
 | Gate 3 | **15/15 PASS** — live production browser QA verified `0` console errors, `11/11` keyboard-only checks, and `0` horizontal overflow at `900x700` across all 6 pages in both Dark & Light themes |
 | Gate 2 | **12/14 PASS** (with 2 documented qualifications / external constraints) — see `docs/Phases.md` §Gate 2 |
 | Gate 1 | **16/16 PASS** — criterion 13 closed 2026-11-18 and merged to `main` on 2026-12-02 |
 | Branch | `main` (sole long-lived branch; `fix/startup-reliability` merged and removed) |
 | CI | `.github/workflows/ci.yml` (backend, frontend, tools, Rust/Tauri on `windows-latest`) |
-| Next milestone | **Gate 5** (Security remaining hardening: `/docs` gating, bare `except` cleanup, uniform error envelope, OAuth credential rotation) |
+| Next milestone | Owner OAuth secret rotation in Google Cloud Console (Gate 5.12), then **Gate 6** (separate website repo per `ADR-009`) / **Gate 7** (Distribution: real brand icon set, publisher metadata, release CI & checksums) |
 
 ### Branch history note
 
@@ -406,6 +407,20 @@ and that is a refactor across the whole app — not attempted here.
 | Release build | `powershell -File tools/release/build_release.ps1` | exit 0, `Alfred_0.1.0_x64-setup.exe` (27.1 MB), freshness OK, secret scan **PASS** |
 
 **Total: 900 passed, 0 failed, 0 skipped.** Three live visual/runtime Gate 3 criteria remain explicitly open (recorded keyboard pass, 900px overflow check in both themes, live production console check).
+
+## GATE 5 SECURITY HARDENING (2026-12-03 — `2df0c30`, 12/13 PASS)
+
+Closed every codebase, runtime, packaging, and verification security item in Gate 5:
+
+- **`/docs`, `/redoc`, `/openapi.json` gated (`5.15`):** Disabled on `FastAPI(...)` when `sys.frozen` is true AND blocked with `404 NOT_FOUND` in `runtime_token_middleware` whenever `sys.frozen` or `settings.runtime_token` is set.
+- **Uniform API error envelope (`5.11`, F23):** Registered `StarletteHTTPException`, `RequestValidationError` (using `fastapi.encoders.jsonable_encoder` so Pydantic v2 `ValueError` contexts serialize cleanly), `SecureStoreUnavailable`, and catch-all `Exception` handlers so every API error emits `{"error": {"code", "message", "details"}}`.
+- **`GmailProvider.get_auth_url` encoding (`5.10`, F22):** Replaced broken `httpx.URL(v)` string interpolation with `urllib.parse.urlencode(params, quote_via=quote)`. *Rule 1.4 test update note:* `backend/tests/test_gmail_mock.py::test_gmail_oauth_url_generation` previously asserted the unencoded substring `"http://localhost/callback" in url` (matching the pre-fix F22 bug); updated to parse the query string with `parse_qs` and assert proper `%3A%2F%2F` percent-encoding.
+- **Code hygiene & repository boundary (`5.12–5.14`):** Eliminated all 16 `except Exception: pass` blocks (`config.py`, `db/database.py`, `db/repositories.py`, `mail/providers/gmail.py`, `main.py`), all 7 `print()` calls in `backend/app/`, and both raw `.con.execute(...)` SQL calls in `main.py` (extracted into `Repository.ping()` and `Repository.requeue_interrupted_jobs()`).
+- **Installer policies (`5.16–5.17`, D36):** Set `allowDowngrades: false` and pinned `webviewInstallMode: { type: "downloadBootstrapper" }` in `desktop/src-tauri/tauri.conf.json`, documented in `docs/decisions/ADR-013-installer-downgrade-and-webview2-policy.md`.
+- **Log & capability verification (`5.18–5.19`):** Scanned all `5,058` lines of live `%LOCALAPPDATA%\AlfredData\logs\desktop.log` → `0` unredacted tokens/secrets; pinned least-privilege Tauri capabilities (`core:default`, `opener:default`, zero `shell:` grants).
+- **Regression suite:** Added 14 tests in `backend/tests/test_security_gate5.py`.
+- **Verification (2026-12-03, post full canonical release build):** **428 backend, 64 Rust (`fmt`/`clippy -D warnings`/`test`), 24 tools (0 skipped), 402 frontend / 34 files — 918 passed, 0 failed, 0 skipped**; `tools/release/build_release.ps1` (full PyInstaller sidecar + Tauri NSIS bundle + freshness + `scan_release_secrets.py`) exit 0.
+- **Remaining external owner action (Gate 5 criterion 12):** Revoke/rotate the historical OAuth client secret in Google Cloud Console and remove it from any untracked local `.env` (all build outputs and `production.env` files are already secret-free).
 
 ## GATE 3 LIVE QA CLOSURE & GATE 4 PERFORMANCE (2026-12-02)
 

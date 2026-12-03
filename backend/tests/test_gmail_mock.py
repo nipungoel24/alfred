@@ -22,13 +22,16 @@ def temp_repo(tmp_path):
 
 # 1. OAuth URL Generation
 def test_gmail_oauth_url_generation(mock_gmail):
+    from urllib.parse import parse_qs, urlparse
     url = asyncio.run(mock_gmail.get_auth_url("http://localhost/callback", "test_state", "test_challenge"))
-    assert "test_client_id" in url
-    assert "http://localhost/callback" in url
-    assert "gmail.readonly" in url
-    assert "userinfo.email" in url
-    assert "test_state" in url
-    assert "test_challenge" in url
+    params = parse_qs(urlparse(url).query, strict_parsing=True)
+    assert params["client_id"] == ["test_client_id"]
+    assert params["redirect_uri"] == ["http://localhost/callback"]
+    assert "http%3A%2F%2Flocalhost%2Fcallback" in url
+    assert "gmail.readonly" in params["scope"][0]
+    assert "userinfo.email" in params["scope"][0]
+    assert params["state"] == ["test_state"]
+    assert params["code_challenge"] == ["test_challenge"]
 
 
 def test_gmail_oauth_url_offers_account_chooser(mock_gmail):

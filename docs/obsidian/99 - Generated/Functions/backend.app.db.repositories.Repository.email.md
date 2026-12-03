@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.email
 source: backend/app/db/repositories.py
-line: 182
+line: 197
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `email` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:182`
+`backend/app/db/repositories.py:197`
 
 ## Signature
 

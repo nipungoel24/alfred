@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.backfill_account
 source: backend/app/main.py
-line: 900
+line: 965
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Start/resume the durable All Mail backfill (backend-owned).
 
 ## Location
 
-`backend/app/main.py:900`
+`backend/app/main.py:965`
 
 ## Signature
 

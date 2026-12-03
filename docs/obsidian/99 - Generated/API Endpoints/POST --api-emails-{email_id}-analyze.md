@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.analyze
 source: backend/app/main.py
-line: 1187
+line: 1252
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Purpose inferred from usage: `analyze` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:1187`
+`backend/app/main.py:1252`
 
 ## Parameters
 

@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config.migrate_legacy_user_data
 source: backend/app/config.py
-line: 61
+line: 64
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Move a legacy mailbox out of the install directory, or do nothing.
 
 ## Location
 
-`backend/app/config.py:61`
+`backend/app/config.py:64`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database.fts_delete_supported
 source: backend/app/db/database.py
-line: 193
+line: 196
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Does the RUNTIME SQLite support contentless_delete=1?
 
 ## Location
 
-`backend/app/db/database.py:193`
+`backend/app/db/database.py:196`
 
 ## Signature
 

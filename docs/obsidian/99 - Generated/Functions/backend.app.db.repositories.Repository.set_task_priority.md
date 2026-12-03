@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.set_task_priority
 source: backend/app/db/repositories.py
-line: 949
+line: 964
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Explicit user priority edit. Records priority_override so future
 
 ## Location
 
-`backend/app/db/repositories.py:949`
+`backend/app/db/repositories.py:964`
 
 ## Signature
 

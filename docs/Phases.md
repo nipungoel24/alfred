@@ -513,20 +513,52 @@ explicitly accepted with a reason.
 
 ### Mandatory acceptance criteria
 
-- [ ] `strings` over the shipped sidecar reveals no OAuth client secret
-- [ ] A forced DPAPI failure produces a loud error, not a silent downgrade
-- [ ] Stored credentials carry a format version tag
-- [ ] Session token is CSPRNG-generated and compared in constant time
-- [ ] A postMessage from an unexpected origin is rejected
-- [ ] Production CSP contains no `localhost` or dev origin
-- [ ] `/docs` and `/openapi.json` are unreachable in a packaged build
-- [ ] Zero bare `except Exception: pass` in `backend/app/`
-- [ ] Every error response uses one envelope shape
-- [ ] No log line in any run contains a token, credential, or message body
-- [ ] Capability set is minimal and every grant has a stated need
+**Status: 12/13 PASS (1 external owner action remaining)** — verified 2026-12-03 on `main`. Every codebase, runtime, packaging, and test security control is closed and regression-tested (`backend/tests/test_security_gate5.py`, `test_secure_store.py`, `test_windows_deployment_contract.py`, `scan_release_secrets.py`). The single remaining box is rotating/revoking the legacy OAuth client secret in Google Cloud Console (an external owner action that cannot be performed by an automated agent).
+
+- [x] `strings` over the shipped sidecar reveals no OAuth client secret —
+      verified by `tools/release/scan_release_secrets.py` (PASS across rebuilt
+      sidecar, shell, NSIS installer, and `production.env` files) plus `build_sidecar.py`
+      exit-2 refusal and frozen `config.py` rejection (`ADR-010`).
+- [x] A forced DPAPI failure produces a loud error, not a silent downgrade —
+      `SecureStoreUnavailable` raised fail-closed and mapped to HTTP `503`
+      `CREDENTIAL_STORE_UNAVAILABLE` (`test_secure_store.py`, `test_security_gate5.py`).
+- [x] Stored credentials carry a format version tag — 1-byte version prefix
+      verified in `backend/tests/test_secure_store.py`.
+- [x] Session token is CSPRNG-generated and compared in constant time — 256-bit
+      OS CSPRNG via `getrandom` (`main.rs`, 5 tests) and `secrets.compare_digest`
+      (`backend/app/main.py`).
+- [x] A postMessage from an unexpected origin is rejected — verified in
+      `frontend/src/features/accounts/AccountsPage.states.test.tsx` (D17).
+- [x] Production CSP contains no `localhost` or dev origin — `tauri.conf.json`
+      pinned by `check_windows_deployment.py` and `test_windows_deployment_contract.py`.
+- [x] `/docs` and `/openapi.json` are unreachable in a packaged build — disabled
+      in `FastAPI(...)` when frozen and blocked with `404 NOT_FOUND` in
+      `runtime_token_middleware` whenever `sys.frozen` or `settings.runtime_token`
+      is set (`test_security_gate5.py`).
+- [x] Zero bare `except Exception: pass` in `backend/app/` — all 16 occurrences
+      replaced with specific/logged handlers; pinned by AST test
+      `test_zero_bare_except_or_broad_except_pass_in_backend` (plus zero `print()`
+      calls and zero raw `.con.execute(` calls in `main.py`).
+- [x] Every error response uses one envelope shape — `StarletteHTTPException`,
+      `RequestValidationError` (via `jsonable_encoder`), `SecureStoreUnavailable`,
+      Ollama exceptions, and unhandled `Exception` all emit
+      `{"error": {"code", "message", "details"}}` (`test_security_gate5.py`).
+- [x] No log line in any run contains a token, credential, or message body —
+      redacting logger unit-tested in Rust (`main.rs`) and verified across all
+      `5,058` lines of live `%LOCALAPPDATA%\AlfredData\logs\desktop.log` (`0` hits).
+- [x] Capability set is minimal and every grant has a stated need —
+      `desktop/src-tauri/capabilities/default.json` grants `core:default` and
+      `opener:default` only, zero `shell:` grants (`test_tauri_capabilities_are_least_privilege`).
 - [ ] Rotate the OAuth credentials currently sitting in `build/sidecar-config/`,
-      `desktop/src-tauri/binaries/`, and the root `.env`, and in the 39 MB built sidecar
-- [ ] Full existing suite still passes
+      `desktop/src-tauri/binaries/`, and the root `.env`, and in the 39 MB built sidecar —
+      **OWNER ACTION REQUIRED.** `build/sidecar-config/production.env`,
+      `desktop/src-tauri/binaries/production.env`, and the rebuilt 27.1 MB
+      installer/sidecar are already purged and verified clean of any client secret;
+      revoking/rotating the legacy secret in Google Cloud Console and removing it
+      from the user's untracked local `.env` requires the repository owner.
+- [x] Full existing suite still passes — verified 2026-12-03: **64 Rust, 428
+      backend, 24 tools (0 skipped), 402 frontend across 34/34 files — 918 passed,
+      0 failed, 0 skipped**.
 
 ---
 

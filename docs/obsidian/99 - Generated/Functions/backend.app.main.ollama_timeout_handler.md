@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.ollama_timeout_handler
 source: backend/app/main.py
-line: 658
+line: 725
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `ollama_timeout_handler` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:658`
+`backend/app/main.py:725`
 
 ## Signature
 
@@ -33,10 +33,6 @@ Purpose inferred from usage: `ollama_timeout_handler` in `backend/app/main.py`.
 
 - `_`
 - `e`
-
-## Calls
-
-- `JSONResponse` (`fastapi.responses.JSONResponse`, calls-inferred)
 
 ## Side Effects
 

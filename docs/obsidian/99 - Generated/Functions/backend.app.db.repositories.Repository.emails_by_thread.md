@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.emails_by_thread
 source: backend/app/db/repositories.py
-line: 584
+line: 599
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Fetch emails in a thread, ordered chronologically.
 
 ## Location
 
-`backend/app/db/repositories.py:584`
+`backend/app/db/repositories.py:599`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_gmail_mock
 qualified_name: backend.tests.test_gmail_mock.test_gmail_oauth_url_offers_account_chooser
 source: backend/tests/test_gmail_mock.py
-line: 34
+line: 37
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Adding another account must offer the Google account chooser while
 
 ## Location
 
-`backend/tests/test_gmail_mock.py:34`
+`backend/tests/test_gmail_mock.py:37`
 
 ## Signature
 

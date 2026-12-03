@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config.resolve_database_path
 source: backend/app/config.py
-line: 140
+line: 143
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ The database path to use. Reports; never moves anything.
 
 ## Location
 
-`backend/app/config.py:140`
+`backend/app/config.py:143`
 
 ## Signature
 

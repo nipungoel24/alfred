@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.__getattr__
 source: backend/app/db/repositories.py
-line: 73
+line: 75
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__getattr__` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:73`
+`backend/app/db/repositories.py:75`
 
 ## Signature
 

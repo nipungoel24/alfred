@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database.snapshot_database
 source: backend/app/db/database.py
-line: 40
+line: 43
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ WAL-safe snapshot of a database FILE to another path.
 
 ## Location
 
-`backend/app/db/database.py:40`
+`backend/app/db/database.py:43`
 
 ## Signature
 

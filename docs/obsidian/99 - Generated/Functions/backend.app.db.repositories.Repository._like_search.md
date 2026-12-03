@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository._like_search
 source: backend/app/db/repositories.py
-line: 471
+line: 486
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Substring fallback used when FTS is unavailable or unusable.
 
 ## Location
 
-`backend/app/db/repositories.py:471`
+`backend/app/db/repositories.py:486`
 
 ## Signature
 

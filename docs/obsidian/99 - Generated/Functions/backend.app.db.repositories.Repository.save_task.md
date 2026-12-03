@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.save_task
 source: backend/app/db/repositories.py
-line: 811
+line: 826
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `save_task` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:811`
+`backend/app/db/repositories.py:826`
 
 ## Signature
 

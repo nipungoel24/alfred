@@ -49,8 +49,10 @@ tags: [module, backend]
 - `Query` ← `fastapi.Query`
 - `Repository` ← `backend.app.db.repositories.Repository`
 - `Request` ← `fastapi.Request`
+- `RequestValidationError` ← `fastapi.exceptions.RequestValidationError`
 - `SearchFilters` ← `backend.app.schemas.SearchFilters`
 - `SecureStoreUnavailable` ← `backend.app.db.secure_store.SecureStoreUnavailable`
+- `StarletteHTTPException` ← `starlette.exceptions.HTTPException`
 - `StreamingResponse` ← `fastapi.responses.StreamingResponse`
 - `Task` ← `backend.app.schemas.Task`
 - `TaskPriorityPatch` ← `backend.app.schemas.TaskPriorityPatch`
@@ -73,6 +75,7 @@ tags: [module, backend]
 - `human_bytes` ← `backend.app.ai.resources.human_bytes`
 - `io` ← `io`
 - `json` ← `json`
+- `jsonable_encoder` ← `fastapi.encoders.jsonable_encoder`
 - `logging` ← `logging`
 - `normalize_cursor` ← `backend.app.mail.backfill.normalize_cursor`
 - `normalized_email` ← `backend.app.mail.normalizer.normalized_email`
@@ -85,6 +88,7 @@ tags: [module, backend]
 - `set_state` ← `backend.app.mail.backfill.set_state`
 - `status_payload` ← `backend.app.mail.backfill.status_payload`
 - `strip_scope_from_local` ← `backend.app.mail.identity.strip_scope`
+- `sys` ← `sys`
 - `time` ← `time`
 - `timedelta` ← `datetime.timedelta`
 - `timezone` ← `datetime.timezone`
@@ -100,6 +104,7 @@ tags: [module, backend]
 - [[backend.app.main._broadcast_progress|_broadcast_progress]]
 - [[backend.app.main._derive_and_save_tasks|_derive_and_save_tasks]]
 - [[backend.app.main._ensure_backfill_job|_ensure_backfill_job]]
+- [[backend.app.main._error_response|_error_response]]
 - [[backend.app.main._label_backfill|_label_backfill]]
 - [[backend.app.main._mark_backfill_failure|_mark_backfill_failure]]
 - [[backend.app.main._oauth_callback_page|_oauth_callback_page]]
@@ -135,6 +140,7 @@ tags: [module, backend]
 - [[backend.app.main.get_tasks|get_tasks]]
 - [[backend.app.main.gmail_callback|gmail_callback]]
 - [[backend.app.main.health|health]]
+- [[backend.app.main.http_exception_handler|http_exception_handler]]
 - [[backend.app.main.import_csv|import_csv]]
 - [[backend.app.main.lifespan|lifespan]]
 - [[backend.app.main.ollama_invalid_handler|ollama_invalid_handler]]
@@ -145,9 +151,12 @@ tags: [module, backend]
 - [[backend.app.main.pause_backfill|pause_backfill]]
 - [[backend.app.main.runtime_token_middleware|runtime_token_middleware]]
 - [[backend.app.main.search_emails_structured|search_emails_structured]]
+- [[backend.app.main.secure_store_unavailable_handler|secure_store_unavailable_handler]]
 - [[backend.app.main.shutdown_backend|shutdown_backend]]
 - [[backend.app.main.sync_account|sync_account]]
 - [[backend.app.main.toggle_task|toggle_task]]
+- [[backend.app.main.unhandled_exception_handler|unhandled_exception_handler]]
+- [[backend.app.main.validation_exception_handler|validation_exception_handler]]
 
 ## Constants
 
@@ -160,3 +169,6 @@ tags: [module, backend]
 - `OAUTH_STATE_TTL_SECONDS`
 - `UNAUTHENTICATED_PATHS`
 - `VALID_CATEGORIES`
+- `_DOCS_PATHS`
+- `_HTTP_ERROR_CODES`
+- `_IS_PACKAGED`

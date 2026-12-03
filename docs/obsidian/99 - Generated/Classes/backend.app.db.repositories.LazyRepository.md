@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories
 qualified_name: backend.app.db.repositories.LazyRepository
 source: backend/app/db/repositories.py
-line: 26
+line: 28
 status: active
 tags: [database, class]
 ---
@@ -21,7 +21,7 @@ A `Repository` that connects on first use, not when it is created.
 
 ## Location
 
-`backend/app/db/repositories.py:26`
+`backend/app/db/repositories.py:28`
 
 ## Called By
 

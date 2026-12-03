@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config._local_app_data
 source: backend/app/config.py
-line: 24
+line: 27
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `_local_app_data` in `backend/app/config.py`.
 
 ## Location
 
-`backend/app/config.py:24`
+`backend/app/config.py:27`
 
 ## Signature
 

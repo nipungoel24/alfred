@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.__repr__
 source: backend/app/db/repositories.py
-line: 84
+line: 86
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__repr__` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:84`
+`backend/app/db/repositories.py:86`
 
 ## Signature
 

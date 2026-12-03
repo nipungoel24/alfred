@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone, timedelta
 import httpx
 from fastapi import FastAPI, UploadFile, File, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, HTMLResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -705,7 +706,7 @@ async def validation_exception_handler(_, exc: RequestValidationError):
         422,
         'VALIDATION_ERROR',
         'Request validation failed',
-        {'errors': exc.errors()},
+        {'errors': jsonable_encoder(exc.errors())},
     )
 
 

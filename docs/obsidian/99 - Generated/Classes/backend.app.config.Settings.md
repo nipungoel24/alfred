@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config.Settings
 source: backend/app/config.py
-line: 210
+line: 213
 status: active
 tags: [backend, class]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `Settings` in `backend/app/config.py`.
 
 ## Location
 
-`backend/app/config.py:210`
+`backend/app/config.py:213`
 
 ## Bases
 

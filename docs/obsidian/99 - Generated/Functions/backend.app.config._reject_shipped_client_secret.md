@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config._reject_shipped_client_secret
 source: backend/app/config.py
-line: 183
+line: 186
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ A frozen Alfred must not be carrying a Google OAuth client secret.
 
 ## Location
 
-`backend/app/config.py:183`
+`backend/app/config.py:186`
 
 ## Signature
 

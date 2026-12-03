@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.search_emails_structured
 source: backend/app/main.py
-line: 1145
+line: 1210
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Structured search with filters applied at the database level.
 
 ## Location
 
-`backend/app/main.py:1145`
+`backend/app/main.py:1210`
 
 ## Signature
 

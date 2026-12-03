@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.connect_now
 source: backend/app/db/repositories.py
-line: 93
+line: 95
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Already connected; here it is.
 
 ## Location
 
-`backend/app/db/repositories.py:93`
+`backend/app/db/repositories.py:95`
 
 ## Signature
 

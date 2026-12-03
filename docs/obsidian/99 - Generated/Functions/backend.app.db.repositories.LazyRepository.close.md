@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.close
 source: backend/app/db/repositories.py
-line: 68
+line: 70
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `close` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:68`
+`backend/app/db/repositories.py:70`
 
 ## Signature
 

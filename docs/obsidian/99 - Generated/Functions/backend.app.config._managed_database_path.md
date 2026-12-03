@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config._managed_database_path
 source: backend/app/config.py
-line: 38
+line: 41
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Where the mailbox belongs: a directory no installer owns.
 
 ## Location
 
-`backend/app/config.py:38`
+`backend/app/config.py:41`
 
 ## Signature
 

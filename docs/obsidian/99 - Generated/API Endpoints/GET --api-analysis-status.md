@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.analysis_status
 source: backend/app/main.py
-line: 971
+line: 1036
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ AI state machine + analysis queue status (observer-facing).
 
 ## Location
 
-`backend/app/main.py:971`
+`backend/app/main.py:1036`

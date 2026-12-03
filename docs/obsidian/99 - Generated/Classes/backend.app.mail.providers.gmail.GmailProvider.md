@@ -6,7 +6,7 @@ layer: gmail
 module: backend.app.mail.providers.gmail
 qualified_name: backend.app.mail.providers.gmail.GmailProvider
 source: backend/app/mail/providers/gmail.py
-line: 11
+line: 15
 status: active
 tags: [gmail, class]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `GmailProvider` in `backend/app/mail/providers/gmai
 
 ## Location
 
-`backend/app/mail/providers/gmail.py:11`
+`backend/app/mail/providers/gmail.py:15`
 
 ## Bases
 
@@ -34,6 +34,7 @@ Purpose inferred from usage: `GmailProvider` in `backend/app/mail/providers/gmai
 - [[backend.tests.test_allmail.test_backfill_skips_cached_rows_and_updates_labels|test_backfill_skips_cached_rows_and_updates_labels]]
 - [[backend.tests.test_gmail_mock.mock_gmail|mock_gmail]]
 - [[backend.tests.test_multi_account.test_same_provider_message_id_collision|test_same_provider_message_id_collision]]
+- [[backend.tests.test_security_gate5.test_gmail_get_auth_url_percent_encodes_all_parameters|test_gmail_get_auth_url_percent_encodes_all_parameters]]
 - [[backend.tests.test_thread_isolation.provider|provider]]
 
 ## Side Effects

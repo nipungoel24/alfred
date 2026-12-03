@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.credentials
 source: backend/app/db/repositories.py
-line: 800
+line: 815
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `credentials` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:800`
+`backend/app/db/repositories.py:815`
 
 ## Signature
 

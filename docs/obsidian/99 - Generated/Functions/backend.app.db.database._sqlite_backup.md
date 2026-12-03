@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database._sqlite_backup
 source: backend/app/db/database.py
-line: 23
+line: 26
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Write a consistent snapshot of `source` to `backup_file`.
 
 ## Location
 
-`backend/app/db/database.py:23`
+`backend/app/db/database.py:26`
 
 ## Signature
 

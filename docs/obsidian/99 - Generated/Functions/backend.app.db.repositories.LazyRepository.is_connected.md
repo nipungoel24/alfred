@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.is_connected
 source: backend/app/db/repositories.py
-line: 65
+line: 67
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `is_connected` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:65`
+`backend/app/db/repositories.py:67`
 
 ## Signature
 

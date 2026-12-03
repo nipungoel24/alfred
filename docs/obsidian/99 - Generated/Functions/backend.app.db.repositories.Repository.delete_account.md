@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.delete_account
 source: backend/app/db/repositories.py
-line: 782
+line: 797
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `delete_account` in `backend/app/db/repositories.py
 
 ## Location
 
-`backend/app/db/repositories.py:782`
+`backend/app/db/repositories.py:797`
 
 ## Signature
 

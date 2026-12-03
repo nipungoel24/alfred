@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.config
 qualified_name: backend.app.config._legacy_database_path
 source: backend/app/config.py
-line: 28
+line: 31
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Where pre-AlfredData installs kept the mailbox.
 
 ## Location
 
-`backend/app/config.py:28`
+`backend/app/config.py:31`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.save_analysis
 source: backend/app/db/repositories.py
-line: 692
+line: 707
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Save analysis result. Does NOT create tasks â€” that is TaskDerivationServi
 
 ## Location
 
-`backend/app/db/repositories.py:692`
+`backend/app/db/repositories.py:707`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.task
 source: backend/app/db/repositories.py
-line: 924
+line: 939
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `task` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:924`
+`backend/app/db/repositories.py:939`
 
 ## Signature
 

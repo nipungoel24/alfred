@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.backfill_status
 source: backend/app/main.py
-line: 937
+line: 1002
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Observer-facing backfill status (typed state, counters, estimate).
 
 ## Location
 
-`backend/app/main.py:937`
+`backend/app/main.py:1002`
 
 ## Signature
 

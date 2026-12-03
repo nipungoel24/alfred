@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.delete_email
 source: backend/app/db/repositories.py
-line: 422
+line: 437
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Delete an email and its FTS entry.
 
 ## Location
 
-`backend/app/db/repositories.py:422`
+`backend/app/db/repositories.py:437`
 
 ## Signature
 

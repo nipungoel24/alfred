@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.Repository
 qualified_name: backend.app.db.repositories.Repository.dismiss_task
 source: backend/app/db/repositories.py
-line: 937
+line: 952
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Durable user rejection ("Not a task").
 
 ## Location
 
-`backend/app/db/repositories.py:937`
+`backend/app/db/repositories.py:952`
 
 ## Signature
 

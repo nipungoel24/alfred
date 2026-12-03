@@ -21,6 +21,7 @@ tags: [module, backend]
 
 - `Path` ← `pathlib.Path`
 - `contextmanager` ← `contextlib.contextmanager`
+- `logging` ← `logging`
 - `sqlite3` ← `sqlite3`
 
 ## Classes

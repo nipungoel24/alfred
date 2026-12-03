@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database._migrate
 source: backend/app/db/database.py
-line: 344
+line: 347
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Run incremental schema migrations for legacy databases.
 
 ## Location
 
-`backend/app/db/database.py:344`
+`backend/app/db/database.py:347`
 
 ## Signature
 
@@ -35,6 +35,7 @@ Run incremental schema migrations for legacy databases.
 
 ## Calls
 
+- `getLogger` (`logging.getLogger`, calls-inferred)
 - `Path` (`pathlib.Path`, calls-inferred)
 
 ## Reads

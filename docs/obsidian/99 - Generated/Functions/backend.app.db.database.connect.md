@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.database
 qualified_name: backend.app.db.database.connect
 source: backend/app/db/database.py
-line: 296
+line: 299
 status: active
 tags: [database, function, critical-path]
 ---
@@ -21,7 +21,7 @@ Create an optimized SQLite connection with WAL mode and indexes.
 
 ## Location
 
-`backend/app/db/database.py:296`
+`backend/app/db/database.py:299`
 
 ## Signature
 

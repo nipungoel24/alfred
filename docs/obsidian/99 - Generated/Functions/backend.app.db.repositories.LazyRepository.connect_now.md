@@ -6,7 +6,7 @@ layer: database
 module: backend.app.db.repositories.LazyRepository
 qualified_name: backend.app.db.repositories.LazyRepository.connect_now
 source: backend/app/db/repositories.py
-line: 57
+line: 59
 status: active
 tags: [database, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `connect_now` in `backend/app/db/repositories.py`.
 
 ## Location
 
-`backend/app/db/repositories.py:57`
+`backend/app/db/repositories.py:59`
 
 ## Signature
 
