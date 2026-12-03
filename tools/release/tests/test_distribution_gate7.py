@@ -9,15 +9,52 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
-
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from tools.release import make_release_manifest as manifest_mod  # noqa: E402
+
+
+def _read_png_top_center_rgba(path: Path) -> tuple[int, int, int, int]:
+    """Decode row 0 of an 8-bit RGBA PNG using Python stdlib only."""
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"not a valid PNG: {path}"
+    pos = 8
+    width = height = 0
+    idat = bytearray()
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        ctype = data[pos + 4 : pos + 8]
+        chunk = data[pos + 8 : pos + 8 + length]
+        pos += 12 + length
+        if ctype == b"IHDR":
+            width, height, bit_depth, color_type, _, _, interlace = struct.unpack(">IIBBBBB", chunk)
+            assert bit_depth == 8 and color_type == 6 and interlace == 0
+        elif ctype == b"IDAT":
+            idat.extend(chunk)
+        elif ctype == b"IEND":
+            break
+    raw = zlib.decompress(bytes(idat))
+    stride = width * 4
+    filt = raw[0]
+    row = bytearray(raw[1 : 1 + stride])
+    if filt in (1, 4):  # Sub or Paeth on row 0 (above == 0, upper-left == 0)
+        for i in range(4, stride):
+            row[i] = (row[i] + row[i - 4]) & 0xFF
+    elif filt == 3:  # Average on row 0 (above == 0)
+        for i in range(4, stride):
+            row[i] = (row[i] + (row[i - 4] >> 1)) & 0xFF
+    x = width // 2
+    # Row 0 center may sit in transparent rounded-corner border only near edges;
+    # center x == width // 2 on row 0 is inside the straight top edge!
+    r, g, b, a = row[x * 4 : x * 4 + 4]
+    assert width >= 64 and height >= 64
+    return r, g, b, a
 
 
 def test_version_is_consistent_across_tauri_cargo_and_frontend():
@@ -62,12 +99,14 @@ def test_brand_icon_assets_are_present_and_use_approved_teal_palette():
     frontend_icon = ROOT / "frontend/public/alfred-icon.png"
     assert frontend_icon.exists() and frontend_icon.stat().st_size > 0
 
-    # Sample top-center background of the rendered icon: teal has G and B clearly > R
+    # Sample top-center edge of the rendered icon: teal has G and B clearly > R
     # (the retired violet placeholder had R and B >> G).
-    img = Image.open(frontend_icon).convert("RGBA")
-    r, g, b, a = img.getpixel((img.width // 2, img.height // 8))
+    r, g, b, a = _read_png_top_center_rgba(frontend_icon)
     assert a > 200
     assert g > r and b > r, f"expected teal brand icon, sampled RGB=({r},{g},{b})"
+
+    svg_text = (icon_dir / "icon.svg").read_text(encoding="utf-8").lower()
+    assert "#0f8484" in svg_text and "#074a4e" in svg_text
 
 
 def test_release_manifest_reads_version_from_tauri_conf_not_hardcoded(tmp_path):
@@ -145,7 +184,6 @@ def test_repository_governance_and_ci_contracts():
         assert path.exists() and path.stat().st_size > 0, f"missing governance file: {rel}"
 
     ci_text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "pillow" in ci_text, "ci.yml tools job must install pillow for icon contract tests"
     assert "npm --prefix frontend run build" in ci_text
     assert "ruff check backend tools" in ci_text
 
