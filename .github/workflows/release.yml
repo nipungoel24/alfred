@@ -83,7 +83,7 @@ jobs:
           python tools/release/make_release_manifest.py
 
       - name: Upload installer, manifest, and SHA256SUMS
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: alfred-windows-x64-nsis
           path: |
