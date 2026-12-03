@@ -6,13 +6,15 @@ Routes are organized here for simplicity. The architecture separates:
 - Infrastructure: External system clients (Ollama, Gmail)
 - Repository: Data access layer
 """
-import csv, io, uuid, secrets, hashlib, base64, json, asyncio, logging, time
+import csv, io, uuid, secrets, hashlib, base64, json, asyncio, logging, time, sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone, timedelta
 import httpx
 from fastapi import FastAPI, UploadFile, File, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, HTMLResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from .config import get_settings
 from .db.repositories import LazyRepository, Repository
 from .db import secure_store as secure_store_mod
@@ -384,8 +386,8 @@ def _derive_and_save_tasks(email: Email, analysis: EmailAnalysis):
             fps.extend(candidate_fingerprints(
                 email.thread_id, email.account_id,
                 _normalize_action(t.title or '')))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning('task_fingerprint_generation_failed email_id=%s error=%s', email.id, exc)
         if any(fp and repo.task_exists_by_fingerprint(fp) for fp in fps):
             continue
         new_tasks.append(t)
@@ -451,9 +453,9 @@ async def _label_backfill():
             total_refreshed += refreshed
         
         if total_refreshed:
-            print(f"[Alfred] Backfilled Gmail labels for {total_refreshed} cached messages")
-    except Exception:
-        pass
+            logger.info('gmail_labels_backfilled count=%d', total_refreshed)
+    except Exception as exc:
+        logger.warning('gmail_label_backfill_failed error=%s', exc)
 
 
 async def _backfill_estimate_once():
@@ -485,8 +487,8 @@ async def _backfill_estimate_once():
                 cursor_data['backfill_estimate'] = int(estimate)
                 account.sync_cursor = dump_cursor(cursor_data)
                 repo.save_account(account)
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning('backfill_estimate_refresh_failed error=%s', exc)
 
 
 async def _startup_background():
@@ -507,8 +509,8 @@ async def _startup_background():
     # the supervisor's health check below is the source of truth).
     try:
         await ai.preload()
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug('ai_preload_skipped error=%s', exc)
 
     payload = await ai_supervisor.refresh()
     _broadcast_progress({
@@ -520,13 +522,11 @@ async def _startup_background():
     try:
         rebuilt = rebuild_tasks_from_analyses(repo, settings.ollama_model)
         if rebuilt > 0:
-            print(f"[Alfred] Rebuilt {rebuilt} tasks with derivation v{DERIVATION_VERSION}")
+            logger.info('tasks_rebuilt count=%d version=%s', rebuilt, DERIVATION_VERSION)
         # Reset any stuck 'running' jobs to 'queued' on startup
-        repo.con.execute('UPDATE jobs SET status="queued" WHERE status="running"')
-        repo.reset_retryable_jobs()
-        repo.con.commit()
-    except Exception:
-        pass
+        repo.requeue_interrupted_jobs()
+    except Exception as exc:
+        logger.warning('startup_job_recovery_failed error=%s', exc)
 
     # Resume durable backfill jobs for accounts left not_started/running.
     try:
@@ -537,8 +537,8 @@ async def _startup_background():
             state = cursor_data.get('backfill_state')
             if state in (BackfillState.NOT_STARTED.value, BackfillState.RUNNING.value):
                 _ensure_backfill_job(account.id)
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning('startup_backfill_resume_failed error=%s', exc)
 
 
 @asynccontextmanager
@@ -576,7 +576,16 @@ async def lifespan(app: FastAPI):
     repo.close()
 
 
-app = FastAPI(title='Alfred local API', lifespan=lifespan)
+_IS_PACKAGED = bool(getattr(sys, 'frozen', False))
+_DOCS_PATHS = {'/docs', '/redoc', '/openapi.json', '/docs/oauth2-redirect'}
+
+app = FastAPI(
+    title='Alfred local API',
+    lifespan=lifespan,
+    docs_url=None if _IS_PACKAGED else '/docs',
+    redoc_url=None if _IS_PACKAGED else '/redoc',
+    openapi_url=None if _IS_PACKAGED else '/openapi.json',
+)
 app.add_middleware(
     CORSMiddleware,
     # Dev (vite) origins plus the packaged Tauri origins:
@@ -609,9 +618,16 @@ UNAUTHENTICATED_PATHS = {"/api/accounts/gmail/callback"}
 
 @app.middleware('http')
 async def runtime_token_middleware(request: Request, call_next):
+    path = request.url.path
+    # OpenAPI / Swagger UI are never exposed in packaged desktop builds
+    # (frozen PyInstaller executable or desktop session with runtime token).
+    if path in _DOCS_PATHS and (getattr(sys, 'frozen', False) or bool(settings.runtime_token)):
+        return JSONResponse(
+            status_code=404,
+            content={'error': {'code': 'NOT_FOUND', 'message': 'Not found', 'details': {}}},
+        )
     token = settings.runtime_token
     if token:
-        path = request.url.path
         if request.method == 'OPTIONS':
             return await call_next(request)
         if path in UNAUTHENTICATED_PATHS:
@@ -646,34 +662,83 @@ async def shutdown_backend(request: Request):
     return {"status": "shutting_down"}
 
 
-# ── Error handlers ──
+# ── Error handlers (uniform error envelope: F23) ──
+_HTTP_ERROR_CODES = {
+    400: 'BAD_REQUEST',
+    401: 'UNAUTHORIZED',
+    403: 'FORBIDDEN',
+    404: 'NOT_FOUND',
+    405: 'METHOD_NOT_ALLOWED',
+    409: 'CONFLICT',
+    422: 'VALIDATION_ERROR',
+    500: 'INTERNAL_ERROR',
+    502: 'BAD_GATEWAY',
+    503: 'SERVICE_UNAVAILABLE',
+    504: 'GATEWAY_TIMEOUT',
+}
+
+
+def _error_response(status_code: int, code: str, message: str, details: dict | None = None) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={'error': {'code': code, 'message': message, 'details': details or {}}},
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(_, exc: StarletteHTTPException):
+    default_code = _HTTP_ERROR_CODES.get(exc.status_code, f'HTTP_{exc.status_code}')
+    if isinstance(exc.detail, dict):
+        code = str(exc.detail.get('code') or default_code)
+        message = str(exc.detail.get('message') or exc.detail.get('detail') or 'Request failed')
+        details = exc.detail.get('details') if isinstance(exc.detail.get('details'), dict) else {}
+    else:
+        code = default_code
+        message = str(exc.detail) if exc.detail else 'Request failed'
+        details = {}
+    return _error_response(exc.status_code, code, message, details)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(_, exc: RequestValidationError):
+    return _error_response(
+        422,
+        'VALIDATION_ERROR',
+        'Request validation failed',
+        {'errors': exc.errors()},
+    )
+
+
+@app.exception_handler(SecureStoreUnavailable)
+async def secure_store_unavailable_handler(_, exc: SecureStoreUnavailable):
+    logger.error('secure_store_unavailable: %s', exc)
+    return _error_response(503, 'CREDENTIAL_STORE_UNAVAILABLE', str(exc))
+
+
 @app.exception_handler(OllamaUnavailable)
 async def ollama_unavailable_handler(_, e):
-    return JSONResponse(
-        status_code=503,
-        content={'error': {'code': 'OLLAMA_UNAVAILABLE', 'message': str(e), 'details': {'model': settings.ollama_model}}}
-    )
+    return _error_response(503, 'OLLAMA_UNAVAILABLE', str(e), {'model': settings.ollama_model})
+
 
 @app.exception_handler(OllamaTimeout)
 async def ollama_timeout_handler(_, e):
-    return JSONResponse(
-        status_code=504,
-        content={'error': {'code': 'OLLAMA_TIMEOUT', 'message': str(e), 'details': {'model': settings.ollama_model}}}
-    )
+    return _error_response(504, 'OLLAMA_TIMEOUT', str(e), {'model': settings.ollama_model})
+
 
 @app.exception_handler(OllamaInvalidResponse)
 async def ollama_invalid_handler(_, e):
-    return JSONResponse(
-        status_code=502,
-        content={'error': {'code': 'OLLAMA_INVALID_RESPONSE', 'message': str(e), 'details': {'model': settings.ollama_model}}}
-    )
+    return _error_response(502, 'OLLAMA_INVALID_RESPONSE', str(e), {'model': settings.ollama_model})
+
 
 @app.exception_handler(OllamaModelMissing)
 async def ollama_model_missing_handler(_, e):
-    return JSONResponse(
-        status_code=503,
-        content={'error': {'code': 'OLLAMA_MODEL_MISSING', 'message': str(e), 'details': {'model': settings.ollama_model}}}
-    )
+    return _error_response(503, 'OLLAMA_MODEL_MISSING', str(e), {'model': settings.ollama_model})
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception('unhandled_api_error path=%s', request.url.path)
+    return _error_response(500, 'INTERNAL_ERROR', 'An internal server error occurred.')
 
 
 # ── Health & Config ──
@@ -684,10 +749,9 @@ async def health():
     # without making the installed app unusable.
     db_ok = False
     try:
-        repo.con.execute('SELECT 1')
-        db_ok = True
-    except Exception:
-        pass
+        db_ok = repo.ping()
+    except Exception as exc:
+        logger.warning('health_db_ping_failed error=%s', exc)
     return {
         'status': 'ok' if db_ok else 'degraded',
         'database': 'ready' if db_ok else 'unavailable',

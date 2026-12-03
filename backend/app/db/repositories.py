@@ -11,6 +11,8 @@ Responsibilities:
 from datetime import datetime, timezone
 import json
 import logging
+
+logger = logging.getLogger("alfred.db.repositories")
 from .database import (
     connect, transaction, fts_delete_supported, repopulate_fts_index,
     FTS_SCHEMA, FTS_SCHEMA_LEGACY,
@@ -108,6 +110,19 @@ class Repository:
         if self.con:
             self.con.close()
             self.con = None
+
+    def ping(self) -> bool:
+        """Return True when the SQLite connection answers a trivial query."""
+        if not self.con:
+            return False
+        self.con.execute("SELECT 1")
+        return True
+
+    def requeue_interrupted_jobs(self) -> None:
+        """Reset jobs left in running state from a prior process exit."""
+        self.con.execute("UPDATE jobs SET status='queued' WHERE status='running'")
+        self.reset_retryable_jobs()
+        self.con.commit()
 
     # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     # EMAILS
@@ -212,8 +227,8 @@ class Repository:
         try:
             if r['label_ids_json']:
                 labels = json.loads(r['label_ids_json'])
-        except Exception:
-            pass
+        except (ValueError, TypeError) as exc:
+            logger.debug('email_eligibility_label_json_invalid error=%s', exc)
         return {
             'mailbox_state': r['mailbox_state'],
             'gmail_category': r['gmail_category'],
@@ -248,8 +263,8 @@ class Repository:
                 email.label_ids = sorted(labels)
                 self.con.execute('UPDATE emails SET payload=? WHERE id=?',
                                  (email.model_dump_json(), email_id))
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning('email_payload_label_sync_failed id=%s error=%s', email_id, exc)
         self.con.commit()
         return True
 

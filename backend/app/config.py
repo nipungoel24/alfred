@@ -6,6 +6,9 @@ import sys
 from pydantic import BaseModel, Field
 
 
+logger = logging.getLogger("alfred.config")
+
+
 def _load_dotenv_file(path: Path):
     """Best-effort dotenv load without extra dependencies."""
     try:
@@ -17,8 +20,8 @@ def _load_dotenv_file(path: Path):
                 continue
             key, _, value = line.partition("=")
             os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
-    except Exception:
-        pass
+    except OSError as exc:
+        logger.warning("dotenv_load_failed path=%s error=%s", path, exc)
 
 
 def _local_app_data() -> Path:

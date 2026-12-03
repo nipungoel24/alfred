@@ -1,7 +1,10 @@
 """SQLite schema, connection, and migration helpers for Alfred's local data."""
+import logging
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
+
+logger = logging.getLogger("alfred.db")
 
 # sqlite3.Connection does not allow attribute assignment and is not
 # weak-referenceable; cache the per-connection FTS capability probe here
@@ -388,8 +391,8 @@ def _migrate(connection: sqlite3.Connection):
                     stored = raw.get("labelIds")
                     if isinstance(stored, list):
                         label_ids = [str(l) for l in stored]
-                except Exception:
-                    pass
+                except (ValueError, TypeError, AttributeError) as exc:
+                    logger.debug("label_backfill_payload_parse_skipped id=%s error=%s", r["id"], exc)
                 if not label_ids:
                     continue
                 state = mailbox_state_from_labels(label_ids)
@@ -408,8 +411,8 @@ def _migrate(connection: sqlite3.Connection):
                     (_json.dumps(label_ids), state.value, category.value, eligibility.value,
                      new_payload, r["id"])
                 )
-    except Exception:
-        pass  # Non-fatal: runtime backfill can also refresh via Gmail metadata
+    except Exception as exc:
+        logger.warning("label_backfill_migration_skipped error=%s", exc)
 
     # Repair pass: rows whose columns were backfilled by an earlier run but
     # whose payload JSON still carries an empty label_ids list. Keeps
@@ -435,9 +438,9 @@ def _migrate(connection: sqlite3.Connection):
             except Exception:
                 continue
         if patched:
-            print(f"[Alfred] Repaired label_ids in {patched} cached email payloads")
-    except Exception:
-        pass
+            logger.info("repaired_label_ids_in_cached_payloads count=%d", patched)
+    except Exception as exc:
+        logger.warning("label_id_payload_repair_skipped error=%s", exc)
     connection.commit()
 
     # Item 4: Migrate raw Gmail IDs to account-prefixed scoped IDs.
@@ -503,7 +506,7 @@ def _migrate(connection: sqlite3.Connection):
                 else:
                     try:
                         _sqlite_backup(connection, backup_file)
-                        print(f"[Alfred] Backed up database before ID migration: {backup_file}")
+                        logger.info("id_migration_backup_created path=%s", backup_file)
                     except Exception as exc:
                         import logging as _logging
                         _logging.getLogger("alfred.db").error(
@@ -564,7 +567,7 @@ def _migrate(connection: sqlite3.Connection):
                 )
                 migrated += 1
             if migrated:
-                print(f"[Alfred] Migrated {migrated} email IDs to account-prefixed format")
+                logger.info("email_ids_migrated_to_scoped_format count=%d", migrated)
                 # Rebuild FTS from the re-keyed rows (single statements —
                 # executescript would commit the deferred-FK transaction).
                 try:
@@ -625,8 +628,8 @@ def _migrate(connection: sqlite3.Connection):
                     "AND t.source_thread_id != e.thread_id"
                 ).fetchall() if r[0]
             }
-        except Exception:
-            pass
+        except sqlite3.OperationalError as exc:
+            logger.debug("divergent_thread_prescan_skipped error=%s", exc)
 
         # Pre-scan (read-only): only rows that actually need work. A backup
         # is taken/stored ONLY when this list is non-empty — an empty
@@ -681,7 +684,7 @@ def _migrate(connection: sqlite3.Connection):
                         and _backup_file.stat().st_size > 0):
                     try:
                         _sqlite_backup(connection, _backup_file)
-                        print(f"[Alfred] Backed up database before thread backfill: {_backup_file}")
+                        logger.info("thread_backfill_backup_created path=%s", _backup_file)
                     except Exception as exc:
                         _logging.getLogger("alfred.db").error(
                             "thread_backfill_backup_failed_aborting: %s", exc,
@@ -739,9 +742,7 @@ def _migrate(connection: sqlite3.Connection):
         # Orphan tasks whose source email is gone keep their thread value;
         # only re-key tasks we can attribute to a known account.
         if thread_fixed or provider_fixed or payload_fixed:
-            print(f"[Alfred] Thread/provider backfill: {thread_fixed} threads scoped, "
-                  f"{provider_fixed} provider ids recorded, "
-                  f"{payload_fixed} payloads reconciled")
+            logger.info("thread_provider_backfill threads=%d providers=%d payloads=%d", thread_fixed, provider_fixed, payload_fixed)
         connection.commit()
         cursor.execute("PRAGMA defer_foreign_keys=OFF")
     except MigrationSafetyError:

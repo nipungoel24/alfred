@@ -1,5 +1,9 @@
 import base64
+import logging
+from urllib.parse import quote, urlencode
 import httpx
+
+logger = logging.getLogger("alfred.gmail")
 from datetime import datetime, timezone, timedelta
 from html import unescape
 from typing import Dict, Any, List
@@ -37,8 +41,8 @@ class GmailProvider(MailProvider):
             "code_challenge": code_challenge,
             "code_challenge_method": "S256"
         }
-        # Use httpx.URL to properly escape values
-        query = "&".join(f"{k}={httpx.URL(v)}" for k, v in params.items())
+        # Properly RFC-3986 percent-encode query parameter keys and values (F22)
+        query = urlencode(params, quote_via=quote)
         return f"{self.auth_url_base}?{query}"
 
     async def exchange_code(self, code: str, redirect_uri: str, code_verifier: str) -> Dict[str, Any]:
@@ -196,8 +200,8 @@ class GmailProvider(MailProvider):
                     normalized = self._normalize_message(msg_detail, account.id)
                     repo.upsert_email(normalized, content_fingerprint(normalized))
                     imported += 1
-                except Exception:
-                    pass  # Ignore individual message load errors
+                except Exception as exc:
+                    logger.warning("gmail_message_load_failed account_id=%s error=%s", account.id, exc)
 
             new_page_token = res_json.get("nextPageToken")
             cursor_data = record_success(
@@ -445,8 +449,8 @@ class GmailProvider(MailProvider):
                     if "INBOX" in labels and "SPAM" not in labels and "TRASH" not in labels:
                         try:
                             await import_message_id(msg_id)
-                        except Exception:
-                            pass  # Ignore individual message load errors
+                        except Exception as exc:
+                            logger.warning("gmail_history_message_import_failed msg_id=%s error=%s", msg_id, exc)
                     # else: spam/trash/archived arrivals are intentionally skipped
 
                 for changed_id in label_changed_ids:
