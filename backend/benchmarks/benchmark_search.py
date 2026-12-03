@@ -16,13 +16,11 @@ Run from the repo root:
 import argparse
 import json
 import random
-import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 
-from backend.app.db.database import connect
 from backend.app.db.repositories import Repository
 from backend.app.schemas import Email, SearchFilters
 

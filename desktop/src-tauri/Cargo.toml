@@ -2,6 +2,9 @@
 name = "alfred-desktop"
 version = "0.1.0"
 edition = "2021"
+description = "Local-first Gmail command center for Windows (Tauri 2 desktop shell)"
+license = "MIT"
+repository = "https://github.com/nipungoel24/alfred"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

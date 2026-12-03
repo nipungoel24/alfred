@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient
 qualified_name: backend.app.ai.ollama_client.OllamaClient.pull_model
 source: backend/app/ai/ollama_client.py
-line: 270
+line: 269
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Download a model, streaming real per-layer byte progress.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:270`
+`backend/app/ai/ollama_client.py:269`
 
 ## Signature
 

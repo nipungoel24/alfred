@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.NdjsonStreamDecoder
 source: backend/app/ai/ollama_client.py
-line: 47
+line: 46
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Incremental decoder for a newline-delimited JSON byte stream.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:47`
+`backend/app/ai/ollama_client.py:46`
 
 ## Called By
 

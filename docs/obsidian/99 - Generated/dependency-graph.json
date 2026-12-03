@@ -3111,6 +3111,11 @@
       "source": "backend/tests/test_model_pull.py"
     },
     {
+      "id": "backend.tests.test_model_pull.test_low_ram_blocks_even_when_model_size_is_unknown",
+      "type": "test",
+      "source": "backend/tests/test_model_pull.py"
+    },
+    {
       "id": "backend.tests.test_model_pull.test_malformed_record_is_dropped_without_losing_neighbours",
       "type": "test",
       "source": "backend/tests/test_model_pull.py"
@@ -10354,6 +10359,16 @@
     },
     {
       "from": "backend.tests.test_model_pull.test_low_ram_blocks_before_a_download_starts",
+      "to": "backend.app.ai.resources.DiskStatus",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_model_pull.test_low_ram_blocks_before_a_download_starts",
+      "to": "backend.app.ai.resources.check_for_model_download",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.tests.test_model_pull.test_low_ram_blocks_even_when_model_size_is_unknown",
       "to": "backend.app.ai.resources.check_for_model_download",
       "relation": "calls"
     },

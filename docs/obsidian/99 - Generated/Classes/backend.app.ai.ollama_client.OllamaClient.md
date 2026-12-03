@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.OllamaClient
 source: backend/app/ai/ollama_client.py
-line: 206
+line: 205
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Async HTTP client for Ollama's /api/generate endpoint.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:206`
+`backend/app/ai/ollama_client.py:205`
 
 ## Called By
 

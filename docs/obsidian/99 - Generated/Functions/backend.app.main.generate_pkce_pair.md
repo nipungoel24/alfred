@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.generate_pkce_pair
 source: backend/app/main.py
-line: 399
+line: 398
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `generate_pkce_pair` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:399`
+`backend/app/main.py:398`
 
 ## Signature
 

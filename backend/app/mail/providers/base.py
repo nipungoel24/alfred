@@ -1,4 +1,4 @@
-from typing import List, Dict, Any
+from typing import Dict, Any
 from ...schemas import Email, EmailAccount
 
 class MailProvider:

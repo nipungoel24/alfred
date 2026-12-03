@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.LayerProgressAggregator
 qualified_name: backend.app.ai.ollama_client.LayerProgressAggregator.__init__
 source: backend/app/ai/ollama_client.py
-line: 155
+line: 154
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__init__` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:155`
+`backend/app/ai/ollama_client.py:154`
 
 ## Signature
 

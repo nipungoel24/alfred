@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_model_pull
 qualified_name: backend.tests.test_model_pull.test_low_ram_blocks_before_a_download_starts
 source: backend/tests/test_model_pull.py
-line: 465
+line: 435
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_low_ram_blocks_before_a_download_starts` in `
 
 ## Location
 
-`backend/tests/test_model_pull.py:465`
+`backend/tests/test_model_pull.py:435`
 
 ## Signature
 
@@ -35,6 +35,7 @@ Purpose inferred from usage: `test_low_ram_blocks_before_a_download_starts` in `
 
 ## Calls
 
+- [[backend.app.ai.resources.DiskStatus|DiskStatus]] (calls)
 - [[backend.app.ai.resources.check_for_model_download|check_for_model_download]] (calls)
 
 ## Side Effects

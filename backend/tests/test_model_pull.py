@@ -462,7 +462,7 @@ def test_unknown_required_size_does_not_block():
     assert result.code is None
 
 
-def test_low_ram_blocks_before_a_download_starts(monkeypatch):
+def test_low_ram_blocks_even_when_model_size_is_unknown(monkeypatch):
     monkeypatch.setattr(
         "backend.app.ai.resources.installed_ram_bytes",
         lambda: MIN_DOWNLOAD_RAM_BYTES - 1,

@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient.pull_model
 qualified_name: backend.app.ai.ollama_client.OllamaClient.pull_model.handle
 source: backend/app/ai/ollama_client.py
-line: 304
+line: 303
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `handle` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:304`
+`backend/app/ai/ollama_client.py:303`
 
 ## Signature
 

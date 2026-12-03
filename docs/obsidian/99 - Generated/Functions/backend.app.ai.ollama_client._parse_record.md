@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client._parse_record
 source: backend/app/ai/ollama_client.py
-line: 95
+line: 94
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `_parse_record` in `backend/app/ai/ollama_client.py
 
 ## Location
 
-`backend/app/ai/ollama_client.py:95`
+`backend/app/ai/ollama_client.py:94`
 
 ## Signature
 

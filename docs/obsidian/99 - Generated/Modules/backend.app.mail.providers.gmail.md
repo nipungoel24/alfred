@@ -23,7 +23,6 @@ tags: [module, backend]
 - `Dict` ← `typing.Dict`
 - `Email` ← `backend.app.schemas.Email`
 - `EmailAccount` ← `backend.app.schemas.EmailAccount`
-- `List` ← `typing.List`
 - `MailProvider` ← `backend.app.mail.providers.base.MailProvider`
 - `base64` ← `base64`
 - `content_fingerprint` ← `backend.app.mail.fingerprint.content_fingerprint`

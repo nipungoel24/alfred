@@ -1,13 +1,14 @@
 # Alfred
 
 [![CI](https://github.com/nipungoel24/alfred/actions/workflows/ci.yml/badge.svg)](https://github.com/nipungoel24/alfred/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f8484)](LICENSE)
 ![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0f8484)
 ![Gmail: Read-Only](https://img.shields.io/badge/Gmail-read--only-0f8484)
 ![AI: Local Ollama](https://img.shields.io/badge/AI-local%20Ollama-0f8484)
 
 **A local-first Gmail command center for Windows.**
 
-[Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Architecture Decisions](docs/decisions/) · [Product Requirements](docs/PRD.md)
+[Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Architecture Decisions](docs/decisions/README.md) · [Product Requirements](docs/PRD.md) · [License](LICENSE)
 
 Alfred keeps a local mirror of your Gmail mailbox and uses a local Ollama model to help surface what matters: summaries, priority, replies needed, tasks, deadlines, search, and briefing-style views.
 
@@ -211,7 +212,7 @@ powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 ```
 
 This script performs the full release sequence in order:
-1. Builds the packaged FastAPI sidecar (`backend\build_sidecar.py`) under `desktop\src-tauri\binaries\` without embedding `GMAIL_CLIENT_SECRET` (`docs/decisions/ADR-010-no-bundled-oauth-secret.md`).
+1. Builds the packaged FastAPI sidecar (`backend\build_sidecar.py`) under `desktop\src-tauri\binaries\` without embedding `GMAIL_CLIENT_SECRET` ([ADR-010](docs/decisions/ADR-010-google-oauth-no-client-secret.md)).
 2. Verifies sidecar freshness against `backend/app/`.
 3. Builds the production frontend (`npm --prefix frontend run build`, zero source maps) and packages the Tauri NSIS installer (`cargo tauri build`).
 4. Runs `tools/release/scan_release_secrets.py` and emits `release-manifest.json` + `SHA256SUMS.txt` (both under `desktop\src-tauri\target\release\` and beside the installer).
@@ -483,7 +484,7 @@ docs/obsidian/       Engineering knowledge base
 .github/workflows/   Windows CI (ci.yml) and NSIS release build (release.yml)
 ```
 
-An earlier Streamlit/LangGraph prototype remains in legacy paths (`src/`, `config/`, `Data_clean/`, `PIPELINE.md`, root `requirements.txt`) strictly for historical reference under [ADR-006](docs/decisions/ADR-006-legacy-streamlit-stays-marked.md). Do not use it.
+An earlier Streamlit/LangGraph prototype remains in legacy paths (`src/`, `config/`, `Data_clean/`, `PIPELINE.md`, root `requirements.txt`) strictly for historical reference under [ADR-006](docs/decisions/ADR-006-legacy-prototype-stays-in-tree.md). Do not use it.
 
 ---
 

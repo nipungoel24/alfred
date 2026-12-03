@@ -20,7 +20,6 @@ tags: [module, backend]
 ## Imports
 
 - `AIService` ← `backend.app.ai.service.AIService`
-- `AIState` ← `backend.app.ai.supervisor.AIState`
 - `AISupervisor` ← `backend.app.ai.supervisor.AISupervisor`
 - `BRIEFING_SCHEMA_VERSION` ← `backend.app.mail.briefing_fingerprint.BRIEFING_SCHEMA_VERSION`
 - `BackfillState` ← `backend.app.mail.eligibility.BackfillState`
@@ -35,7 +34,6 @@ tags: [module, backend]
 - `GmailProvider` ← `backend.app.mail.providers.gmail.GmailProvider`
 - `HTMLResponse` ← `fastapi.responses.HTMLResponse`
 - `HTTPException` ← `fastapi.HTTPException`
-- `InboxBriefing` ← `backend.app.schemas.InboxBriefing`
 - `JSONResponse` ← `fastapi.responses.JSONResponse`
 - `LazyRepository` ← `backend.app.db.repositories.LazyRepository`
 - `MailEligibilityPolicy` ← `backend.app.mail.eligibility.MailEligibilityPolicy`
@@ -47,14 +45,12 @@ tags: [module, backend]
 - `OllamaTimeout` ← `backend.app.ai.ollama_client.OllamaTimeout`
 - `OllamaUnavailable` ← `backend.app.ai.ollama_client.OllamaUnavailable`
 - `Query` ← `fastapi.Query`
-- `Repository` ← `backend.app.db.repositories.Repository`
 - `Request` ← `fastapi.Request`
 - `RequestValidationError` ← `fastapi.exceptions.RequestValidationError`
 - `SearchFilters` ← `backend.app.schemas.SearchFilters`
 - `SecureStoreUnavailable` ← `backend.app.db.secure_store.SecureStoreUnavailable`
 - `StarletteHTTPException` ← `starlette.exceptions.HTTPException`
 - `StreamingResponse` ← `fastapi.responses.StreamingResponse`
-- `Task` ← `backend.app.schemas.Task`
 - `TaskPriorityPatch` ← `backend.app.schemas.TaskPriorityPatch`
 - `UploadFile` ← `fastapi.UploadFile`
 - `asynccontextmanager` ← `contextlib.asynccontextmanager`
@@ -83,7 +79,6 @@ tags: [module, backend]
 - `rebuild_tasks_from_analyses` ← `backend.app.services.task_derivation.rebuild_tasks_from_analyses`
 - `record_failure` ← `backend.app.mail.backfill.record_failure`
 - `secrets` ← `secrets`
-- `secure_store_mod` ← `backend.app.db.secure_store`
 - `secure_store_status` ← `backend.app.db.secure_store.status`
 - `set_state` ← `backend.app.mail.backfill.set_state`
 - `status_payload` ← `backend.app.mail.backfill.status_payload`

@@ -37,4 +37,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Historical Archive — Pre-Alfred Prototype (2026-01)
 
-Before Alfred became a local-first Windows desktop application, an early Streamlit + CSV prototype existed under `src/`, `config/`, and `Data_clean/`. That prototype was retired and is preserved in-tree strictly for historical context under [ADR-006](docs/decisions/ADR-006-legacy-streamlit-stays-marked.md). Do not use it.
+Before Alfred became a local-first Windows desktop application, an early Streamlit + CSV prototype existed under `src/`, `config/`, and `Data_clean/`. That prototype was retired and is preserved in-tree strictly for historical context under [ADR-006](docs/decisions/ADR-006-legacy-prototype-stays-in-tree.md). Do not use it.

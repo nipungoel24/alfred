@@ -17,8 +17,7 @@ from fastapi.responses import JSONResponse, HTMLResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from .config import get_settings
-from .db.repositories import LazyRepository, Repository
-from .db import secure_store as secure_store_mod
+from .db.repositories import LazyRepository
 from .db.secure_store import (
     SecureStoreUnavailable,
     encrypt_token,
@@ -39,10 +38,10 @@ from .mail.backfill import (
 )
 from .ai.ollama_client import OllamaClient, OllamaUnavailable, OllamaTimeout, OllamaInvalidResponse, OllamaModelMissing
 from .ai.service import AIService
-from .ai.supervisor import AISupervisor, AIState
+from .ai.supervisor import AISupervisor
 from .ai.resources import check_for_model_download, human_bytes
 from .services.task_derivation import derive_tasks, rebuild_tasks_from_analyses, DERIVATION_VERSION
-from .schemas import Email, EmailAnalysis, InboxBriefing, EmailAccount, Task, SearchFilters, TaskPriorityPatch, ModelSelectRequest, ModelPullRequest
+from .schemas import Email, EmailAnalysis, EmailAccount, SearchFilters, TaskPriorityPatch, ModelSelectRequest, ModelPullRequest
 
 settings = get_settings()
 logger = logging.getLogger("alfred.oauth")
@@ -418,9 +417,6 @@ async def _label_backfill():
         if not gmail_accounts:
             return
 
-        # Build account lookup by id
-        account_map = {a.id: a for a in gmail_accounts}
-        
         total_refreshed = 0
         for account in gmail_accounts:
             # Get pending messages for this specific account

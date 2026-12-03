@@ -1,5 +1,4 @@
 import sys; sys.path.insert(0, '.')
-import asyncio
 from app.ai.service import _prepare_body
 
 test_cases = [

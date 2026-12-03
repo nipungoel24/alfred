@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.PullProgress
 qualified_name: backend.app.ai.ollama_client.PullProgress.fraction
 source: backend/app/ai/ollama_client.py
-line: 139
+line: 138
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Fraction downloaded so far, or None when the total is unknown.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:139`
+`backend/app/ai/ollama_client.py:138`
 
 ## Signature
 

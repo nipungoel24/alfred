@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.NdjsonStreamDecoder
 qualified_name: backend.app.ai.ollama_client.NdjsonStreamDecoder.__init__
 source: backend/app/ai/ollama_client.py
-line: 58
+line: 57
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__init__` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:58`
+`backend/app/ai/ollama_client.py:57`
 
 ## Signature
 

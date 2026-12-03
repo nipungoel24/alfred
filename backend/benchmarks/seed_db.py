@@ -1,6 +1,5 @@
 import sqlite3
 import time
-import random
 import sys
 import os
 
@@ -61,7 +60,7 @@ def seed_and_search():
         times = []
         for _ in range(5):
             start = time.perf_counter()
-            res = con.execute("SELECT id FROM emails WHERE subject_col LIKE '%needle%' OR sender_col LIKE '%needle%' LIMIT 50").fetchall()
+            con.execute("SELECT id FROM emails WHERE subject_col LIKE '%needle%' OR sender_col LIKE '%needle%' LIMIT 50").fetchall()
             times.append((time.perf_counter() - start) * 1000)
             
         p50 = sorted(times)[len(times)//2]

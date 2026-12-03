@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.unhandled_exception_handler
 source: backend/app/main.py
-line: 740
+line: 736
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `unhandled_exception_handler` in `backend/app/main.
 
 ## Location
 
-`backend/app/main.py:740`
+`backend/app/main.py:736`
 
 ## Signature
 

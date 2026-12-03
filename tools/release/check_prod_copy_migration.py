@@ -4,8 +4,6 @@ The copy is taken with SQLite's backup API (WAL-safe, includes committed
 WAL pages) — never a raw file copy. NEVER modifies the live production
 database; the snapshot is read for verification only.
 """
-import os
-import sqlite3
 import sys
 import tempfile
 from pathlib import Path

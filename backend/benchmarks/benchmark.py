@@ -11,7 +11,6 @@ import psutil
 # Ensure we can import app modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from app.schemas import Email
 from app.ai.ollama_client import OllamaClient
 from app.config import get_settings
 
@@ -19,13 +18,12 @@ settings = get_settings()
 
 def timer(label, fn, iterations=1):
     times = []
-    result = None
     for _ in range(iterations):
         start = time.perf_counter()
         if asyncio.iscoroutinefunction(fn):
-            result = asyncio.run(fn())
+            asyncio.run(fn())
         else:
-            result = fn()
+            fn()
         elapsed = (time.perf_counter() - start) * 1000
         times.append(elapsed)
     
@@ -43,10 +41,9 @@ def timer(label, fn, iterations=1):
 
 async def timer_async(label, fn, iterations=1):
     times = []
-    result = None
     for _ in range(iterations):
         start = time.perf_counter()
-        result = await fn()
+        await fn()
         elapsed = (time.perf_counter() - start) * 1000
         times.append(elapsed)
         

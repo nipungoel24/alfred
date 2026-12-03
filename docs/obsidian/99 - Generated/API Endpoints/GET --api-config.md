@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.config
 source: backend/app/main.py
-line: 767
+line: 763
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ Purpose inferred from usage: `config` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:767`
+`backend/app/main.py:763`

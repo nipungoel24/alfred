@@ -9,7 +9,6 @@ import json
 import sqlite3
 import statistics
 from pathlib import Path
-import os
 import sys
 
 # Ensure we can import app modules
@@ -132,7 +131,6 @@ def benchmark_db(db_path: Path):
 def benchmark_pydantic_overhead():
     """Measure Pydantic model overhead."""
     from app.schemas import Email, EmailAnalysis
-    import json as json_mod
     
     results = []
     

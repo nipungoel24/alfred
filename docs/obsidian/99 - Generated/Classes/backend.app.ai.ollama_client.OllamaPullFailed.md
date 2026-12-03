@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.OllamaPullFailed
 source: backend/app/ai/ollama_client.py
-line: 31
+line: 30
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Ollama rejected or aborted a model pull.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:31`
+`backend/app/ai/ollama_client.py:30`
 
 ## Bases
 

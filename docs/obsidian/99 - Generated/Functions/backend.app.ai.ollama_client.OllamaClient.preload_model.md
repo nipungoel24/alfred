@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient
 qualified_name: backend.app.ai.ollama_client.OllamaClient.preload_model
 source: backend/app/ai/ollama_client.py
-line: 355
+line: 354
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Preload a model into VRAM/RAM to avoid cold-start latency on first inference.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:355`
+`backend/app/ai/ollama_client.py:354`
 
 ## Signature
 

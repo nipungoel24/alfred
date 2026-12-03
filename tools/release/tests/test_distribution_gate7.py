@@ -128,9 +128,13 @@ def test_shipped_frontend_dist_has_zero_source_maps():
 
 def test_repository_governance_and_ci_contracts():
     for rel in (
+        "LICENSE",
         "SECURITY.md",
         "CHANGELOG.md",
         "CONTRIBUTING.md",
+        "pyproject.toml",
+        "docs/decisions/README.md",
+        ".github/CODEOWNERS",
         ".github/dependabot.yml",
         ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -143,7 +147,33 @@ def test_repository_governance_and_ci_contracts():
     ci_text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "pillow" in ci_text, "ci.yml tools job must install pillow for icon contract tests"
     assert "npm --prefix frontend run build" in ci_text
+    assert "ruff check backend tools" in ci_text
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "Keep a Changelog" in changelog
     assert "AssistfAI" not in changelog
+
+
+def test_governance_markdown_docs_have_zero_broken_local_links():
+    link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    docs = (
+        "README.md",
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "docs/decisions/README.md",
+    )
+    broken: list[str] = []
+    for rel in docs:
+        doc_path = ROOT / rel
+        text = doc_path.read_text(encoding="utf-8")
+        for target in link_re.findall(text):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            clean = target.split("#", 1)[0].strip()
+            if not clean:
+                continue
+            resolved = (doc_path.parent / clean).resolve()
+            if not resolved.exists():
+                broken.append(f"{rel} -> {target}")
+    assert broken == [], f"Broken local markdown links found: {broken}"

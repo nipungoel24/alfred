@@ -1,5 +1,4 @@
 import sys; sys.path.insert(0, '.')
-import os
 from app.db.repositories import Repository
 from app.services.task_derivation import derive_tasks
 from app.config import get_settings
@@ -33,7 +32,6 @@ cur = repo.con.cursor()
 analyses_rows = cur.execute("SELECT email_id, payload FROM email_analysis").fetchall()
 
 from app.schemas import EmailAnalysis
-import json
 
 for row in analyses_rows:
     a = EmailAnalysis.model_validate_json(row[1])

@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.secure_store_unavailable_handler
 source: backend/app/main.py
-line: 714
+line: 710
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `secure_store_unavailable_handler` in `backend/app/
 
 ## Location
 
-`backend/app/main.py:714`
+`backend/app/main.py:710`
 
 ## Signature
 

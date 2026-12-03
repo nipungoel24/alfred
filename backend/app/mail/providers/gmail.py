@@ -6,7 +6,7 @@ import httpx
 logger = logging.getLogger("alfred.gmail")
 from datetime import datetime, timezone, timedelta
 from html import unescape
-from typing import Dict, Any, List
+from typing import Dict, Any
 from .base import MailProvider
 from ...schemas import Email, EmailAccount
 from ...mail.fingerprint import content_fingerprint
@@ -360,7 +360,7 @@ class GmailProvider(MailProvider):
             if not history_id or run_full_sync:
                 # Perform Full Sync / Safe Recovery Sync
                 # 1. Fetch current profile to get latest historyId
-                r_profile = await client.get(f"https://gmail.googleapis.com/gmail/v1/users/me/profile", headers=headers)
+                r_profile = await client.get("https://gmail.googleapis.com/gmail/v1/users/me/profile", headers=headers)
                 r_profile.raise_for_status()
                 latest_history_id = r_profile.json().get("historyId")
 
@@ -424,7 +424,6 @@ class GmailProvider(MailProvider):
                             label_changed.append(msg)
 
                 # Remove duplicates from our local list
-                new_ids = list(dict.fromkeys(m.get("id") for m in new_messages))
                 deleted_ids = list(dict.fromkeys(deleted_messages))
                 label_changed_ids = list(dict.fromkeys(
                     m.get("id") for m in label_changed
@@ -469,7 +468,7 @@ class GmailProvider(MailProvider):
                         repo.mark_email_excluded(scoped_id)
 
                 # Get latest historyId from profile
-                r_profile = await client.get(f"https://gmail.googleapis.com/gmail/v1/users/me/profile", headers=headers)
+                r_profile = await client.get("https://gmail.googleapis.com/gmail/v1/users/me/profile", headers=headers)
                 r_profile.raise_for_status()
                 latest_history_id = r_profile.json().get("historyId")
 

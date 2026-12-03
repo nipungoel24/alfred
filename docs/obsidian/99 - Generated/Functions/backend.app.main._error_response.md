@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._error_response
 source: backend/app/main.py
-line: 682
+line: 678
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `_error_response` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:682`
+`backend/app/main.py:678`
 
 ## Signature
 

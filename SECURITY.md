@@ -7,7 +7,7 @@ Alfred is a local-first Windows desktop Gmail client. Because it handles persona
 | Control | Implementation | Reference |
 | --- | --- | --- |
 | **Gmail permissions** | Read-only scopes only (`gmail.readonly`, `userinfo.email`). Alfred cannot send, modify, or delete email. | [docs/PRD.md](docs/PRD.md) |
-| **OAuth authentication** | Google OAuth 2.0 + PKCE opened in the system browser (`@tauri-apps/plugin-opener`). Zero client secret embedded in packaged builds; build & runtime refuse `GMAIL_CLIENT_SECRET` in frozen mode. | [ADR-010](docs/decisions/ADR-010-no-bundled-oauth-secret.md) |
+| **OAuth authentication** | Google OAuth 2.0 + PKCE opened in the system browser (`@tauri-apps/plugin-opener`). Zero client secret embedded in packaged builds; build & runtime refuse `GMAIL_CLIENT_SECRET` in frozen mode. | [ADR-010](docs/decisions/ADR-010-google-oauth-no-client-secret.md) |
 | **Credential storage** | OAuth tokens are encrypted at rest via Windows DPAPI (`CryptProtectData`, version-tagged). DPAPI failure is fail-closed (`HTTP 503`, never downgraded to plaintext/base64). | [docs/PRD.md](docs/PRD.md) |
 | **Local IPC authentication** | Each launch generates a fresh 256-bit OS CSPRNG bearer token (`getrandom`), bound to `127.0.0.1` on an ephemeral port and verified in constant time (`secrets.compare_digest`). | [docs/Phases.md](docs/Phases.md) |
 | **Packaged surface hardening** | `/docs`, `/redoc`, and `/openapi.json` are disabled and blocked in packaged/authenticated runs. Production CSP permits no `localhost` or dev origins. | [docs/Phases.md](docs/Phases.md) |
@@ -26,7 +26,7 @@ Alfred is currently pre-release alpha software (`0.1.x` on `main`). Security fix
 | Version / Branch | Supported |
 | --- | --- |
 | `main` (`0.1.x` alpha) | Yes |
-| Legacy Streamlit prototype (`src/`, `config/`) | No ([ADR-006](docs/decisions/ADR-006-legacy-streamlit-stays-marked.md) — archived, do not use) |
+| Legacy Streamlit prototype (`src/`, `config/`) | No ([ADR-006](docs/decisions/ADR-006-legacy-prototype-stays-in-tree.md) — archived, do not use) |
 
 ## Reporting a Vulnerability
 

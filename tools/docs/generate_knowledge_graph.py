@@ -305,7 +305,6 @@ def analyze_python(paths: list[Path]) -> dict:
                     for a in node.names:
                         imports[a.asname or a.name.split(".")[0]] = a.name
                 elif node.module:
-                    base = node.module.replace(".", "")
                     for a in node.names:
                         if a.name == "*":
                             continue
@@ -605,7 +604,7 @@ def emit_symbol_notes(symbols: dict[str, PySymbol], out: Path) -> dict:
             if "gmail" in path or "oauth" in q.lower():
                 ep_lines += ["## Security", "", "See [[OAuth Security]] and [[Token Security]].", ""]
             _write(ep_folder / ep_name, "\n".join(ep_lines))
-        lines += [f"## Location", "", f"`{sym.source}:{sym.line}`", ""]
+        lines += ["## Location", "", f"`{sym.source}:{sym.line}`", ""]
         if sym.sig:
             lines += ["## Signature", "", "```python" if not sym.source.endswith(".rs") else "```rust", sym.sig, "```", ""]
         if sym.params:
@@ -909,7 +908,6 @@ def run(check: bool = False, skip_ts: bool = False, out_dir: str | None = None):
     cfg = load_config()
     vault = ROOT / cfg["vault"]["path"]
     gen_dir = vault / cfg["vault"]["generated_dir"]
-    ignore = set(cfg["ignore"]["paths"])
     py_roots = [ROOT / r for r in cfg["sources"]["python_roots"]]
     ts_roots = [ROOT / r for r in cfg["sources"]["typescript_roots"]]
     rust_roots = [ROOT / r for r in cfg["sources"]["rust_roots"]]

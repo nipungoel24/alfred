@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._backfill_worker
 source: backend/app/main.py
-line: 133
+line: 132
 status: active
 tags: [backend, function, critical-path]
 ---
@@ -21,7 +21,7 @@ Durable worker for the progressive All Mail backfill.
 
 ## Location
 
-`backend/app/main.py:133`
+`backend/app/main.py:132`
 
 ## Signature
 

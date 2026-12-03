@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient
 qualified_name: backend.app.ai.ollama_client.OllamaClient.list_models
 source: backend/app/ai/ollama_client.py
-line: 234
+line: 233
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Local models with their real sizes, as Ollama reports them.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:234`
+`backend/app/ai/ollama_client.py:233`
 
 ## Signature
 

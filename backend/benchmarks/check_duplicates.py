@@ -1,5 +1,4 @@
 import sys; sys.path.insert(0, '.')
-import json
 from app.db.repositories import Repository
 from app.services.task_derivation import derive_tasks
 from app.config import get_settings
@@ -27,7 +26,7 @@ for row in analyses_rows:
                 tasks_after.append({"desc": t.title, "email_id": email.id, "thread_id": email.thread_id})
                 email_counts[email.id] += 1
                 thread_counts[email.thread_id] += 1
-    except Exception as e:
+    except Exception:
         pass
 
 # Group by description

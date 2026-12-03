@@ -41,7 +41,8 @@ Legacy Streamlit prototype files (`src/`, `config/`, `Data_clean/`, `run_app.py`
 Run all applicable suites before opening a pull request:
 
 ```powershell
-# Backend
+# Backend & Python lint
+py -3.12 -m ruff check backend tools
 py -3.12 -m pytest backend/app backend/tests -q
 
 # Frontend
@@ -55,7 +56,7 @@ py -3.12 -m pytest tools -q
 # Rust / Tauri desktop shell
 cd desktop/src-tauri
 cargo fmt --check
-cargo clippy --all-targets
+cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 

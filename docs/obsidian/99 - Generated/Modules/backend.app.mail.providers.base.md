@@ -23,7 +23,6 @@ tags: [module, backend]
 - `Dict` ← `typing.Dict`
 - `Email` ← `backend.app.schemas.Email`
 - `EmailAccount` ← `backend.app.schemas.EmailAccount`
-- `List` ← `typing.List`
 
 ## Classes
 

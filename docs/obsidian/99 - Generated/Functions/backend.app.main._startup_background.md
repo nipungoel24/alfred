@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main._startup_background
 source: backend/app/main.py
-line: 495
+line: 491
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Slow startup work that must NOT block /health readiness.
 
 ## Location
 
-`backend/app/main.py:495`
+`backend/app/main.py:491`
 
 ## Signature
 

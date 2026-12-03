@@ -3,7 +3,6 @@ import codecs
 import json
 import logging
 import re
-import time
 from dataclasses import dataclass
 from typing import Callable, Iterable, Iterator
 

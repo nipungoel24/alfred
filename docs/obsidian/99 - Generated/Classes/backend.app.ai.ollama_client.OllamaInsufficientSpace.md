@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.OllamaInsufficientSpace
 source: backend/app/ai/ollama_client.py
-line: 35
+line: 34
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Free space ran out (or was already too low) for the announced download.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:35`
+`backend/app/ai/ollama_client.py:34`
 
 ## Bases
 
