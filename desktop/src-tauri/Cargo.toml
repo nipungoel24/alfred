@@ -23,7 +23,7 @@ serde_json = "1"
 log = { version = "0.4", features = ["std"] }
 # OS CSPRNG. Maps to BCryptGenRandom on Windows and getrandom(2) on Linux.
 # Used for the per-launch runtime session token; never implement this by hand.
-getrandom = "0.2"
+getrandom = "0.4"
 tokio = { version = "1", features = ["sync", "time"] }
 
 [dev-dependencies]
