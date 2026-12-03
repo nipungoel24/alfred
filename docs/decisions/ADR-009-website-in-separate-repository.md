@@ -1,6 +1,6 @@
 # ADR-009 — The public website lives in a separate repository
 
-Status: **Proposed — needs owner sign-off**
+Status: **Accepted** (signed off 2026-12-03; proposed 2026-09-26)
 Date: 2026-09-26
 Gate: 0
 
@@ -62,7 +62,6 @@ site is a separate workspace with its own `package.json`, its own lockfile, and 
 job, and ADR-008's isolation requirement still applies and must be verified in the
 shipped bundle.
 
-## Blocking decision
+## Resolution
 
-Phase 6 does not begin until this is settled. The `/case-studies` page additionally
-cannot ship without real customers — see `docs/Phases.md` Gate 6.
+Accepted on 2026-12-03: the public marketing website will live in a separate repository outside `nipungoel24/alfred`. The `/case-studies` page additionally cannot ship without real customers — see `docs/Phases.md` Gate 6.

@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_security_gate5
 qualified_name: backend.tests.test_security_gate5.test_zero_raw_sql_in_main_py
 source: backend/tests/test_security_gate5.py
-line: 164
+line: 170
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_zero_raw_sql_in_main_py` in `backend/tests/te
 
 ## Location
 
-`backend/tests/test_security_gate5.py:164`
+`backend/tests/test_security_gate5.py:170`
 
 ## Signature
 

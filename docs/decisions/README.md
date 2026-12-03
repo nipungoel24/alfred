@@ -12,7 +12,7 @@ This directory records the architectural, security, UX, and distribution decisio
 | [ADR-006](ADR-006-legacy-prototype-stays-in-tree.md) | Legacy Streamlit prototype stays in-tree, marked as legacy | Accepted | 2026-09-26 |
 | [ADR-007](ADR-007-model-management-via-ollama-api.md) | Model management is built on Ollama's own API | Accepted | 2026-09-26 |
 | [ADR-008](ADR-008-no-analytics-in-alfred.md) | No analytics in Alfred, under any circumstances | Accepted | 2026-09-26 |
-| [ADR-009](ADR-009-website-in-separate-repository.md) | The public website lives in a separate repository | Proposed | 2026-09-26 |
+| [ADR-009](ADR-009-website-in-separate-repository.md) | The public website lives in a separate repository | Accepted | 2026-12-03 |
 | [ADR-010](ADR-010-google-oauth-no-client-secret.md) | Google Desktop-app OAuth with PKCE and no client secret | Accepted | 2026-09-26 |
 | [ADR-011](ADR-011-sidecar-ownership-and-orphan-sweeping.md) | A sidecar belongs to one instance, and a sweep never crosses instances | Accepted | 2026-11-06 |
 | [ADR-012](ADR-012-user-data-lives-outside-the-install-directory.md) | User data lives outside the install directory, and "delete my data" means it | Accepted | 2026-11-09 |

@@ -112,11 +112,27 @@ def test_check_mode_detects_staleness(tmp_path):
     # compares a fresh generation against the committed vault, so drift has
     # to be simulated there. One file, restored in `finally`.
     target = VAULT_GEN / "repository-index.json"
-    original = target.read_text(encoding="utf-8")
+    original = target.read_bytes()
     try:
-        target.write_text(original.replace("languages", "languagesXX"), encoding="utf-8")
+        target.write_text(
+            original.decode("utf-8").replace("languages", "languagesXX"),
+            encoding="utf-8",
+        )
         res = subprocess.run([sys.executable, str(GEN), "--check"],
                              capture_output=True, text=True, timeout=600)
         assert res.returncode != 0
     finally:
-        target.write_text(original, encoding="utf-8")
+        target.write_bytes(original)
+
+
+def test_check_mode_tolerates_crlf_checkout():
+    target = VAULT_GEN / "Modules" / "backend.app.main.md"
+    original = target.read_bytes()
+    try:
+        crlf_bytes = original.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        target.write_bytes(crlf_bytes)
+        res = subprocess.run([sys.executable, str(GEN), "--check"],
+                             capture_output=True, text=True, timeout=600)
+        assert res.returncode == 0, res.stdout[-500:] + res.stderr[-500:]
+    finally:
+        target.write_bytes(original)

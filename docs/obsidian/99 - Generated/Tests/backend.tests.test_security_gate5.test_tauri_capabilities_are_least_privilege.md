@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_security_gate5
 qualified_name: backend.tests.test_security_gate5.test_tauri_capabilities_are_least_privilege
 source: backend/tests/test_security_gate5.py
-line: 187
+line: 193
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_tauri_capabilities_are_least_privilege` in `b
 
 ## Location
 
-`backend/tests/test_security_gate5.py:187`
+`backend/tests/test_security_gate5.py:193`
 
 ## Signature
 

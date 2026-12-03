@@ -3841,11 +3841,6 @@
       "source": "backend/tests/test_security_gate5.py"
     },
     {
-      "id": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope._boom",
-      "type": "function",
-      "source": "backend/tests/test_security_gate5.py"
-    },
-    {
       "id": "backend.tests.test_security_gate5.test_tauri_capabilities_are_least_privilege",
       "type": "test",
       "source": "backend/tests/test_security_gate5.py"
@@ -11281,11 +11276,6 @@
       "from": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope",
       "to": "fastapi.testclient.TestClient",
       "relation": "calls-inferred"
-    },
-    {
-      "from": "backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope._boom",
-      "to": "backend.app.db.secure_store.SecureStoreUnavailable",
-      "relation": "calls"
     },
     {
       "from": "backend.tests.test_security_gate5.test_tauri_capabilities_are_least_privilege",

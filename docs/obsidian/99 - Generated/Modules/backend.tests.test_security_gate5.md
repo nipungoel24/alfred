@@ -35,7 +35,6 @@ tags: [module, backend]
 ## Functions
 
 - [[backend.tests.test_security_gate5._assert_uniform_error|_assert_uniform_error]]
-- [[backend.tests.test_security_gate5.test_secure_store_unavailable_uses_uniform_error_envelope._boom|_boom]]
 
 ## Tests
 

@@ -992,10 +992,20 @@ def run(check: bool = False, skip_ts: bool = False, out_dir: str | None = None):
     graph["nodes"] = sorted(graph["nodes"], key=lambda n: n["id"])
     (out / "dependency-graph.json").write_text(
         json.dumps(graph, indent=2) + "\n", encoding="utf-8")
-    emit_canvases(out, vault)
+    if not check:
+        emit_canvases(out, vault)
 
     if check:
         import filecmp
+
+        def _files_match(left: Path, right: Path) -> bool:
+            try:
+                l_txt = left.read_text(encoding="utf-8").replace("\r\n", "\n")
+                r_txt = right.read_text(encoding="utf-8").replace("\r\n", "\n")
+                return l_txt == r_txt
+            except UnicodeDecodeError:
+                return filecmp.cmp(left, right, shallow=False)
+
         a, b = Path(out_dir), gen_dir
         missing = []
         different = []
@@ -1004,7 +1014,7 @@ def run(check: bool = False, skip_ts: bool = False, out_dir: str | None = None):
             other = b / rel
             if not other.exists():
                 missing.append(str(rel))
-            elif f.is_file() and not filecmp.cmp(f, other, shallow=False):
+            elif f.is_file() and not _files_match(f, other):
                 different.append(str(rel))
         extra = sorted(
             str(p.relative_to(b)) for p in b.rglob("*") if not (a / p.relative_to(b)).exists()

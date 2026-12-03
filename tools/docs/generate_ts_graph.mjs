@@ -165,7 +165,7 @@ const nameToId = new Map();
 for (const file of files) {
   const preSrc = ts.createSourceFile(
     file,
-    fs.readFileSync(file, "utf8"),
+    fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"),
     ts.ScriptTarget.ES2022,
     true,
     file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS
@@ -188,7 +188,7 @@ for (const file of files) {
 }
 
 for (const file of files) {
-  const src = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.ES2022, true, file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const src = ts.createSourceFile(file, fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"), ts.ScriptTarget.ES2022, true, file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const srcText = src.text;
   const isTestFile = /\.test\.(ts|tsx)$/.test(file);
   const rel = relSource(file);

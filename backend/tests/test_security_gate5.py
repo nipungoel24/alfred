@@ -97,10 +97,16 @@ def test_unauthorized_401_uses_uniform_error_envelope(monkeypatch):
 def test_secure_store_unavailable_uses_uniform_error_envelope(monkeypatch):
     monkeypatch.setattr(main_mod.settings, "runtime_token", None)
 
-    def _boom(*_args, **_kwargs):
-        raise SecureStoreUnavailable("DPAPI locked")
+    orig_repo = main_mod.repo
 
-    monkeypatch.setattr(main_mod.repo, "accounts", _boom)
+    class _BrokenRepo:
+        def accounts(self, *_args, **_kwargs):
+            raise SecureStoreUnavailable("DPAPI locked")
+
+        def __getattr__(self, name: str):
+            return getattr(orig_repo, name)
+
+    monkeypatch.setattr(main_mod, "repo", _BrokenRepo())
     client = TestClient(main_mod.app, raise_server_exceptions=False)
     r = client.get("/api/accounts")
     _assert_uniform_error(r, 503, "CREDENTIAL_STORE_UNAVAILABLE")

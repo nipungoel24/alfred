@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_security_gate5
 qualified_name: backend.tests.test_security_gate5.test_zero_print_calls_in_backend_app
 source: backend/tests/test_security_gate5.py
-line: 154
+line: 160
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_zero_print_calls_in_backend_app` in `backend/
 
 ## Location
 
-`backend/tests/test_security_gate5.py:154`
+`backend/tests/test_security_gate5.py:160`
 
 ## Signature
 

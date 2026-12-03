@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_security_gate5
 qualified_name: backend.tests.test_security_gate5.test_repository_ping_and_requeue_interrupted_jobs
 source: backend/tests/test_security_gate5.py
-line: 169
+line: 175
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_repository_ping_and_requeue_interrupted_jobs`
 
 ## Location
 
-`backend/tests/test_security_gate5.py:169`
+`backend/tests/test_security_gate5.py:175`
 
 ## Signature
 

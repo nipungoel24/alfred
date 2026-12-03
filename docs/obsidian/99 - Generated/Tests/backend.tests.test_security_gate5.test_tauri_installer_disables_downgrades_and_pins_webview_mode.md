@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_security_gate5
 qualified_name: backend.tests.test_security_gate5.test_tauri_installer_disables_downgrades_and_pins_webview_mode
 source: backend/tests/test_security_gate5.py
-line: 195
+line: 201
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_tauri_installer_disables_downgrades_and_pins_
 
 ## Location
 
-`backend/tests/test_security_gate5.py:195`
+`backend/tests/test_security_gate5.py:201`
 
 ## Signature
 
