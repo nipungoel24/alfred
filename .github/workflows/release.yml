@@ -1,0 +1,93 @@
+name: Windows Installer Release Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      gmail_client_id:
+        description: "Google OAuth Desktop client ID for build verification (falls back to repo secret GMAIL_CLIENT_ID)"
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-nsis:
+    name: Build Unsigned Windows NSIS Installer (x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r backend/requirements.txt python-dotenv
+          npm --prefix frontend ci
+          cargo install tauri-cli --version "^2.0.0" --locked
+
+      - name: Build backend sidecar (secret-free per ADR-010)
+        shell: pwsh
+        env:
+          GMAIL_CLIENT_ID: ${{ inputs.gmail_client_id || secrets.GMAIL_CLIENT_ID }}
+          OLLAMA_BASE_URL: http://127.0.0.1:11434
+          OLLAMA_MODEL: qwen3:4b
+        run: |
+          if (-not $env:GMAIL_CLIENT_ID) {
+            Write-Error "GMAIL_CLIENT_ID secret or workflow_dispatch input is required to build a working OAuth-capable installer."
+            exit 1
+          }
+          Remove-Item Env:GMAIL_CLIENT_SECRET -ErrorAction SilentlyContinue
+          Remove-Item Env:GOOGLE_CLIENT_SECRET -ErrorAction SilentlyContinue
+          python backend/build_sidecar.py
+
+      - name: Verify sidecar freshness
+        run: python tools/release/check_sidecar_freshness.py
+
+      - name: Build Tauri NSIS installer
+        working-directory: desktop
+        run: cargo tauri build
+
+      - name: Verify zero source maps in production frontend bundle
+        shell: pwsh
+        run: |
+          $maps = Get-ChildItem frontend/dist -Recurse -Filter "*.map" -ErrorAction SilentlyContinue
+          if ($maps) {
+            Write-Error "Unexpected source maps found in frontend/dist: $($maps.FullName -join ', ')"
+            exit 1
+          }
+
+      - name: Post-build freshness, secret scan, and checksums
+        run: |
+          python tools/release/check_sidecar_freshness.py
+          python tools/release/scan_release_secrets.py
+          python tools/release/make_release_manifest.py
+
+      - name: Upload installer, manifest, and SHA256SUMS
+        uses: actions/upload-artifact@v4
+        with:
+          name: alfred-windows-x64-nsis
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*_x64-setup.exe
+            desktop/src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
+            desktop/src-tauri/target/release/release-manifest.json
+          if-no-files-found: error

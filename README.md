@@ -195,39 +195,38 @@ cargo --version
 cargo tauri --version
 ```
 
-## 8. Build the packaged FastAPI sidecar
+## 8. Build the Windows installer (canonical release pipeline)
 
-From the repository root, with the Python virtual environment active:
-
-```powershell
-python backend\build_sidecar.py
-```
-
-The build should create the target-suffixed backend executable under:
-
-```text
-desktop\src-tauri\binaries\
-```
-
-If the builder warns that `GMAIL_CLIENT_ID` is missing, **stop** and fix your configuration before creating the installer. A build without a configured Gmail client ID cannot start Google OAuth.
-
-## 9. Build the Windows installer
+From the repository root, with the Python virtual environment active, run the canonical release builder:
 
 ```powershell
-cd desktop\src-tauri
-cargo tauri build
+powershell -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 ```
 
-Tauri automatically builds the frontend before packaging. With the current NSIS configuration, the installer is generated under the Tauri release bundle directory, normally:
+This script performs the full release sequence in order:
+1. Builds the packaged FastAPI sidecar (`backend\build_sidecar.py`) under `desktop\src-tauri\binaries\` without embedding `GMAIL_CLIENT_SECRET` (`docs/decisions/ADR-010-no-bundled-oauth-secret.md`).
+2. Verifies sidecar freshness against `backend/app/`.
+3. Builds the production frontend (`npm --prefix frontend run build`, zero source maps) and packages the Tauri NSIS installer (`cargo tauri build`).
+4. Runs `tools/release/scan_release_secrets.py` and emits `release-manifest.json` + `SHA256SUMS.txt` (both under `desktop\src-tauri\target\release\` and beside the installer).
+
+If the sidecar builder warns that `GMAIL_CLIENT_ID` is missing, **stop** and fix your configuration before creating the installer. A build without a configured Gmail client ID cannot start Google OAuth.
+
+With the current NSIS configuration (`docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md`), the installer and its checksums are generated under:
 
 ```text
 desktop\src-tauri\target\release\bundle\nsis\
 ```
 
-The current package name is similar to:
+Files produced:
+- `Alfred_<version>_x64-setup.exe` (currently `Alfred_0.1.0_x64-setup.exe`)
+- `SHA256SUMS.txt`
 
-```text
-Alfred_0.1.0_x64-setup.exe
+## 9. Verify the installed state (optional)
+
+After installing, you can verify binaries, Start Menu shortcut, ADR-012 data-directory separation, and process health with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\release\verify_windows_install.ps1
 ```
 
 ## 10. Install Alfred

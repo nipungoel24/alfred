@@ -29,6 +29,11 @@
   "bundle": {
     "active": true,
     "targets": "nsis",
+    "publisher": "Alfred",
+    "homepage": "https://github.com/nipungoel24/alfred",
+    "shortDescription": "Local-first Gmail command center for Windows",
+    "longDescription": "Alfred keeps a local SQLite mirror of your Gmail mailbox and uses local Ollama models to surface summaries, priority, tasks, deadlines, and search.",
+    "copyright": "Copyright (c) 2026 Alfred contributors",
     "icon": [
       "icons/32x32.png",
       "icons/64x64.png",
@@ -43,6 +48,7 @@
       },
       "nsis": {
         "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
         "installerHooks": "installer/hooks.nsh",
         "customLanguageFiles": {
           "English": "installer/English.nsh"

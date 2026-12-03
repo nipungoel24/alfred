@@ -66,13 +66,16 @@ try {
     try { & cargo tauri build } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "cargo tauri build failed ($LASTEXITCODE)" }
 
-    Step '4/4  post-build checks'
+    Step '4/4  post-build checks & release checksums'
     & py -3.12 tools\release\check_sidecar_freshness.py
     if ($LASTEXITCODE -ne 0) { throw "sidecar went stale during the build" }
     & py -3.12 tools\release\scan_release_secrets.py
     if ($LASTEXITCODE -ne 0) { throw "secret scan failed" }
+    & py -3.12 tools\release\make_release_manifest.py
+    if ($LASTEXITCODE -ne 0) { throw "release manifest/checksum generation failed" }
 
-    $installer = 'desktop\src-tauri\target\release\bundle\nsis\Alfred_0.1.0_x64-setup.exe'
+    $tauriConf = Get-Content 'desktop\src-tauri\tauri.conf.json' -Raw | ConvertFrom-Json
+    $installer = "desktop\src-tauri\target\release\bundle\nsis\$($tauriConf.productName)_$($tauriConf.version)_x64-setup.exe"
     if (Test-Path $installer) {
         $item = Get-Item $installer
         Write-Host "`nBuilt $($item.FullName)  ($([math]::Round($item.Length/1MB,1)) MB)" -ForegroundColor Green
