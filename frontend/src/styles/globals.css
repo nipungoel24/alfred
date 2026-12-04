@@ -33,19 +33,16 @@
   }
 }
 
-/* Narrow workspace: hide secondary details, compress typography */
-@container mail-pane (max-width: 900px) {
-  .mail-pane-head {
-    padding: var(--space-2) var(--space-2) 0;
-  }
-
-  .mail-pane-title .count {
-    display: none;
-  }
-
+/* Narrow mail pane (e.g. 900px window): compress tabs & controls cleanly */
+@container mail-pane (max-width: 320px) {
   .category-tab {
-    padding: 6px 8px 7px;
-    font-size: var(--text-xs);
+    padding: 5px 3px 7px;
+    font-size: var(--text-2xs);
+  }
+
+  .view-tab {
+    padding: 2px 7px;
+    font-size: var(--text-2xs);
   }
 
   .mail-pane-toolbar {
@@ -59,16 +56,15 @@
   }
 }
 
-/* Very narrow list pane: drop the secondary scope switches. */
-@container mail-pane (max-width: 600px) {
+/* Ultra-narrow safety floor: drop count & secondary scope switcher */
+@container mail-pane (max-width: 250px) {
+  .mail-pane-title .count {
+    display: none;
+  }
+
   .mail-view-switch {
     display: none;
   }
-
-  .allmail-kind-switch {
-    display: none;
-  }
-
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -135,17 +131,18 @@ input:focus-visible,
 }
 
 .rail-brand-icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-md);
   object-fit: contain;
   display: block;
   flex-shrink: 0;
 }
 
 .rail-brand-name {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-snug);
+  letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
 }
 
@@ -153,19 +150,19 @@ input:focus-visible,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .rail-section-title {
   margin: 0 0 var(--space-1);
   padding: 0 var(--space-2);
   font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
@@ -175,7 +172,7 @@ input:focus-visible,
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .rail-item {
@@ -189,13 +186,19 @@ input:focus-visible,
   padding: 0 var(--space-2);
   font: inherit;
   font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   text-align: left;
   color: var(--text-secondary);
   background: transparent;
-  border: 0;
-  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color var(--motion-micro), color var(--motion-micro);
+  transition: background-color var(--motion-micro), color var(--motion-micro), border-color var(--motion-micro);
+}
+
+.rail-item svg {
+  color: var(--text-muted);
+  transition: color var(--motion-micro);
 }
 
 .rail-item:hover {
@@ -203,26 +206,25 @@ input:focus-visible,
   color: var(--text-primary);
 }
 
+.rail-item:hover svg {
+  color: var(--text-primary);
+}
+
 .rail-item:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 4px var(--border-focus);
+  box-shadow: 0 0 0 2px var(--bg-rail), 0 0 0 4px var(--border-focus);
 }
 
 .rail-item[data-active] {
-  background: var(--accent-soft);
+  background: var(--bg-rail-active);
   color: var(--text-primary);
   font-weight: var(--weight-semibold);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-1);
 }
 
-.rail-item[data-active]::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  border-radius: var(--radius-full);
-  background: var(--accent);
+.rail-item[data-active] svg {
+  color: var(--accent-text);
 }
 
 .rail-item-label {
@@ -243,7 +245,7 @@ input:focus-visible,
 
 .rail-footer {
   flex-shrink: 0;
-  padding: var(--space-2);
+  padding: var(--space-3);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -253,6 +255,7 @@ input:focus-visible,
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   min-width: 0;
+  margin-bottom: var(--space-1);
 }
 
 .rail-account-avatar {
@@ -279,11 +282,11 @@ input:focus-visible,
 
 .rail-status {
   list-style: none;
-  margin: var(--space-1) 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 /* Status is icon + text. Never a bare coloured dot: teal sits close to
@@ -293,7 +296,7 @@ input:focus-visible,
   grid-template-columns: 14px 1fr;
   align-items: center;
   gap: var(--space-2);
-  padding: 3px var(--space-2);
+  padding: 2px var(--space-2);
   font-size: var(--text-xs);
   color: var(--text-muted);
 }
@@ -306,34 +309,35 @@ input:focus-visible,
 /* ── Header search ─────────────────────────────────────────────────────
    A first-class control, not an afterthought. */
 
-  .header-search {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex: 1 1 380px;
-    /* This used to be a 200px floor the header could never shrink under, which
-       is what overflowed a 900px window. It now shrinks with the header. */
-    min-width: 0;
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 320px;
+  max-width: 460px;
+  /* This used to be a 200px floor the header could never shrink under, which
+     is what overflowed a 900px window. It now shrinks with the header. */
+  min-width: 0;
 }
 
 .header-search-icon {
   position: absolute;
-  left: var(--space-2);
+  left: 10px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .header-search-input {
   width: 100%;
-  height: 30px;
-  padding: 0 64px 0 28px;
+  height: 32px;
+  padding: 0 60px 0 30px;
   font: inherit;
   font-size: var(--text-sm);
   color: var(--text-primary);
-  background: var(--bg-input);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--motion-micro), background-color var(--motion-micro);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--motion-micro), background-color var(--motion-micro), box-shadow var(--motion-micro);
 }
 
 .header-search-input::-webkit-search-cancel-button {
@@ -342,9 +346,13 @@ input:focus-visible,
 }
 
 .header-search-input::placeholder { color: var(--text-muted); }
-.header-search-input:hover { background: var(--bg-input-hover); }
+.header-search-input:hover {
+  background: var(--bg-input-hover);
+  border-color: var(--border-default);
+}
 .header-search-input:focus-visible {
   outline: none;
+  background: var(--bg-input);
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
@@ -352,13 +360,13 @@ input:focus-visible,
 .header-search-hint {
   position: absolute;
   right: var(--space-2);
-  padding: 1px 5px;
+  padding: 1px 6px;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   color: var(--text-muted);
-  background: var(--bg-sunken);
+  background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   pointer-events: none;
 }
 
@@ -643,12 +651,11 @@ input:focus-visible,
   gap: var(--space-2);
 }
 
-/* A section is a real region so a screen reader can jump between them. */
-.intel-section + .intel-section {
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
+.rail-account + .rail-status {
+  margin-top: var(--space-1);
 }
+
+/* A section is a real region so a screen reader can jump between them. */
 
 
 /* ═══════════════════════════════════════════════════════════════

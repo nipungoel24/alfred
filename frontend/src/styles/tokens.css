@@ -73,9 +73,9 @@
   --measure-reading: 68ch;
 
   /* ── Layout ──────────────────────────────────────────────────────── */
-  --rail-width: 232px;
+  --rail-width: 224px;
   --rail-width-collapsed: 56px;
-  --header-height: 52px;
+  --header-height: 48px;
   --mail-pane-width: 340px;
    --intel-pane-width: 340px;
    /* Fixed width of a task row's action column: the "View email" control plus

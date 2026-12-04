@@ -1,7 +1,7 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-12-04, Live E2E QA sweep & 8 fixes landed (941 passing tests, 4/4 CI green), Gate 7 in-repo distribution controls closed
+Last updated: 2026-12-04, Desktop UI Craft Redesign landed (tonal rail, unified header, de-cluttered mail panes, alfred-desktop-ui-craft skill & rules, 942 passing tests)
 
 ---
 
@@ -1538,3 +1538,15 @@ Verified both the packaged native shell and the live web workspace against local
   8. **Collapsed 900px icon rail accessible names:** Added `aria-label` + `title` to every nav button in `IconRail.tsx`.
 - **Full automated suite after fixes:** **941 passed, 0 failed, 1 skipped** (`434` backend, `410` frontend across 35 files with 0 Vitest stderr warnings & clean `vite build` / `0` source maps, `33` tools with 1 local sidecar-freshness skip due to owner's untracked local `.env` `GMAIL_CLIENT_SECRET`, `64` Rust; `ruff` / `eslint` / `cargo fmt` / `cargo clippy -D warnings` all 0 errors).
 - **Honest status note:** Post-fix live browser re-verification paused with `NO_ACTIVE_WEBVIEW_BROWSER` after an IDE Language Server restart disconnected the built-in webview pane; isolated live QA servers (`127.0.0.1:8765` + `127.0.0.1:5173`) were kept running for immediate browser reconnect.
+
+---
+
+## DESKTOP UI CRAFT REDESIGN, SKILL & RULES — 2026-12-04
+
+Redesigned Alfred's chrome, sidebar, and mail workspace layout to achieve calm native desktop craft (inspired by Meetily Pro, Linear, Mimestream, and Things 3) and persisted project design rules and skills in-repo:
+
+- **Persisted UI craft skill & rules:** Created [.agents/skills/alfred-desktop-ui-craft/SKILL.md](../.agents/skills/alfred-desktop-ui-craft/SKILL.md) and [frontend/AGENTS.md](../frontend/AGENTS.md) encoding tonal surface separation, single top-left branding, compact list headers, single-row tabs, 4 px spacing tokens, and Alfred's CSS correctness gates.
+- **Refined tokens & Light/Dark themes (`tokens.css`, `themes.css`):** Added dedicated `--bg-rail` and `--bg-rail-active` surface tokens (`#f6f7f9` / `#ffffff` in light mode; obsidian `#101216` / translucent active pill in dark mode), neutral paper/slate panel ladders maintaining >= 4.5:1 WCAG AA contrast and `ADR-005` teal accents, and tightened chrome dimensions (`--rail-width: 224px`, `--header-height: 48px`).
+- **Fixed top-right logo clutter & sidebar (`WorkspaceHeader.tsx`, `shell.css`, `globals.css`):** Removed header drop-shadow, replaced the square teal monogram `.avatar-chip` with a calm circular Lucide `User` icon (preserving screen-reader account announcement), replaced the full-bleed sidebar active block and left accent bar with an elevated `--bg-rail-active` pill, increased rail section breathing room, centered `#global-search`, and removed hover icon bounce.
+- **De-cluttered MailWorkspace (`MailWorkspace.tsx`, `MessageList.tsx`, `MessageRow.tsx`, `mail.css`, `pages.css`, `globals.css`):** Combined list title/count and `Inbox | All Mail` segmented pill switcher into `.mail-pane-top`, tightened `@container mail-pane` breakpoints (`320px` / `250px`) and `.category-tab` spacing so all 5 category tabs fit unclipped on one horizontal strip at desktop width, fixed the stale-closure `setView` / `setFilter` overlap on the `Mailbox scope` segmented pill (adding a regression test in `frontend/tests/app.test.tsx`), moved to inset `.message-row` containers with a `7 px` unread dot (replacing the full-height edge stripe), converted `.reader-pane` / `.reader-surface` to a seamless borderless document canvas, docked `.intelligence-pane` cleanly, toned badges to sentence case, and removed static shadows from metric tiles and structured lists.
+- **Full automated & live verification:** **942 passed, 0 failed, 1 skipped** (`411` frontend / 35 files with `eslint --max-warnings=0`, clean `vite build`, 0 source maps; `467` backend + tools via `pytest` with `ruff` 0 errors; `64` Rust tests with `cargo fmt` & `clippy -D warnings`; `generate_knowledge_graph.py --check` OK). Live browser QA across Light Mode, Dark Mode, and `900x700` confirmed 0 console errors, 0 failed network requests, and clean visual parity.

@@ -384,3 +384,15 @@ Requirements:
 - [ ] `ThemeToggle` keyboard-correct
 - [ ] No console errors (this is the F20 React warning as well)
 - [ ] Keyboard-only and reduced-motion passes recorded
+
+---
+
+## 16. Desktop Craft Refinement (2026-12-04)
+
+Refined Alfred's chrome, mail panes, and surface hierarchy to match calm native desktop instruments (inspired by Meetily Pro, Linear, Mimestream, and Things 3) while preserving every `ADR-005` accent, WCAG AA contrast ratio, and stylesheet gate:
+
+- **Tonal surface ladder (`themes.css`, `tokens.css`):** Added dedicated `--bg-rail` and `--bg-rail-active` tokens (`#f6f7f9` / `#ffffff` in light mode; obsidian `#101216` / elevated translucent fill in dark mode), paired with crisp neutral light canvas surfaces (`--bg-panel: #ffffff`, `--bg-reader: #ffffff`) and graphite-slate dark canvas surfaces (`--bg-panel: #15181e`, `--bg-reader: #161920`). Reduced shell chrome to `--rail-width: 224px` and `--header-height: 48px`.
+- **Brand singularity & flat top header (`WorkspaceHeader.tsx`, `shell.css`, `globals.css`):** Removed the header drop shadow and replaced the square teal monogram `.avatar-chip` on the top-right (which competed with the top-left `Alfred` mark) with a neutral circular Lucide `User` indicator (preserving screen-reader account announcement). Centered `#global-search` (`max-width: 460px`) and toned down `.status-chip`.
+- **Calm sidebar (`IconRail`, `globals.css`):** Replaced full-bleed teal active fill and `::before` bar with a subtle elevated pill (`--bg-rail-active` + `--border-subtle`) carrying `--accent-text` on the icon, widened vertical breathing room between section groups (`--space-5`), and removed hover icon bounce.
+- **De-cluttered mail panes (`MailWorkspace.tsx`, `MessageRow.tsx`, `MessageList.tsx`, `mail.css`, `pages.css`):** Merged the list title/count and segmented `Inbox | All Mail` pill onto one top row (`.mail-pane-top`), styled `.account-select` with `appearance: none` and a custom chevron, kept `.category-tabs` on a single horizontal strip (`flex-wrap: nowrap`), switched message rows to inset rounded containers with a clean `7px` unread dot instead of a full-height vertical stripe, made `.reader-pane` / `.reader-surface` a seamless borderless document canvas, docked `.intelligence-pane` seamlessly (`--bg-panel-subtle`), softened badges to sentence case, and removed static card shadows on metrics tiles and structured lists.
+- **Persisted design rules & skill:** Codified in [.agents/skills/alfred-desktop-ui-craft/SKILL.md](../.agents/skills/alfred-desktop-ui-craft/SKILL.md) and [frontend/AGENTS.md](../frontend/AGENTS.md).

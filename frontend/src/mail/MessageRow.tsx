@@ -60,6 +60,7 @@ export const MessageRow = memo(function MessageRow({
       }}
     >
       <div className="message-row-top">
+        {unread && <span className="message-unread-dot" aria-hidden="true" />}
         <span className="message-sender">{email.sender_name || email.sender}</span>
         <span className="message-time">{timeLabel}</span>
       </div>

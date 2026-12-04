@@ -18,6 +18,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
+  overflow-x: hidden;
   background: var(--bg-panel);
   container-type: inline-size;
   container-name: mail-pane;
@@ -89,39 +90,52 @@
 
 .mail-pane-head {
   padding: var(--space-3) var(--space-3) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   flex-shrink: 0;
+}
+
+.mail-pane-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 28px;
 }
 
 .mail-pane-title {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  padding: 2px 8px 8px;
+  gap: var(--space-2);
+  padding: 0;
+  min-width: 0;
 }
 
 .mail-pane-title .title {
   font-size: var(--text-md);
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.01em;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
 }
 
 .mail-pane-title .count {
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 /* Account filter dropdown */
 .account-filter {
-  padding: 0 8px 8px;
+  padding: 0;
 }
 
 .account-select {
   width: 100%;
-  padding: 4px 8px;
+  height: 30px;
+  padding: 0 10px;
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
   background: var(--bg-sunken);
   border: 1px solid var(--border-subtle);
@@ -140,25 +154,27 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Inbox / All Mail — glass segmented control */
+/* Inbox / All Mail — Meetily-inspired segmented pill switcher */
 .mail-view-switch {
   display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--bg-sunken);
   padding: 2px;
-  margin: 0 8px 8px;
-
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .view-tab {
-  padding: 4px 14px;
+  padding: 3px 10px;
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
-  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   transition: color var(--motion-micro), background-color var(--motion-micro),
-              box-shadow var(--motion-micro);
+              border-color var(--motion-micro), box-shadow var(--motion-micro);
 }
 
 .view-tab:hover {
@@ -167,17 +183,26 @@
 
 .view-tab.active {
   color: var(--text-primary);
+  font-weight: var(--weight-semibold);
   background: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
+  border-color: var(--border-subtle);
   box-shadow: var(--shadow-1);
 }
 
-/* Category tabs — refined underline sweep */
+/* Category tabs — crisp single horizontal strip, never wrapping an orphan */
 .category-tabs {
   display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
   border-bottom: 1px solid var(--border-subtle);
-  flex-wrap: wrap;
-  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .category-tab {
@@ -185,24 +210,24 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px 9px;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+  gap: 3px;
+  padding: 6px 3px 8px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
   white-space: nowrap;
   transition: color var(--motion-micro);
 }
 
 .category-tab .tab-count {
-  font-size: 10.5px;
-  font-weight: var(--weight-bold);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
-  min-width: 17px;
+  min-width: 0;
   text-align: center;
-  padding: 0 4px;
+  padding: 0 2px;
   border-radius: var(--radius-full);
-  background: var(--bg-sunken);
+  background: transparent;
   font-variant-numeric: tabular-nums;
   transition: background-color var(--motion-micro), color var(--motion-micro);
 }
@@ -213,22 +238,24 @@
 
 .category-tab.active {
   color: var(--text-primary);
+  font-weight: var(--weight-semibold);
 }
 
 .category-tab.active .tab-count {
   color: var(--accent-text);
   background: var(--accent-soft);
+  padding: 0 4px;
 }
 
 .category-tab::after {
   content: '';
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 3px;
+  right: 3px;
   bottom: -1px;
   height: 2px;
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(90deg, var(--accent-hover), var(--accent));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--motion-hover);
@@ -247,21 +274,25 @@
 .allmail-kind-switch {
   display: flex;
   gap: 2px;
-  padding: 0 8px 8px;
+  margin: 0;
+  padding: 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .kind-tab {
   padding: 5px 10px 7px;
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
   position: relative;
   transition: color var(--motion-micro);
 }
 
 .kind-tab:hover { color: var(--text-primary); }
-.kind-tab.active { color: var(--text-primary); }
+.kind-tab.active {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
 
 .kind-tab.active::after {
   content: '';
@@ -282,7 +313,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin: 0 8px 8px;
+  margin: 0;
   padding: 5px 9px;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -298,7 +329,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin: 0 8px 8px;
+  margin: 0;
   padding: 5px 9px;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -512,7 +543,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  padding: 0 8px 8px;
+  padding: 0;
 }
 
 .search-chip {
@@ -560,17 +591,18 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 8px 8px;
-  font-size: var(--text-xs);
+  margin: 0;
+  padding: 2px 2px var(--space-1);
+  font-size: var(--text-2xs);
   color: var(--text-muted);
-  min-height: 18px;
+  min-height: 16px;
 }
 
 .backfill-status.complete { color: var(--text-muted); }
 .backfill-detail { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .backfill-account {
-  font-weight: var(--weight-bold);
-  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
   max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -605,7 +637,7 @@
 .mail-pane-toolbar {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
@@ -620,13 +652,13 @@
   gap: 5px;
   padding: 4px 8px;
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--text-muted);
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   white-space: nowrap;
   transition: color var(--motion-micro), background-color var(--motion-micro),
-              border-color var(--motion-micro), box-shadow var(--motion-micro);
+              border-color var(--motion-micro);
 }
 
 .filter-icon-btn svg {
@@ -642,8 +674,7 @@
 .filter-icon-btn.active {
   color: var(--accent-text);
   background: var(--accent-soft);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-1);
+  border-color: transparent;
 }
 
 .mail-pane-toolbar .spacer { flex: 1; min-width: 6px; }
@@ -651,11 +682,12 @@
 .pane-filter {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
   min-width: 90px;
   max-width: 100%;
-  padding: 3px 7px;
+  height: 28px;
+  padding: 0 8px;
   background: var(--bg-sunken);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -739,7 +771,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   MESSAGE LIST + ROWS — tactile, quiet lift
+   MESSAGE LIST + ROWS — inset calm rows with clear hierarchy
    ═══════════════════════════════════════════════════════════════ */
 .message-list {
   flex: 1;
@@ -747,6 +779,11 @@
   min-height: 0;
   position: relative;
   overscroll-behavior: contain;
+  padding: var(--space-1) 0 var(--space-3);
+}
+
+.message-row-slot {
+  padding: 2px var(--space-2);
 }
 
 .message-row {
@@ -754,12 +791,12 @@
   width: 100%;
   text-align: left;
   position: relative;
-  padding: 10px var(--space-3) 10px 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   cursor: pointer;
   background: transparent;
-  transition: background-color var(--motion-micro), transform var(--motion-hover),
-              box-shadow var(--motion-hover);
+  transition: background-color var(--motion-micro), border-color var(--motion-micro);
 }
 
 /* Hover changes colour only. A row that moves is a target the user cannot
@@ -770,25 +807,22 @@
 
 .message-row.selected {
   background: var(--bg-row-selected);
-  box-shadow: inset 3px 0 0 var(--accent);
+  border-color: var(--accent-border);
 }
 
-/* Unread is visible at rest. The previous rule gated this on hover, which
-   made an unread row indistinguishable from a read one until touched. */
-.message-row.unread::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
+.message-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--accent);
+  flex-shrink: 0;
+  align-self: center;
 }
 
 .message-row-top {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
+  align-items: center;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -810,7 +844,7 @@
 }
 
 .message-row.selected .message-sender {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   color: var(--text-primary);
 }
 
@@ -920,7 +954,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  background: transparent;
+  background: var(--bg-reader);
   overflow: hidden;
 }
 
@@ -929,23 +963,22 @@
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  padding: var(--space-6) var(--space-6) var(--space-10);
+  padding: var(--space-6) var(--space-8) var(--space-10);
   overscroll-behavior: contain;
 }
 
-/* ── The reading canvas: one document, no card soup ── */
+/* ── The reading canvas: one seamless document, no card soup ── */
 .reader-surface {
   max-width: 68ch;
   margin: 0 auto;
-  background: var(--bg-reader);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 0;
   overflow: hidden;
   animation: reveal-up var(--motion-reveal) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reader-document {
-  padding: var(--space-6);
+  padding: var(--space-2) 0 var(--space-6);
 }
 
 /* 1 — Subject */
@@ -1162,27 +1195,27 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ALFRED INTELLIGENCE PANE — calm elevated companion surface
+   ALFRED INTELLIGENCE PANE — clean docked companion column
    ═══════════════════════════════════════════════════════════════ */
 .intelligence-pane {
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  margin: var(--space-3) var(--space-3) var(--space-3) 0;
-  border-radius: var(--radius-md);
-  background: var(--bg-reader);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--reader-shadow);
+  margin: 0;
+  background: var(--bg-panel-subtle);
+  border: 0;
   animation: pane-in var(--motion-pane) cubic-bezier(0.22, 1, 0.36, 1) both;
-  z-index: var(--z-floating);
+  z-index: var(--z-pane);
 }
 
 .intel-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
@@ -1192,13 +1225,13 @@
   overflow-y: auto;
   min-height: 0;
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--space-4);
   overscroll-behavior: contain;
 }
 
 .intel-section {
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1252,7 +1285,8 @@
 .intel-item {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-3);
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 6px 0;
@@ -1271,7 +1305,11 @@
 
 .intel-item .item-deadline {
   color: var(--accent-text);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .intel-pending {

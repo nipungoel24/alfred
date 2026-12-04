@@ -360,4 +360,30 @@ describe('Alfred Frontend Application', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Keyboard shortcuts' }));
     expect(await screen.findByRole('dialog', { name: 'Keyboard shortcuts' })).toBeInTheDocument();
   });
+
+  it('switches between Inbox and All Mail via the pane scope switcher', async () => {
+    render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+
+    await screen.findByRole('tab', { name: /Primary/ }, { timeout: 8000 });
+    const scopeTabs = screen.getByRole('tablist', { name: 'Mailbox scope' });
+    const allMailTab = within(scopeTabs).getByRole('tab', { name: 'All Mail' });
+    const inboxTab = within(scopeTabs).getByRole('tab', { name: 'Inbox' });
+
+    fireEvent.click(allMailTab);
+    await waitFor(() => {
+      expect(allMailTab).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: 'Sent' })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: 'Archived' })).toBeInTheDocument();
+    });
+
+    fireEvent.click(inboxTab);
+    await waitFor(() => {
+      expect(inboxTab).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: /Primary/ })).toBeInTheDocument();
+    });
+  }, 15000);
 });

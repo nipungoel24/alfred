@@ -2189,6 +2189,7 @@
     "frontend.tests.app.test.renders exactly one h1 on every top-level page and supports Ctrl+1..6 shortcuts",
     "frontend.tests.app.test.renders the icon rail and local-first status",
     "frontend.tests.app.test.shows which account failed without hiding the successful one",
+    "frontend.tests.app.test.switches between Inbox and All Mail via the pane scope switcher",
     "frontend.tests.app.test.sync-all calls sync once per connected account in All-accounts mode",
     "frontend.tests.app.test.uses high-priority email analysis when the briefing has no attention items",
     "frontend.tests.priority.test.keeps the API priority values controlled and ordered"

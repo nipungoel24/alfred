@@ -20,5 +20,5 @@ tags: [module, frontend]
 ## Imports
 
 - `react` â† useEffect, useRef
-- `lucide-react` â† Search, X, RefreshCw, Cpu, Keyboard
+- `lucide-react` â† Search, X, RefreshCw, Cpu, Keyboard, User
 - `../lib/aiState` â† aiStateMeta

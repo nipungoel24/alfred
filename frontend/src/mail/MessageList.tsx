@@ -156,6 +156,7 @@ export function MessageList({
           return (
             <div
               key={email.id}
+              className="message-row-slot"
               data-index={virtualRow.index}
               ref={virtualizer.measureElement}
               style={{

@@ -364,9 +364,18 @@ export function MailWorkspace({
                   <h1>Mail</h1>. A second "Mail" heading only made a screen
                   reader announce the same word twice at heading level. The
                   reader subject is the <h2> beneath it. */}
-              <div className="mail-pane-title">
-                <span className="title">{paneTitle}</span>
-                <span className="count">{paneCount} messages</span>
+              <div className="mail-pane-top">
+                <div className="mail-pane-title">
+                  <span className="title">{paneTitle}</span>
+                  <span className="count">{paneCount}</span>
+                </div>
+
+                {!globalSearchActive && (
+                  <div className="mail-view-switch" role="tablist" aria-label="Mailbox scope">
+                    <ViewButton label="Inbox" active={view === 'inbox'} onClick={() => setView('inbox')} />
+                    <ViewButton label="All Mail" active={view === 'all'} onClick={() => setView('all')} />
+                  </div>
+                )}
               </div>
 
               {accountsList.length > 1 && (
@@ -384,13 +393,6 @@ export function MailWorkspace({
                       </option>
                     ))}
                   </select>
-                </div>
-              )}
-
-              {!globalSearchActive && (
-                <div className="mail-view-switch" role="tablist" aria-label="Mailbox scope">
-                  <ViewButton label="Inbox" active={view === 'inbox'} onClick={() => { setView('inbox'); setFilter('all'); }} />
-                  <ViewButton label="All Mail" active={view === 'all'} onClick={() => { setView('all'); setFilter('all'); }} />
                 </div>
               )}
 

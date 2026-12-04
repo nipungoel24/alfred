@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Search, X, RefreshCw, Cpu, Keyboard } from 'lucide-react';
+import { Search, X, RefreshCw, Cpu, Keyboard, User } from 'lucide-react';
 import { aiStateMeta } from '../lib/aiState';
 
 export interface WorkspaceHeaderProps {
@@ -162,9 +162,7 @@ export function WorkspaceHeader({
 
         {accountEmail && (
           <span className="avatar-chip" title={accountEmail}>
-            <span className="avatar-chip-initial" aria-hidden="true">
-              {accountEmail[0]?.toUpperCase()}
-            </span>
+            <User size={14} strokeWidth={1.75} aria-hidden="true" />
             <span className="sr-only">Connected as {accountEmail}</span>
           </span>
         )}

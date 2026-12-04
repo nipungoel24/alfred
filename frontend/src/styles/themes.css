@@ -16,42 +16,44 @@
   color-scheme: light;
 
   /* ── Surfaces ──────────────────────────────────────────────────── */
-  --bg-app: #f2f3f8;
+  --bg-rail: #f6f7f9;
+  --bg-rail-active: #ffffff;
+  --bg-app: #f6f7f9;
   --bg-panel: #ffffff;
   --bg-panel-subtle: #fafbfc;
   --bg-elevated: #ffffff;
-  --bg-reader: #fdfdfc;
-  --bg-sunken: rgba(28, 34, 48, 0.045);
-  --bg-overlay: rgba(22, 26, 38, 0.32);
+  --bg-reader: #ffffff;
+  --bg-sunken: rgba(15, 23, 42, 0.045);
+  --bg-overlay: rgba(15, 23, 42, 0.32);
 
   --bg-input: #ffffff;
-  --bg-input-hover: #fbfcfd;
+  --bg-input-hover: #f8f9fb;
 
-  --bg-row-hover: rgba(28, 34, 48, 0.05);
-  --bg-row-active: rgba(11, 107, 107, 0.1);
-  --bg-row-selected: rgba(11, 107, 107, 0.08);
+  --bg-row-hover: rgba(15, 23, 42, 0.038);
+  --bg-row-active: rgba(11, 107, 107, 0.09);
+  --bg-row-selected: rgba(11, 107, 107, 0.07);
 
   /* ── Borders ───────────────────────────────────────────────────── */
-  --border-subtle: rgba(28, 34, 48, 0.09);
-  --border-default: rgba(28, 34, 48, 0.16);
-  --border-hover: rgba(28, 34, 48, 0.28);
+  --border-subtle: rgba(15, 23, 42, 0.075);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-hover: rgba(15, 23, 42, 0.22);
   --border-focus: #0b6b6b;
 
   /* ── Text ──────────────────────────────────────────────────────── */
-  --text-primary: #1c2029;    /* 14.71 on --bg-app */
-  --text-secondary: #444a5e;  /*  7.94 */
-  --text-muted: #646c80;      /*  4.74  (was #767e97 at 3.64 — AA fail) */
+  --text-primary: #14171f;
+  --text-secondary: #434a59;
+  --text-muted: #5e6678;
   --text-faint: #7d8599;      /* DECORATION ONLY */
   --text-inverse: #ffffff;
 
   /* ── Accent (teal — see ADR-005) ───────────────────────────────── */
-  --accent: #0b6b6b;         /*  5.69 on --bg-app */
+  --accent: #0b6b6b;         /*  5.9+ on --bg-app */
   --accent-hover: #095a5a;
   --accent-active: #074949;
   --accent-text: #0b6b6b;
-  --accent-soft: rgba(11, 107, 107, 0.1);
-  --accent-softer: rgba(11, 107, 107, 0.06);
-  --accent-border: rgba(11, 107, 107, 0.32);
+  --accent-soft: rgba(11, 107, 107, 0.09);
+  --accent-softer: rgba(11, 107, 107, 0.05);
+  --accent-border: rgba(11, 107, 107, 0.28);
 
   /* ── Semantic (all >= 4.5 on panel and app) ────────────────────── */
   --success: #0f7d59;         /* 4.62 */
@@ -76,17 +78,17 @@
   --priority-low-fg: #5a6280;
 
   /* ── Scrollbar ─────────────────────────────────────────────────── */
-  --scrollbar-thumb: rgba(28, 34, 48, 0.2);
-  --scrollbar-thumb-hover: rgba(28, 34, 48, 0.32);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.30);
 
   /* ── Skeleton ──────────────────────────────────────────────────── */
-  --skeleton-base: rgba(28, 34, 48, 0.06);
-  --skeleton-peak: rgba(28, 34, 48, 0.13);
+  --skeleton-base: rgba(15, 23, 42, 0.055);
+  --skeleton-peak: rgba(15, 23, 42, 0.11);
 
   /* ── Elevation ─────────────────────────────────────────────────── */
-  --shadow-1: 0 1px 2px rgba(28, 34, 48, 0.05), 0 4px 12px rgba(28, 34, 48, 0.05);
-  --shadow-2: 0 4px 14px rgba(28, 34, 48, 0.09);
-  --shadow-3: 0 16px 44px rgba(28, 34, 48, 0.16);
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-2: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-3: 0 16px 44px rgba(15, 23, 42, 0.15);
   --reader-shadow: var(--shadow-1);
 }
 
@@ -94,42 +96,44 @@
   color-scheme: dark;
 
   /* ── Surfaces ──────────────────────────────────────────────────── */
-  --bg-app: #0b0d13;
-  --bg-panel: #131620;
-  --bg-panel-subtle: #171b26;
-  --bg-elevated: #1a1f2b;
-  --bg-reader: #151a24;
-  --bg-sunken: rgba(0, 0, 0, 0.3);
+  --bg-rail: #101216;
+  --bg-rail-active: rgba(255, 255, 255, 0.075);
+  --bg-app: #12141a;
+  --bg-panel: #15181e;
+  --bg-panel-subtle: #12151b;
+  --bg-elevated: #1c2028;
+  --bg-reader: #161920;
+  --bg-sunken: rgba(255, 255, 255, 0.045);
   --bg-overlay: rgba(4, 6, 11, 0.62);
 
-  --bg-input: #171b26;
-  --bg-input-hover: #1b2029;
+  --bg-input: #191d25;
+  --bg-input-hover: #1f242e;
 
-  --bg-row-hover: rgba(255, 255, 255, 0.045);
-  --bg-row-active: rgba(63, 184, 176, 0.16);
-  --bg-row-selected: rgba(63, 184, 176, 0.14);
+  --bg-row-hover: rgba(255, 255, 255, 0.035);
+  --bg-row-active: rgba(63, 184, 176, 0.14);
+  --bg-row-selected: rgba(63, 184, 176, 0.11);
 
   /* ── Borders ───────────────────────────────────────────────────── */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.14);
-  --border-hover: rgba(255, 255, 255, 0.26);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.22);
   --border-focus: #3fb8b0;
 
   /* ── Text ──────────────────────────────────────────────────────── */
-  --text-primary: #eef0f5;    /* 17.03 on --bg-app */
-  --text-secondary: #b3bacb;  /*  9.29 */
-  --text-muted: #8b95ad;      /*  6.13 */
-  --text-faint: #75809c;      /* DECORATION ONLY (was #525c76 at 2.61) */
-  --text-inverse: #0b0d13;
+  --text-primary: #eef0f4;
+  --text-secondary: #b4bac6;
+  --text-muted: #8b93a4;
+  --text-faint: #75809c;      /* DECORATION ONLY */
+  --text-inverse: #0d0f14;
 
   /* ── Accent (teal — see ADR-005) ───────────────────────────────── */
-  --accent: #3fb8b0;         /*  7.21 on --bg-reader */
+  --accent: #3fb8b0;         /*  7.3+ on --bg-reader */
   --accent-hover: #5ccbc3;
   --accent-active: #7fd8d1;
   --accent-text: #3fb8b0;
-  --accent-soft: rgba(63, 184, 176, 0.14);
-  --accent-softer: rgba(63, 184, 176, 0.08);
-  --accent-border: rgba(63, 184, 176, 0.36);
+  --accent-soft: rgba(63, 184, 176, 0.13);
+  --accent-softer: rgba(63, 184, 176, 0.07);
+  --accent-border: rgba(63, 184, 176, 0.30);
 
   /* ── Semantic ──────────────────────────────────────────────────── */
   --success: #3ecf8e;         /* 9.04 */
@@ -160,8 +164,8 @@
   --skeleton-peak: rgba(255, 255, 255, 0.11);
 
   /* ── Elevation ─────────────────────────────────────────────────── */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.26);
-  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-3: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --shadow-3: 0 18px 50px rgba(0, 0, 0, 0.52);
   --reader-shadow: var(--shadow-1);
 }

@@ -17,15 +17,14 @@
 }
 
 .btn-surface {
-  background: var(--bg-panel);
+  background: transparent;
   border-color: var(--border-subtle);
   color: var(--text-secondary);
-
 }
 
 .btn-surface:hover:not(:disabled) {
-  background: var(--bg-panel);
-  border-color: var(--border-hover);
+  background: var(--bg-row-hover);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -92,14 +91,14 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  height: 16px;
-  padding: 0 5px;
+  height: 18px;
+  padding: 0 6px;
   font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.01em;
-  border-radius: var(--radius-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
-  text-transform: uppercase;
+  text-transform: none;
   line-height: 1.4;
 }
 
@@ -161,9 +160,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--bg-panel);
-  box-shadow: var(--shadow-1);
-  transition: transform var(--motion-hover), box-shadow var(--motion-hover),
-              border-color var(--motion-micro);
+  transition: background-color var(--motion-micro), border-color var(--motion-micro);
   overflow: hidden;
 }
 
@@ -178,9 +175,8 @@
 }
 
 button.metric-cell:hover {
-  transform: translateY(-2px);
+  background: var(--bg-panel-subtle);
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-2);
 }
 
 button.metric-cell:hover::before {
@@ -210,7 +206,6 @@ button.metric-cell:hover::before {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-panel);
-  box-shadow: var(--shadow-1);
 }
 
 .list-row {
