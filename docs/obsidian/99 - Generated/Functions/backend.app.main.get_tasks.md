@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.get_tasks
 source: backend/app/main.py
-line: 1344
+line: 1362
 status: active
 tags: [backend, function, endpoint]
 ---
@@ -25,7 +25,7 @@ Active projection: derived tasks whose source email is excluded are
 
 ## Location
 
-`backend/app/main.py:1344`
+`backend/app/main.py:1362`
 
 ## Signature
 

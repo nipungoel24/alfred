@@ -241,6 +241,11 @@
       "source": "backend/app/ai/ollama_client.py"
     },
     {
+      "id": "backend.app.ai.ollama_client.strip_reasoning",
+      "type": "function",
+      "source": "backend/app/ai/ollama_client.py"
+    },
+    {
       "id": "backend.app.ai.resources.DiskStatus",
       "type": "class",
       "source": "backend/app/ai/resources.py"
@@ -3681,6 +3686,11 @@
       "source": "backend/tests/test_ollama_mock.py"
     },
     {
+      "id": "backend.tests.test_ollama_mock.test_strip_reasoning_handles_all_think_tag_shapes",
+      "type": "test",
+      "source": "backend/tests/test_ollama_mock.py"
+    },
+    {
       "id": "backend.tests.test_secure_store.TestFailClosed",
       "type": "class",
       "source": "backend/tests/test_secure_store.py"
@@ -5971,6 +5981,11 @@
       "source": "frontend/src/lib/aiState.ts"
     },
     {
+      "id": "frontend.src.lib.dates.formatDueDate",
+      "type": "functions",
+      "source": "frontend/src/lib/dates.ts"
+    },
+    {
       "id": "frontend.src.lib.focus.FocusIntent",
       "type": "types",
       "source": "frontend/src/lib/focus.ts"
@@ -6021,6 +6036,11 @@
       "source": "frontend/src/mail/CategoryTabs.tsx"
     },
     {
+      "id": "frontend.src.mail.LinkifiedBody.LinkSpan",
+      "type": "types",
+      "source": "frontend/src/mail/LinkifiedBody.tsx"
+    },
+    {
       "id": "frontend.src.mail.LinkifiedBody.LinkifiedBody",
       "type": "react_components",
       "source": "frontend/src/mail/LinkifiedBody.tsx"
@@ -6028,6 +6048,11 @@
     {
       "id": "frontend.src.mail.LinkifiedBody.LinkifiedBodyProps",
       "type": "types",
+      "source": "frontend/src/mail/LinkifiedBody.tsx"
+    },
+    {
+      "id": "frontend.src.mail.LinkifiedBody.findLinks",
+      "type": "functions",
       "source": "frontend/src/mail/LinkifiedBody.tsx"
     },
     {
@@ -6257,6 +6282,11 @@
     },
     {
       "id": "frontend.src.mail.layoutStore.readSavedLayout",
+      "type": "functions",
+      "source": "frontend/src/mail/layoutStore.ts"
+    },
+    {
+      "id": "frontend.src.mail.layoutStore.toggleIntelLayout",
       "type": "functions",
       "source": "frontend/src/mail/layoutStore.ts"
     },
@@ -6865,11 +6895,6 @@
     {
       "from": "backend.app.ai.ollama_client.OllamaClient.__init__",
       "to": "httpx.AsyncClient",
-      "relation": "calls-inferred"
-    },
-    {
-      "from": "backend.app.ai.ollama_client.OllamaClient.generate",
-      "to": "re.sub",
       "relation": "calls-inferred"
     },
     {
@@ -7780,6 +7805,26 @@
     {
       "from": "backend.app.main._startup_background",
       "to": "backend.app.mail.backfill.normalize_cursor",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.app.main._startup_background",
+      "to": "backend.app.mail.eligibility.MailEligibilityPolicy.analysis_queue_priority",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.app.main._startup_background",
+      "to": "backend.app.mail.eligibility.MailEligibilityPolicy.is_unread",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.app.main._startup_background",
+      "to": "backend.app.mail.eligibility.MailEligibilityPolicy.should_schedule_analysis",
+      "relation": "calls"
+    },
+    {
+      "from": "backend.app.main._startup_background",
+      "to": "backend.app.mail.fingerprint.content_fingerprint",
       "relation": "calls"
     },
     {
@@ -11031,6 +11076,11 @@
       "from": "backend.tests.test_ollama_mock.test_ollama_client_sends_correct_payload",
       "to": "unittest.mock.MagicMock",
       "relation": "calls-inferred"
+    },
+    {
+      "from": "backend.tests.test_ollama_mock.test_strip_reasoning_handles_all_think_tag_shapes",
+      "to": "backend.app.ai.ollama_client.strip_reasoning",
+      "relation": "calls"
     },
     {
       "from": "backend.tests.test_secure_store.TestFailClosed.test_a_corrupt_versioned_blob_raises",

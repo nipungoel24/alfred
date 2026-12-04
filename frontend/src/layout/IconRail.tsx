@@ -179,6 +179,8 @@ export function IconRail({
               {section.items.map((item) => {
                 const active = isActive(item);
                 const Icon = item.icon;
+                const accessibleLabel =
+                  typeof item.count === 'number' ? `${item.label}, ${item.count}` : item.label;
                 return (
                   <li key={item.key}>
                     <button
@@ -190,6 +192,8 @@ export function IconRail({
                       className="rail-item"
                       data-active={active || undefined}
                       aria-current={active ? 'page' : undefined}
+                      aria-label={accessibleLabel}
+                      title={item.label}
                       tabIndex={item.key === activeKey ? 0 : -1}
                       onClick={() => activate(item)}
                     >

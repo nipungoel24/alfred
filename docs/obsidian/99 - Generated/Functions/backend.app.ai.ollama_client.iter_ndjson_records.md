@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.iter_ndjson_records
 source: backend/app/ai/ollama_client.py
-line: 113
+line: 142
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Convenience wrapper over `NdjsonStreamDecoder` for plain byte chunks.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:113`
+`backend/app/ai/ollama_client.py:142`
 
 ## Signature
 

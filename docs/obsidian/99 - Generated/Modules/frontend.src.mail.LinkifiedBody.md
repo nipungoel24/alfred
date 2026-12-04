@@ -22,6 +22,5 @@ tags: [module, frontend]
 - `react` â† useMemo
 - `react` â† ReactNode
 - `linkify-it` â† LinkifyIt
-- `linkify-it` â† Match
 - `../lib/urlSecurity` â† isAllowedExternalUrl
 - `../lib/openExternal` â† openExternalUrl

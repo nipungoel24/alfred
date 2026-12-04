@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.NdjsonStreamDecoder
 qualified_name: backend.app.ai.ollama_client.NdjsonStreamDecoder._drain
 source: backend/app/ai/ollama_client.py
-line: 76
+line: 105
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `_drain` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:76`
+`backend/app/ai/ollama_client.py:105`
 
 ## Signature
 

@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_ollama_mock
 qualified_name: backend.tests.test_ollama_mock.test_ollama_client_sends_correct_payload
 source: backend/tests/test_ollama_mock.py
-line: 10
+line: 15
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_ollama_client_sends_correct_payload` in `back
 
 ## Location
 
-`backend/tests/test_ollama_mock.py:10`
+`backend/tests/test_ollama_mock.py:15`
 
 ## Signature
 

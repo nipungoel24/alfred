@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.NdjsonStreamDecoder
 qualified_name: backend.app.ai.ollama_client.NdjsonStreamDecoder.flush
 source: backend/app/ai/ollama_client.py
-line: 71
+line: 100
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Emit any record whose final newline never arrived.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:71`
+`backend/app/ai/ollama_client.py:100`
 
 ## Signature
 

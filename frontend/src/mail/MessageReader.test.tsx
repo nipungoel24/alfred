@@ -214,6 +214,23 @@ describe('MessageReader — content stress cases', () => {
     expect(document.querySelector('.reader-body')!.textContent).toBe('Hi.');
   });
 
+  it('preserves text after links and linkifies https, mailto, and tel targets without corruption', async () => {
+    const sentence =
+      'Please review the Q4 board deck at https://docs.example.com/q4-board-deck and confirm final revenue figures with finance@acme.dev or call +14155550199.';
+    renderReader({ body: sentence });
+    await screen.findByRole('heading', { name: 'Q3 planning needed' });
+
+    const bodyEl = document.querySelector('.reader-body')!;
+    expect(bodyEl.textContent).toBe(sentence);
+
+    const webLink = screen.getByRole('link', { name: 'https://docs.example.com/q4-board-deck' });
+    const mailLink = screen.getByRole('link', { name: 'finance@acme.dev' });
+    const telLink = screen.getByRole('link', { name: '+14155550199' });
+    expect(webLink).toHaveAttribute('href', 'https://docs.example.com/q4-board-deck');
+    expect(mailLink).toHaveAttribute('href', 'mailto:finance@acme.dev');
+    expect(telLink).toHaveAttribute('href', 'tel:+14155550199');
+  });
+
   it('caps the reading measure at 68ch', async () => {
     renderReader();
     await screen.findByRole('heading', { name: 'Q3 planning needed' });

@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient
 qualified_name: backend.app.ai.ollama_client.OllamaClient.model_size
 source: backend/app/ai/ollama_client.py
-line: 255
+line: 284
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Real on-disk size of a locally installed model, or None if absent.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:255`
+`backend/app/ai/ollama_client.py:284`
 
 ## Signature
 

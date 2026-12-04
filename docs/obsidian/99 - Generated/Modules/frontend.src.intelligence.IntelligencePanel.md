@@ -19,9 +19,10 @@ tags: [module, frontend]
 
 ## Imports
 
-- `react` â† useMemo
+- `react` â† useEffect, useMemo, useRef, useState
 - `@tanstack/react-query` â† useMutation, useQueryClient
-- `lucide-react` â† Sparkles, AlertTriangle, Clock, ArrowUpRight, PenLine, Zap, X, MessagesSquare
-- `../api/emails` â† generateDraft
+- `lucide-react` â† Sparkles, AlertTriangle, Clock, ArrowUpRight, PenLine, Zap, X, MessagesSquare, Copy, Check
+- `../api/emails` â† analyzeEmail, generateDraft
 - `../api/emails` â† Email
 - `../components/ui/States` â† AiUnavailableState
+- `../lib/dates` â† formatDueDate

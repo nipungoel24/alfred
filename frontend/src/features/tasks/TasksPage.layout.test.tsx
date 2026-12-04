@@ -116,14 +116,17 @@ describe('TasksPage action column', () => {
     expect(row.querySelector('.task-due')!.textContent).toBe('Due: due_at: soon');
   });
 
-  it('renders a normalised ISO due date verbatim', async () => {
+  it('formats a normalised ISO due date cleanly while preserving the ISO value in dateTime', async () => {
     mockedTasks.mockResolvedValue([
       task({ id: 'iso', due_at: '2026-09-12T00:00:00+00:00' }),
     ]);
     renderPage();
     const [row] = await rows();
-
-    expect(row.querySelector('.task-due')!.textContent).toBe('Due: 2026-09-12T00:00:00+00:00');
+    const dueEl = row.querySelector('.task-due')!;
+    expect(dueEl.tagName).toBe('TIME');
+    expect(dueEl.getAttribute('datetime')).toBe('2026-09-12T00:00:00+00:00');
+    expect(dueEl.textContent).toMatch(/^Due: .*12/);
+    expect(dueEl.textContent).not.toContain('T00:00:00+00:00');
   });
 
   it('omits the due element entirely when there is no due date', async () => {

@@ -21,10 +21,11 @@ tags: [module, frontend]
 
 - `@tanstack/react-query` â† useQuery, useMutation, useQueryClient
 - `@tanstack/react-virtual` â† useVirtualizer
-- `react` â† useEffect, useRef, useState
+- `react` â† useCallback, useEffect, useState
 - `../../api/emails` â† fetchTasks, toggleTask, dismissTask, patchTaskPriority, TASK_PRIORITIES
 - `../../api/emails` â† TaskPriority
-- `lucide-react` â† Check, Trash2, Mail, ChevronDown
+- `lucide-react` â† Check, Trash2, Mail
 - `../../mail/SourceEmailPreview` â† SourceEmailPreview
 - `../../components/ui/States` â† EmptyState, ErrorState
 - `../../lib/focus` â† useRetryPreservingFocus
+- `../../lib/dates` â† formatDueDate

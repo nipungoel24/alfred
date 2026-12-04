@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaClient
 qualified_name: backend.app.ai.ollama_client.OllamaClient.generate
 source: backend/app/ai/ollama_client.py
-line: 367
+line: 396
 status: active
 tags: [ai, function, critical-path]
 ---
@@ -21,7 +21,7 @@ Generate a response from Ollama.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:367`
+`backend/app/ai/ollama_client.py:396`
 
 ## Signature
 
@@ -40,10 +40,6 @@ Generate a response from Ollama.
 ## Returns
 
 `tuple[str, InferenceMetrics]`
-
-## Calls
-
-- `sub` (`re.sub`, calls-inferred)
 
 ## Side Effects
 

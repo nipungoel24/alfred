@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.OllamaInsufficientSpace
 qualified_name: backend.app.ai.ollama_client.OllamaInsufficientSpace.__init__
 source: backend/app/ai/ollama_client.py
-line: 37
+line: 66
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `__init__` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:37`
+`backend/app/ai/ollama_client.py:66`
 
 ## Signature
 

@@ -66,3 +66,10 @@ tags: [module, backend]
 - [[backend.app.ai.ollama_client.PullProgress.fraction|fraction]]
 - [[backend.app.ai.ollama_client._parse_record|_parse_record]]
 - [[backend.app.ai.ollama_client.iter_ndjson_records|iter_ndjson_records]]
+- [[backend.app.ai.ollama_client.strip_reasoning|strip_reasoning]]
+
+## Constants
+
+- `_REASONING_BLOCK`
+- `_REASONING_CLOSE`
+- `_REASONING_OPEN`

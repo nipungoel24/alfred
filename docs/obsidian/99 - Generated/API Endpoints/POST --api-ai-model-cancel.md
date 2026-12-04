@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.ai_model_cancel
 source: backend/app/main.py
-line: 1152
+line: 1170
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ Cancel a running download, or report that none is running.
 
 ## Location
 
-`backend/app/main.py:1152`
+`backend/app/main.py:1170`

@@ -326,6 +326,8 @@ export default function App() {
               scopeOverride={mailScope}
               filterOverride={mailFilter}
               onScopeChange={handleNavigateMail}
+              aiState={health?.ai}
+              onOpenSettings={() => handleNavigateFromContent('settings')}
               onRequestSync={(accountId?: string) => {
                 // No account id (All accounts mode) => sync EVERY connected
                 // Gmail account in one aggregate operation. A specific id

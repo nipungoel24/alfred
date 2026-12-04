@@ -3,7 +3,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import json
 import httpx
 import asyncio
-from backend.app.ai.ollama_client import OllamaClient, OllamaUnavailable, InferenceMetrics
+from backend.app.ai.ollama_client import (
+    OllamaClient,
+    OllamaUnavailable,
+    InferenceMetrics,
+    strip_reasoning,
+)
 from backend.app.ai.service import AIService
 from backend.app.schemas import Email, EmailAnalysis, Category, Priority
 
@@ -87,3 +92,20 @@ def test_ai_service_analyze_email_success():
         assert res.short_summary == "Test Summary"
         assert res.priority == Priority.high
         mock_gen.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("<think>internal notes</think>Hi Sarah,\n\nApproved.", "Hi Sarah,\n\nApproved."),
+        (
+            "Okay, the user wants a concise reply.\n</think>\n\nHi Sarah,\n\nApproved.",
+            "Hi Sarah,\n\nApproved.",
+        ),
+        ("Hi Sarah,\n\nApproved.<think>dangling reasoning", "Hi Sarah,\n\nApproved."),
+        ("Hi Sarah,\n\nApproved.", "Hi Sarah,\n\nApproved."),
+        ("", ""),
+    ],
+)
+def test_strip_reasoning_handles_all_think_tag_shapes(raw, expected):
+    assert strip_reasoning(raw) == expected

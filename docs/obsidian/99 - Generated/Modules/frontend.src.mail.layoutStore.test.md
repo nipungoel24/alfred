@@ -20,4 +20,4 @@ tags: [module, frontend]
 ## Imports
 
 - `vitest` â† describe, it, expect, beforeEach
-- `./layoutStore` â† validateLayout, readSavedLayout, persistLayout, DEFAULT_LAYOUT, LAYOUT_KEY, PANEL_CONSTRAINTS
+- `./layoutStore` â† validateLayout, readSavedLayout, persistLayout, DEFAULT_LAYOUT, LAYOUT_KEY, PANEL_CONSTRAINTS, toggleIntelLayout

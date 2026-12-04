@@ -3,13 +3,13 @@ type: test
 generated: true
 language: typescript
 layer: frontend
-qualified_name: frontend.src.features.tasks.TasksPage.layout.test.renders a normalised ISO due date verbatim
+qualified_name: frontend.src.features.tasks.TasksPage.layout.test.formats a normalised ISO due date cleanly while preserving the ISO value in dateTime
 source: frontend/src/features/tasks/TasksPage.layout.test.tsx
 status: active
 tags: [test, frontend]
 ---
 
-# renders a normalised ISO due date verbatim
+# formats a normalised ISO due date cleanly while preserving the ISO value in dateTime
 
 > Auto-generated from source code. Do not manually edit this file; update source code or generator instead.
 

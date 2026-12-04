@@ -29,7 +29,7 @@ tags: [module, frontend]
 - `../api/emails` â† MailCategory, MailKind, MailScope, SearchFilters
 - `../api/emails` â† CATEGORY_ORDER
 - `../search/searchParser` â† parseSearchQuery, buildSearchQueryString, getSearchFilterChips
-- `./layoutStore` â† readSavedLayout, persistLayout, DEFAULT_LAYOUT, PANEL_CONSTRAINTS
+- `./layoutStore` â† readSavedLayout, persistLayout, DEFAULT_LAYOUT, PANEL_CONSTRAINTS, toggleIntelLayout
 - `./CategoryTabs` â† CategoryTabs
 - `./MessageList` â† MessageList
 - `./MessageReader` â† MessageReader

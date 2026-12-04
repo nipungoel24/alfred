@@ -41,6 +41,7 @@ Whether a message should be enqueued for background analysis.
 
 ## Called By
 
+- [[backend.app.main._startup_background|_startup_background]]
 - [[backend.app.main.analyze_all|analyze_all]]
 - [[backend.app.main.sync_account|sync_account]]
 - [[backend.tests.test_allmail.test_archived_excluded_from_intelligence|test_archived_excluded_from_intelligence]]

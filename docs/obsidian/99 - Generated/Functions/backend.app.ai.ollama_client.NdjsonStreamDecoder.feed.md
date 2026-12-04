@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.NdjsonStreamDecoder
 qualified_name: backend.app.ai.ollama_client.NdjsonStreamDecoder.feed
 source: backend/app/ai/ollama_client.py
-line: 66
+line: 95
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Decode one network chunk; return every record it completed.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:66`
+`backend/app/ai/ollama_client.py:95`
 
 ## Signature
 

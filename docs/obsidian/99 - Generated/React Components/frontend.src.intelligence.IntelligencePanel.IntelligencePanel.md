@@ -30,6 +30,7 @@ export function IntelligencePanel(
 ## React Query usage
 
 - `mutate: () => generateDraft(email.id)`
+- `mutate: () => analyzeEmail(email.id)`
 
 ## Related
 

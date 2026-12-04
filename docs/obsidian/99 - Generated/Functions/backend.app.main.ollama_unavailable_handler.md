@@ -6,7 +6,7 @@ layer: backend
 module: backend.app.main
 qualified_name: backend.app.main.ollama_unavailable_handler
 source: backend/app/main.py
-line: 716
+line: 734
 status: active
 tags: [backend, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `ollama_unavailable_handler` in `backend/app/main.p
 
 ## Location
 
-`backend/app/main.py:716`
+`backend/app/main.py:734`
 
 ## Signature
 

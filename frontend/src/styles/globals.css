@@ -336,6 +336,11 @@ input:focus-visible,
   transition: border-color var(--motion-micro), background-color var(--motion-micro);
 }
 
+.header-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .header-search-input::placeholder { color: var(--text-muted); }
 .header-search-input:hover { background: var(--bg-input-hover); }
 .header-search-input:focus-visible {
@@ -629,6 +634,13 @@ input:focus-visible,
   color: var(--text-primary);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.draft-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 /* A section is a real region so a screen reader can jump between them. */

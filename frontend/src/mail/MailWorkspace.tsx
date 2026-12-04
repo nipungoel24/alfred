@@ -11,7 +11,7 @@ import {
 import type { MailCategory, MailKind, MailScope, SearchFilters } from '../api/emails';
 import { CATEGORY_ORDER } from '../api/emails';
 import { parseSearchQuery, buildSearchQueryString, getSearchFilterChips } from '../search/searchParser';
-import { readSavedLayout, persistLayout, DEFAULT_LAYOUT, PANEL_CONSTRAINTS } from './layoutStore';
+import { readSavedLayout, persistLayout, DEFAULT_LAYOUT, PANEL_CONSTRAINTS, toggleIntelLayout } from './layoutStore';
 import { CategoryTabs } from './CategoryTabs';
 import { MessageList } from './MessageList';
 import { MessageReader } from './MessageReader';
@@ -54,6 +54,8 @@ interface MailWorkspaceProps {
   /** Row filter owned by the sidebar. */
   filterOverride?: RowFilter;
   onScopeChange?: (scope: MailScope, filter: RowFilter) => void;
+  aiState?: string;
+  onOpenSettings?: () => void;
 }
 
 export function MailWorkspace({
@@ -69,6 +71,8 @@ export function MailWorkspace({
   scopeOverride,
   filterOverride,
   onScopeChange,
+  aiState,
+  onOpenSettings,
 }: MailWorkspaceProps) {
   const queryClient = useQueryClient();
   const groupRef = useRef<GroupImperativeHandle>(null);
@@ -97,8 +101,12 @@ export function MailWorkspace({
     [onScopeChange, view]
   );
   const [viewFilter, setViewFilter] = useState('');
+  const defaultLayout = useMemo(() => readSavedLayout() ?? DEFAULT_LAYOUT, []);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [intelVisible, setIntelVisible] = useState(true);
+  const [intelVisible, setIntelVisible] = useState(() => defaultLayout.intel > 0);
+  const lastIntelWidthRef = useRef<number>(
+    defaultLayout.intel >= 18 ? defaultLayout.intel : DEFAULT_LAYOUT.intel
+  );
   const [laterIds, setLaterIds] = useState<Set<string>>(readLaterIds);
   const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
 
@@ -283,15 +291,18 @@ export function MailWorkspace({
     const group = groupRef.current;
     if (group) {
       const current = group.getLayout();
-      group.setLayout({
-        ...current,
-        intel: next ? (readSavedLayout()?.intel ?? DEFAULT_LAYOUT.intel) : 0,
-      });
+      if (!next && typeof current.intel === 'number' && current.intel >= 18) {
+        lastIntelWidthRef.current = current.intel;
+      }
+      group.setLayout(toggleIntelLayout(current, next, lastIntelWidthRef.current));
     }
   }, [intelVisible]);
 
   const handleLayoutChanged = useCallback((layout: Record<string, number>) => {
     // persistLayout validates — a broken layout is never stored.
+    if (typeof layout.intel === 'number' && layout.intel >= 18) {
+      lastIntelWidthRef.current = layout.intel;
+    }
     persistLayout({ mail: layout.mail, reader: layout.reader, intel: layout.intel });
     setIntelVisible(layout.intel > 0);
   }, []);
@@ -330,8 +341,6 @@ export function MailWorkspace({
 
   const failedSyncs = (syncReport ?? []).filter(r => !r.ok);
 
-  const defaultLayout = readSavedLayout() ?? DEFAULT_LAYOUT;
-
   return (
     <div className="mail-workspace">
       <Group
@@ -345,6 +354,7 @@ export function MailWorkspace({
         {/* ── Mail pane ── */}
         <Panel
           id="mail"
+          defaultSize={`${defaultLayout.mail}%`}
           minSize={PANEL_CONSTRAINTS.mail.minSize}
           maxSize={PANEL_CONSTRAINTS.mail.maxSize}
         >
@@ -526,7 +536,11 @@ export function MailWorkspace({
         <Separator className="pane-separator" />
 
         {/* ── Reader pane ── */}
-        <Panel id="reader" minSize={PANEL_CONSTRAINTS.reader.minSize}>
+        <Panel
+          id="reader"
+          defaultSize={`${defaultLayout.reader}%`}
+          minSize={PANEL_CONSTRAINTS.reader.minSize}
+        >
           <MessageReader
             emailId={selectedId}
             intelVisible={intelVisible}
@@ -542,6 +556,7 @@ export function MailWorkspace({
         {/* ── Alfred intelligence pane ── */}
         <Panel
           id="intel"
+          defaultSize={`${defaultLayout.intel}%`}
           minSize={PANEL_CONSTRAINTS.intel.minSize}
           maxSize={PANEL_CONSTRAINTS.intel.maxSize}
           collapsedSize={PANEL_CONSTRAINTS.intel.collapsedSize}
@@ -551,6 +566,8 @@ export function MailWorkspace({
             <IntelligencePanel
               email={selectedEmail}
               onClose={handleToggleIntel}
+              aiState={aiState}
+              onOpenSettings={onOpenSettings}
             />
           )}
         </Panel>

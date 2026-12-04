@@ -48,6 +48,7 @@ Purpose inferred from usage: `content_fingerprint` in `backend/app/mail/fingerpr
 - [[backend.app.mail.providers.gmail.GmailProvider.sync_messages|sync_messages]]
 - [[backend.app.main._analysis_worker|_analysis_worker]]
 - [[backend.app.main._briefing_eligible_emails|_briefing_eligible_emails]]
+- [[backend.app.main._startup_background|_startup_background]]
 - [[backend.app.main.analyze|analyze]]
 - [[backend.app.main.analyze_all|analyze_all]]
 - [[backend.app.main.get_email|get_email]]

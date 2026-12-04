@@ -1,15 +1,16 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   tasks as fetchTasks, toggleTask, dismissTask, patchTaskPriority,
   TASK_PRIORITIES,
 } from '../../api/emails';
 import type { TaskPriority } from '../../api/emails';
-import { Check, Trash2, Mail, ChevronDown } from 'lucide-react';
+import { Check, Trash2, Mail } from 'lucide-react';
 import { SourceEmailPreview } from '../../mail/SourceEmailPreview';
 import { EmptyState, ErrorState } from '../../components/ui/States';
 import { useRetryPreservingFocus } from '../../lib/focus';
+import { formatDueDate } from '../../lib/dates';
 
 interface TasksPageProps {
   onOpenInMail?: (emailId: string) => void;
@@ -69,13 +70,20 @@ export function TasksPage({ onOpenInMail }: TasksPageProps) {
   const completedTasks = tasks.filter(t => t.status === 'completed');
   const displayTasks = filter === 'pending' ? pendingTasks : filter === 'completed' ? completedTasks : tasks;
 
-  const parentRef = useRef<HTMLDivElement>(null);
+  const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
+  const setListRef = useCallback((node: HTMLDivElement | null) => {
+    setScrollEl(node);
+  }, []);
   const rowVirtualizer = useVirtualizer({
     count: displayTasks.length,
-    getScrollElement: () => parentRef.current,
+    getScrollElement: () => scrollEl,
     estimateSize: () => 60,
     overscan: 8,
   });
+
+  useEffect(() => {
+    if (scrollEl) rowVirtualizer.measure();
+  }, [scrollEl, displayTasks.length, rowVirtualizer]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
@@ -133,7 +141,7 @@ export function TasksPage({ onOpenInMail }: TasksPageProps) {
           body="Alfred derives tasks from your mail. Nothing has been detected for this filter."
         />
       ) : (
-        <div ref={parentRef} style={{ flex: 1, overflowY: 'auto', minHeight: 0, padding: 'var(--space-2) var(--space-6)' }}>
+        <div ref={setListRef} style={{ flex: 1, overflowY: 'auto', minHeight: 0, padding: 'var(--space-2) var(--space-6)' }}>
           <div style={{ height: rowVirtualizer.getTotalSize(), width: '100%', position: 'relative' }}>
             {rowVirtualizer.getVirtualItems().map(virtualRow => {
               const task = displayTasks[virtualRow.index];
@@ -167,9 +175,12 @@ export function TasksPage({ onOpenInMail }: TasksPageProps) {
                         <div className="task-note">{task.description}</div>
                       )}
                       <div className="task-meta">
-                        {task.due_at && <span className="task-due">Due: {task.due_at}</span>}
+                        {task.due_at && (
+                          <time className="task-due" dateTime={task.due_at} title={task.due_at}>
+                            Due: {formatDueDate(task.due_at)}
+                          </time>
+                        )}
                         <label className="priority-edit" title="Task priority (your edit is kept)">
-                          <ChevronDown size={10} aria-hidden="true" />
                           <select
                             value={task.priority ?? 'medium'}
                             onChange={e => priorityMutation.mutate({

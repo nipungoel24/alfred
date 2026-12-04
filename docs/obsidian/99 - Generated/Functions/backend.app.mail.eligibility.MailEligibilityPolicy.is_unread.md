@@ -39,6 +39,7 @@ Purpose inferred from usage: `is_unread` in `backend/app/mail/eligibility.py`.
 
 ## Called By
 
+- [[backend.app.main._startup_background|_startup_background]]
 - [[backend.app.main.analyze_all|analyze_all]]
 - [[backend.app.main.sync_account|sync_account]]
 

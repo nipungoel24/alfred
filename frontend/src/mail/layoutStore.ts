@@ -83,3 +83,36 @@ export function persistLayout(layout: PaneLayout): void {
     /* storage unavailable */
   }
 }
+
+/**
+ * Compute a valid 100%-sum layout when toggling the Intelligence panel.
+ *
+ * `react-resizable-panels` requires panel percentages to sum to 100 and stay
+ * within min/max constraints; naively passing `{ ...current, intel: 25 }` when
+ * `mail + reader === 100` sums to 125 and is ignored or re-clamped to 0.
+ */
+export function toggleIntelLayout(
+  current: Partial<Record<'mail' | 'reader' | 'intel', number>>,
+  open: boolean,
+  preferredIntel?: number,
+): PaneLayout {
+  const baseMail =
+    typeof current.mail === 'number' && Number.isFinite(current.mail) && current.mail >= 20 && current.mail <= 45
+      ? current.mail
+      : DEFAULT_LAYOUT.mail;
+
+  if (!open) {
+    return { mail: baseMail, reader: 100 - baseMail, intel: 0 };
+  }
+
+  const targetIntel =
+    typeof preferredIntel === 'number' && Number.isFinite(preferredIntel) && preferredIntel >= 18
+      ? Math.min(40, Math.max(18, preferredIntel))
+      : DEFAULT_LAYOUT.intel;
+
+  // Keep reader >= 30% (PANEL_CONSTRAINTS.reader.minSize).
+  const maxMail = Math.max(20, 100 - 30 - targetIntel);
+  const nextMail = Math.min(baseMail, maxMail);
+  const nextReader = 100 - nextMail - targetIntel;
+  return { mail: nextMail, reader: nextReader, intel: targetIntel };
+}

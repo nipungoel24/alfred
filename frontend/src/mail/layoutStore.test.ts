@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   validateLayout, readSavedLayout, persistLayout, DEFAULT_LAYOUT, LAYOUT_KEY,
-  PANEL_CONSTRAINTS,
+  PANEL_CONSTRAINTS, toggleIntelLayout,
 } from './layoutStore';
 
 describe('layoutStore', () => {
@@ -90,5 +90,23 @@ describe('layoutStore', () => {
   it('defaults sum to 100', () => {
     const total = DEFAULT_LAYOUT.mail + DEFAULT_LAYOUT.reader + DEFAULT_LAYOUT.intel;
     expect(total).toBe(100);
+  });
+
+  it('toggleIntelLayout collapses cleanly and restores from collapsed with sum 100', () => {
+    const closed = toggleIntelLayout({ mail: 30, reader: 45, intel: 25 }, false);
+    expect(closed).toEqual({ mail: 30, reader: 70, intel: 0 });
+    expect(validateLayout(closed)).not.toBeNull();
+
+    const reopened = toggleIntelLayout(closed, true, 25);
+    expect(reopened).toEqual({ mail: 30, reader: 45, intel: 25 });
+    expect(reopened.mail + reopened.reader + reopened.intel).toBe(100);
+    expect(validateLayout(reopened)).not.toBeNull();
+
+    // Wide mail pane is clamped safely so reader retains its 30% minimum.
+    const fromWideMail = toggleIntelLayout({ mail: 45, reader: 55, intel: 0 }, true, 30);
+    expect(fromWideMail.mail).toBe(40);
+    expect(fromWideMail.reader).toBe(30);
+    expect(fromWideMail.intel).toBe(30);
+    expect(validateLayout(fromWideMail)).not.toBeNull();
   });
 });

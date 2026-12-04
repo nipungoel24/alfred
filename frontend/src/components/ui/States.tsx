@@ -156,10 +156,16 @@ export function ErrorState({
 export function AiUnavailableState({
   reason,
   onRetry,
+  onAnalyze,
+  analyzing,
+  analyzeError,
   onOpenSettings,
 }: {
   reason: 'offline' | 'model_missing' | 'pending';
   onRetry?: () => void;
+  onAnalyze?: () => void;
+  analyzing?: boolean;
+  analyzeError?: boolean;
   onOpenSettings?: () => void;
 }) {
   if (reason === 'pending') {
@@ -167,8 +173,25 @@ export function AiUnavailableState({
       <StateBlock
         icon={FileQuestion}
         tone="info"
-        title="Analysing this message"
-        body="Alfred reads each new inbox message on your own machine. This one is still in the queue."
+        title={analyzing ? 'Analysing this message…' : 'Analysing this message'}
+        body={
+          analyzeError
+            ? 'Could not analyse this message right now. Your mailbox is unaffected.'
+            : 'Alfred reads each new inbox message on your own machine. This one is still in the queue.'
+        }
+        actions={
+          onAnalyze ? (
+            <button
+              type="button"
+              className="btn btn-surface btn-sm"
+              onClick={onAnalyze}
+              disabled={analyzing}
+              aria-busy={analyzing}
+            >
+              {analyzing ? 'Analysing…' : 'Analyse now'}
+            </button>
+          ) : undefined
+        }
       />
     );
   }

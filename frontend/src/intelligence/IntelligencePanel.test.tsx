@@ -1,12 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { IntelligencePanel } from './IntelligencePanel';
 import type { Email } from '../api/emails';
 
+const analyzeMock = vi.fn(async () => ({ analysis: full, cached: false }));
+
 vi.mock('../api/emails', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/emails')>();
-  return { ...actual, draft: vi.fn(async () => ({ draft: 'Hello,\n\nSounds good.' })) };
+  return {
+    ...actual,
+    draft: vi.fn(async () => ({ draft: 'Hello,\n\nSounds good.' })),
+    analyze: (...args: unknown[]) => analyzeMock(...(args as [])),
+  };
 });
 
 function email(analysis: Email['analysis']): Email {
@@ -140,5 +146,22 @@ describe('IntelligencePanel', () => {
     renderPanel();
     expect(screen.getByRole('heading', { name: 'Summary' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tasks' })).toBeInTheDocument();
+  });
+
+  it('offers Analyse now when an inbox message is pending and calls analyze', async () => {
+    analyzeMock.mockClear();
+    renderPanel({ email: email(null), aiState: 'ready' });
+    fireEvent.click(screen.getByRole('button', { name: /analyse now/i }));
+    await waitFor(() => expect(analyzeMock).toHaveBeenCalledWith('e1'));
+  });
+
+  it('copies a generated reply draft when Copy is clicked', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderPanel();
+    fireEvent.click(screen.getByRole('button', { name: /draft a reply/i }));
+    const copyBtn = await screen.findByRole('button', { name: /copy draft reply/i });
+    fireEvent.click(copyBtn);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('Hello,\n\nSounds good.'));
   });
 });

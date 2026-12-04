@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.OllamaUnavailable
 source: backend/app/ai/ollama_client.py
-line: 14
+line: 43
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Ollama service is not reachable.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:14`
+`backend/app/ai/ollama_client.py:43`
 
 ## Bases
 

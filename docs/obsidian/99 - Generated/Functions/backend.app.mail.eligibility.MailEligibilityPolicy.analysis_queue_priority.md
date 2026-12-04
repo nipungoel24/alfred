@@ -42,6 +42,7 @@ Processing order for the background analysis queue.
 
 ## Called By
 
+- [[backend.app.main._startup_background|_startup_background]]
 - [[backend.app.main.analyze_all|analyze_all]]
 - [[backend.app.main.sync_account|sync_account]]
 - [[backend.tests.test_eligibility.test_gmail_important_is_p0|test_gmail_important_is_p0]]

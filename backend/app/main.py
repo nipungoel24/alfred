@@ -522,6 +522,24 @@ async def _startup_background():
             logger.info('tasks_rebuilt count=%d version=%s', rebuilt, DERIVATION_VERSION)
         # Reset any stuck 'running' jobs to 'queued' on startup
         repo.requeue_interrupted_jobs()
+        # Ensure any unanalyzed active inbox emails (e.g. newly imported or
+        # left unqueued after an earlier crash) are scheduled for local AI.
+        if payload.get("state") == "ready":
+            candidates = repo.eligible_emails_without_analysis(settings.ollama_model)
+            enqueued_startup = 0
+            for e in candidates:
+                if not MailEligibilityPolicy.should_schedule_analysis(e.label_ids):
+                    continue
+                fp = content_fingerprint(e)
+                if repo.cached_analysis(e.id, fp, settings.ollama_model):
+                    continue
+                prio = MailEligibilityPolicy.analysis_queue_priority(
+                    e.label_ids, unread=MailEligibilityPolicy.is_unread(e.label_ids)
+                )
+                repo.enqueue_job(f"analyze_{e.id}", 'analyze_email', e.id, priority=prio)
+                enqueued_startup += 1
+            if enqueued_startup > 0:
+                logger.info('startup_analysis_enqueued count=%d', enqueued_startup)
     except Exception as exc:
         logger.warning('startup_job_recovery_failed error=%s', exc)
 

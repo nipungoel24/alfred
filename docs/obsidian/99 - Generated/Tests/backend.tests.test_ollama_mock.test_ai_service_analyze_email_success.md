@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_ollama_mock
 qualified_name: backend.tests.test_ollama_mock.test_ai_service_analyze_email_success
 source: backend/tests/test_ollama_mock.py
-line: 65
+line: 70
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_ai_service_analyze_email_success` in `backend
 
 ## Location
 
-`backend/tests/test_ollama_mock.py:65`
+`backend/tests/test_ollama_mock.py:70`
 
 ## Signature
 

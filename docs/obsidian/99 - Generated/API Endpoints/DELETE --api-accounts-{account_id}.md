@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.delete_account
 source: backend/app/main.py
-line: 875
+line: 893
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,7 +23,7 @@ Purpose inferred from usage: `delete_account` in `backend/app/main.py`.
 
 ## Location
 
-`backend/app/main.py:875`
+`backend/app/main.py:893`
 
 ## Parameters
 

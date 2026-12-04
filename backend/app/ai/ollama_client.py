@@ -10,6 +10,35 @@ import httpx
 
 logger = logging.getLogger("alfred.ai.ollama")
 
+_REASONING_BLOCK = re.compile(r'<(think|thinking)>.*?</\1>', re.IGNORECASE | re.DOTALL)
+_REASONING_CLOSE = re.compile(r'</(think|thinking)>', re.IGNORECASE)
+_REASONING_OPEN = re.compile(r'<(think|thinking)>', re.IGNORECASE)
+
+
+def strip_reasoning(text: str) -> str:
+    """Remove model reasoning so only the answer reaches the user.
+
+    Three shapes occur in practice with qwen3-family models, even when the
+    request sets ``think: false``:
+
+    1. ``<think>...</think>answer`` - a complete block.
+    2. ``reasoning...</think>answer`` - the opening tag is omitted and only
+       the closing tag marks where the answer starts. This is what leaked
+       into the Draft reply card in live QA.
+    3. ``answer<think>reasoning...`` - an unterminated block (truncated
+       output); everything from the opening tag is reasoning.
+    """
+    if not text:
+        return ''
+    cleaned = _REASONING_BLOCK.sub('', text)
+    closes = list(_REASONING_CLOSE.finditer(cleaned))
+    if closes:
+        cleaned = cleaned[closes[-1].end():]
+    opened = _REASONING_OPEN.search(cleaned)
+    if opened:
+        cleaned = cleaned[:opened.start()]
+    return cleaned.strip()
+
 
 class OllamaUnavailable(Exception):
     """Ollama service is not reachable."""
@@ -401,11 +430,8 @@ class OllamaClient:
             # Extract response text
             response_text = data.get('response', '')
             
-            # Strip any thinking tags that leaked through
-            clean_text = re.sub(
-                r'<(think|thinking)>.*?</\1>', '', response_text,
-                flags=re.IGNORECASE | re.DOTALL
-            ).strip()
+            # Strip any reasoning that leaked through (see strip_reasoning).
+            clean_text = strip_reasoning(response_text)
             
             if not clean_text and schema:
                 raise OllamaInvalidResponse(

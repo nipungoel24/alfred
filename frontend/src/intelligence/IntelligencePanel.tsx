@@ -1,11 +1,12 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
-  Sparkles, AlertTriangle, Clock, ArrowUpRight, PenLine, Zap, X, MessagesSquare,
+  Sparkles, AlertTriangle, Clock, ArrowUpRight, PenLine, Zap, X, MessagesSquare, Copy, Check,
 } from 'lucide-react';
-import { draft as generateDraft } from '../api/emails';
+import { analyze as analyzeEmail, draft as generateDraft } from '../api/emails';
 import type { Email } from '../api/emails';
 import { AiUnavailableState } from '../components/ui/States';
+import { formatDueDate } from '../lib/dates';
 
 interface IntelligencePanelProps {
   email: Email;
@@ -34,13 +35,60 @@ export function IntelligencePanel({
 }: IntelligencePanelProps) {
   const queryClient = useQueryClient();
   const analysis = email.analysis;
+  const [draftCopied, setDraftCopied] = useState(false);
+  const copyTimer = useRef<number | null>(null);
 
   const draftMutation = useMutation({
     mutationFn: () => generateDraft(email.id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['email', email.id] });
+      void queryClient.invalidateQueries({ queryKey: ['email', email.id] });
     },
   });
+
+  const analyzeMutation = useMutation({
+    mutationFn: () => analyzeEmail(email.id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['email', email.id] });
+      void queryClient.invalidateQueries({ queryKey: ['emails'] });
+      void queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      void queryClient.invalidateQueries({ queryKey: ['briefing'] });
+    },
+  });
+
+  const resetDraft = draftMutation.reset;
+  const resetAnalyze = analyzeMutation.reset;
+
+  useEffect(() => {
+    resetDraft();
+    resetAnalyze();
+    setDraftCopied(false);
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+  }, [email.id, resetDraft, resetAnalyze]);
+
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+  }, []);
+
+  const handleCopyDraft = async () => {
+    const text = draftMutation.data?.draft;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setDraftCopied(true);
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setDraftCopied(false), 1600);
+  };
 
   const sections = useMemo(
     () => ({
@@ -89,6 +137,9 @@ export function IntelligencePanel({
           <AiUnavailableState
             reason={aiReason}
             onRetry={() => void queryClient.invalidateQueries({ queryKey: ['email', email.id] })}
+            onAnalyze={() => analyzeMutation.mutate()}
+            analyzing={analyzeMutation.isPending}
+            analyzeError={analyzeMutation.isError}
             onOpenSettings={onOpenSettings}
           />
         ) : !hasAnySection ? (
@@ -147,7 +198,18 @@ export function IntelligencePanel({
                 {typeof draftMutation.data?.draft === 'string' &&
                   draftMutation.data.draft.length > 0 && (
                     <div className="draft-panel">
-                      <h4 className="intel-section-label">Draft reply</h4>
+                      <div className="draft-panel-head">
+                        <h4 className="intel-section-label">Draft reply</h4>
+                        <button
+                          type="button"
+                          className="btn btn-surface btn-sm"
+                          onClick={handleCopyDraft}
+                          aria-label={draftCopied ? 'Copied draft reply' : 'Copy draft reply'}
+                        >
+                          {draftCopied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                          <span>{draftCopied ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
                       <p className="draft-body">{draftMutation.data.draft}</p>
                       <p className="text-muted">
                         Generated locally. Review it before sending — Alfred does not send mail.
@@ -166,7 +228,7 @@ export function IntelligencePanel({
                   {analysis.deadlines!.map((d, i) => (
                     <li className="intel-item" key={`${d.description}-${i}`}>
                       <span className="intel-item-text">{d.description}</span>
-                      {d.due_at && <span className="item-deadline">{d.due_at}</span>}
+                      {d.due_at && <span className="item-deadline">{formatDueDate(d.due_at)}</span>}
                     </li>
                   ))}
                 </ul>
@@ -182,7 +244,7 @@ export function IntelligencePanel({
                   {analysis.action_items!.map((a, i) => (
                     <li className="intel-item" key={`${a.description}-${i}`}>
                       <span className="intel-item-text">{a.description}</span>
-                      {a.deadline && <span className="item-deadline">{a.deadline}</span>}
+                      {a.deadline && <span className="item-deadline">{formatDueDate(a.deadline)}</span>}
                     </li>
                   ))}
                 </ul>

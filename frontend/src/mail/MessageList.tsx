@@ -25,15 +25,24 @@ interface MessageListProps {
 export function MessageList({
   emails, category, selectedId, isLoading, onSelect, onActivate, onToggleLater, laterIds,
 }: MessageListProps) {
-  const parentRef = useRef<HTMLDivElement>(null);
+  const parentRef = useRef<HTMLDivElement | null>(null);
+  const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
+  const setListRef = useCallback((node: HTMLDivElement | null) => {
+    parentRef.current = node;
+    setScrollEl(node);
+  }, []);
   const [focusedId, setFocusedId] = useState<string | null>(selectedId);
 
   const virtualizer = useVirtualizer({
     count: emails.length,
-    getScrollElement: () => parentRef.current,
+    getScrollElement: () => scrollEl,
     estimateSize: () => 96,
     overscan: 8,
   });
+
+  useEffect(() => {
+    if (scrollEl) virtualizer.measure();
+  }, [scrollEl, emails.length, virtualizer]);
 
   // Resolve the single roving tab stop: focused row if still present, else
   // selected row, else first row. Ensures Tab enters the list in one stop.
@@ -135,7 +144,7 @@ export function MessageList({
 
   return (
     <div
-      ref={parentRef}
+      ref={setListRef}
       className="message-list"
       role="listbox"
       aria-label="Messages"

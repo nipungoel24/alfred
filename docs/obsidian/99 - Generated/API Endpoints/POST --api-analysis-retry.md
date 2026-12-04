@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.analysis_retry
 source: backend/app/main.py
-line: 1043
+line: 1061
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ Manual recovery trigger: reset backoff and re-check AI health now.
 
 ## Location
 
-`backend/app/main.py:1043`
+`backend/app/main.py:1061`

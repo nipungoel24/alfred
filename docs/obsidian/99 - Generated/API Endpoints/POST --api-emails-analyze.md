@@ -4,7 +4,7 @@ generated: true
 layer: backend
 qualified_name: backend.app.main.analyze_all
 source: backend/app/main.py
-line: 1273
+line: 1291
 status: active
 tags: [backend, function, endpoint, endpoint]
 ---
@@ -23,4 +23,4 @@ Enqueue all eligible unanalyzed emails for background analysis.
 
 ## Location
 
-`backend/app/main.py:1273`
+`backend/app/main.py:1291`

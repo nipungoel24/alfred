@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_ollama_mock
 qualified_name: backend.tests.test_ollama_mock.test_ollama_client_empty_response
 source: backend/tests/test_ollama_mock.py
-line: 41
+line: 46
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_ollama_client_empty_response` in `backend/tes
 
 ## Location
 
-`backend/tests/test_ollama_mock.py:41`
+`backend/tests/test_ollama_mock.py:46`
 
 ## Signature
 

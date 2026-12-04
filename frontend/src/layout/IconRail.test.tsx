@@ -194,4 +194,13 @@ describe('IconRail (primary navigation)', () => {
     renderRail();
     expect(screen.getByRole('complementary', { name: /primary/i })).toBeInTheDocument();
   });
+
+  it('exposes explicit aria-label attributes so collapsed icon mode remains accessible', () => {
+    renderRail({ counts: { inbox: 6, allMail: 8 } });
+    const nav = screen.getByRole('navigation', { name: /sections/i });
+    for (const btn of within(nav).getAllByRole('button')) {
+      expect(btn.getAttribute('aria-label')?.trim()).toBeTruthy();
+    }
+    expect(within(nav).getByRole('button', { name: 'Inbox, 6' })).toHaveAttribute('aria-label', 'Inbox, 6');
+  });
 });

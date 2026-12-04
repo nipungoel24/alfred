@@ -176,6 +176,12 @@ export function sseUrl(path: string): string {
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (TOKEN) headers.set('X-Alfred-Token', TOKEN);
+  // A string body is always JSON in this client. Without an explicit header
+  // fetch() labels it text/plain and FastAPI rejects it with 422, which is
+  // how search and task-priority edits silently failed in the live app.
+  if (typeof init?.body === 'string' && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
   const r = await fetch(BASE + path, { ...init, headers });
   if (!r.ok) {
     const body = await r.json().catch(() => null);

@@ -34,6 +34,7 @@ tags: [module, backend]
 - `json` ← `json`
 - `patch` ← `unittest.mock.patch`
 - `pytest` ← `pytest`
+- `strip_reasoning` ← `backend.app.ai.ollama_client.strip_reasoning`
 
 ## Tests
 
@@ -41,3 +42,4 @@ tags: [module, backend]
 - [[backend.tests.test_ollama_mock.test_ollama_client_empty_response|test_ollama_client_empty_response]]
 - [[backend.tests.test_ollama_mock.test_ollama_client_http_error|test_ollama_client_http_error]]
 - [[backend.tests.test_ollama_mock.test_ollama_client_sends_correct_payload|test_ollama_client_sends_correct_payload]]
+- [[backend.tests.test_ollama_mock.test_strip_reasoning_handles_all_think_tag_shapes|test_strip_reasoning_handles_all_think_tag_shapes]]

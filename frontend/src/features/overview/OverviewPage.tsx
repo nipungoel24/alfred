@@ -8,6 +8,7 @@ import type { AppPage } from '../../layout/IconRail';
 import { SourceEmailPreview } from '../../mail/SourceEmailPreview';
 import { ErrorState } from '../../components/ui/States';
 import { FirstRunChecklist } from '../onboarding/FirstRunChecklist';
+import { formatDueDate } from '../../lib/dates';
 
 interface OverviewPageProps {
   onNavigate: (page: AppPage) => void;
@@ -202,7 +203,7 @@ export function OverviewPage({ onNavigate, onOpenEmail }: OverviewPageProps) {
                           <span className="overview-row-meta">{item.sender}</span>
                         </span>
                         <span className="overview-row-side">
-                          <span className="overview-due">{item.deadline}</span>
+                          <span className="overview-due">{formatDueDate(item.deadline)}</span>
                         </span>
                       </button>
                     ))}

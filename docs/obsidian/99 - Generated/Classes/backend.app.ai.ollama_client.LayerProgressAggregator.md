@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.LayerProgressAggregator
 source: backend/app/ai/ollama_client.py
-line: 145
+line: 174
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ Tracks per-layer byte counts without double-counting.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:145`
+`backend/app/ai/ollama_client.py:174`
 
 ## Called By
 

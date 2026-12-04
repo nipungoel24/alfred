@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.LayerProgressAggregator
 qualified_name: backend.app.ai.ollama_client.LayerProgressAggregator.announced_total
 source: backend/app/ai/ollama_client.py
-line: 184
+line: 213
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Total bytes Ollama has announced so far, or None.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:184`
+`backend/app/ai/ollama_client.py:213`
 
 ## Signature
 

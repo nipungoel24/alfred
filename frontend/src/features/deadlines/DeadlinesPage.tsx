@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react';
 import { SourceEmailPreview } from '../../mail/SourceEmailPreview';
 import { EmptyState, ErrorState } from '../../components/ui/States';
 import { useRetryPreservingFocus } from '../../lib/focus';
+import { formatDueDate } from '../../lib/dates';
 
 interface DeadlinesPageProps {
   onOpenInMail?: (emailId: string) => void;
@@ -70,12 +71,13 @@ export function DeadlinesPage({ onOpenInMail }: DeadlinesPageProps) {
                   </div>
                 </div>
                 <div style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-text)', fontWeight: 700, flexShrink: 0 }}>
-                  {item.deadline || ''}
+                  {formatDueDate(item.deadline)}
                 </div>
                 {item.email_id && (
                   <button
                     type="button"
-                    className="icon-btn"
+                    className="btn btn-surface btn-sm"
+                    style={{ flexShrink: 0 }}
                     onClick={() => setPreviewEmailId(item.email_id)}
                     aria-label={`View source email for ${item.subject}`}
                     title="View email"

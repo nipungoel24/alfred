@@ -6,7 +6,7 @@ layer: test
 module: backend.tests.test_ollama_mock
 qualified_name: backend.tests.test_ollama_mock.test_ollama_client_http_error
 source: backend/tests/test_ollama_mock.py
-line: 57
+line: 62
 status: active
 tags: [test, function, test]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `test_ollama_client_http_error` in `backend/tests/t
 
 ## Location
 
-`backend/tests/test_ollama_mock.py:57`
+`backend/tests/test_ollama_mock.py:62`
 
 ## Signature
 

@@ -1,8 +1,7 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-12-03, Gate 7 in-repo distribution controls closed (8/11 PASS;
-3 clean-runner/clean-VM items remain), 925 passing tests, canonical release build PASS
+Last updated: 2026-12-04, Live E2E QA sweep & 8 fixes landed (941 passing tests, 4/4 CI green), Gate 7 in-repo distribution controls closed
 
 ---
 
@@ -12,14 +11,14 @@ Last updated: 2026-12-03, Gate 7 in-repo distribution controls closed (8/11 PASS
 | --- | --- |
 | Current phase | **7 — Distribution (8/11 PASS — 3 external clean-runner / clean-VM items remain)** |
 | Gate 7 | **8/11 PASS** — teal brand icon set (`ADR-005`), publisher/installer metadata, `ADR-014` (NSIS-only + unsigned preview policy), single-source `release-manifest.json` + `SHA256SUMS.txt`, extended `verify_windows_install.ps1` (`10/10` PASS), `.github/workflows/release.yml`; remaining 3 criteria require a clean GitHub Actions run and clean Windows profile uninstall test |
-| Gate 6 | **Deferred to separate repository** (`ADR-009`) |
+| Gate 6 | **Deferred to separate repository** (`ADR-009` **Accepted** 2026-12-03) |
 | Gate 5 | **12/13 PASS** — `/docs` & `/openapi.json` gated, uniform error envelope (`F23`), `get_auth_url` RFC-3986 encoding (`F22`), 0 bare/broad-pass excepts, 0 `print()`, 0 raw SQL in `main.py`, `allowDowngrades: false` + `ADR-013`, 5,058-line log scan clean; only external Google Cloud Console OAuth secret rotation remains for owner |
 | Gate 4 | **7/7 PASS** — entry JS `406.81 kB → 64.51 kB`, max chunk `178.14 kB < 200 kB`, 0 dup deps, 4-sheet CSS split, 5,000-msg virtualization + startup & RSS measured |
 | Gate 3 | **15/15 PASS** — live production browser QA verified `0` console errors, `11/11` keyboard-only checks, and `0` horizontal overflow at `900x700` across all 6 pages in both Dark & Light themes |
 | Gate 2 | **12/14 PASS** (with 2 documented qualifications / external constraints) — see `docs/Phases.md` §Gate 2 |
 | Gate 1 | **16/16 PASS** — criterion 13 closed 2026-11-18 and merged to `main` on 2026-12-02 |
 | Branch | `main` (sole long-lived branch; `fix/startup-reliability` merged and removed) |
-| CI | `.github/workflows/ci.yml` + `.github/workflows/release.yml` (clean-runner Windows NSIS build + checksums) |
+| CI | `.github/workflows/ci.yml` (4/4 jobs green on GitHub Actions) + `.github/workflows/release.yml` (clean-runner Windows NSIS build + checksums) |
 | Next milestone | Owner external actions for **Gate 8**: (1) rotate legacy Google OAuth secret in Cloud Console (Gate 5.12), (2) trigger `.github/workflows/release.yml` on GitHub with `GMAIL_CLIENT_ID` set (Gate 7.1), (3) verify install → launch → quit → uninstall on a clean Windows profile (Gate 7.4/7.11) |
 
 ### Branch history note
@@ -1520,3 +1519,22 @@ Closed all in-repo Gate 7 distribution criteria (8/11 PASS; 3 external clean-run
 - **Install verifier extended:** Extended `tools/release/verify_windows_install.ps1` with `-ExpectStopped` / `-ExpectRunning`, always-on orphan `alfred-backend` detection, and ADR-012 check (no `alfred.sqlite3` inside `%LOCALAPPDATA%\Alfred`); verified `10/10` PASS with `-ExpectStopped`.
 - **Clean-runner release workflow & tests:** Added `.github/workflows/release.yml` (`windows-latest`, secret-free sidecar, zero source maps check, `cargo tauri build`, `scan_release_secrets.py`, `make_release_manifest.py`, artifact upload) and 7 contract tests in `tools/release/tests/test_distribution_gate7.py`.
 - **Full verified suite on `main`:** **925 passed, 0 failed, 0 skipped** (428 backend, 31 tools, 402 frontend across 34 files, 64 Rust; ESLint 0 warnings, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, canonical `build_release.ps1` PASS).
+
+---
+
+## LIVE END-TO-END QA SWEEP & FIXES — 2026-12-04
+
+Verified both the packaged native shell and the live web workspace against local Ollama (`qwen3:4b`) using an isolated scratch SQLite DB (`ALFRED_DATABASE_PATH`, never touching user mailbox data):
+
+- **Native desktop shell (`alfred-desktop.exe`) verification:** Window revealed immediately (`0 ms`), cold PyInstaller sidecar reached `GET /health` `200 OK` in `1.68s`, session token redacted in `desktop.log`, Ollama auto-started detached with zero flashing console windows, and window close terminated cleanly (`0` desktop/backend processes).
+- **Live browser QA sweep (`2195dd6d-fb0e-4435-9f63-76357bd2202a` at `http://127.0.0.1:5173` + live `127.0.0.1:8765` + `qwen3:4b`):** Uncovered 8 real defects missed by unit mocks, all fixed and covered by regression tests:
+  1. **Search & task-priority HTTP 422 + double `×`:** `frontend/src/api/client.ts` now defaults `Content-Type: application/json` whenever `init.body` is a string; hidden native `::-webkit-search-cancel-button` in `globals.css` / `mail.css`.
+  2. **Body linkifier offset corruption & missing `.dev`/phone links:** Fixed `m.lastIndex` span end offset in `frontend/src/mail/LinkifiedBody.tsx` and added modern-TLD `mailto:` and E.164 `tel:` linkification.
+  3. **`qwen3:4b` `<think>` reasoning leak & missing draft copy:** Added `strip_reasoning()` in `backend/app/ai/ollama_client.py` (handles complete `<think>...</think>`, opening-tag-free `...</think>`, and dangling `<think>...`) and added a **Copy** button in `IntelligencePanel.tsx`.
+  4. **Intelligence pane toggle & `.toolbar-action` CSS:** Added balanced 100%-sum `toggleIntelLayout()` in `layoutStore.ts`, explicit `%` `defaultSize` props in `MailWorkspace.tsx`, and `.toolbar-action` styling in `mail.css`.
+  5. **All Mail account filter virtualizer bug:** Switched `MessageList.tsx` and `TasksPage.tsx` to callback-ref `scrollEl` + `.measure()` so unmounting during `isLoading` never strands `@tanstack/react-virtual`.
+  6. **Raw ISO timestamps, Deadlines clipping & Tasks double chevron:** Added `frontend/src/lib/dates.ts` (`formatDueDate`) across Overview, Intelligence, Deadlines, and Tasks (`<time className="task-due" dateTime={...}>`), changed Deadlines `View email` to `.btn.btn-surface.btn-sm`, and removed redundant `<ChevronDown>` next to native `<select>` in `TasksPage.tsx`.
+  7. **Pending message stuck in queue / no manual trigger:** Enqueued unanalyzed active inbox messages in `_startup_background()` (`backend/app/main.py`) and wired an **Analyse now** action in `IntelligencePanel.tsx` / `States.tsx`.
+  8. **Collapsed 900px icon rail accessible names:** Added `aria-label` + `title` to every nav button in `IconRail.tsx`.
+- **Full automated suite after fixes:** **941 passed, 0 failed, 1 skipped** (`434` backend, `410` frontend across 35 files with 0 Vitest stderr warnings & clean `vite build` / `0` source maps, `33` tools with 1 local sidecar-freshness skip due to owner's untracked local `.env` `GMAIL_CLIENT_SECRET`, `64` Rust; `ruff` / `eslint` / `cargo fmt` / `cargo clippy -D warnings` all 0 errors).
+- **Honest status note:** Post-fix live browser re-verification paused with `NO_ACTIVE_WEBVIEW_BROWSER` after an IDE Language Server restart disconnected the built-in webview pane; isolated live QA servers (`127.0.0.1:8765` + `127.0.0.1:5173`) were kept running for immediate browser reconnect.

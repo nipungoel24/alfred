@@ -32,6 +32,10 @@ Slow startup work that must NOT block /health readiness.
 ## Calls
 
 - [[backend.app.mail.backfill.normalize_cursor|normalize_cursor]] (calls)
+- [[backend.app.mail.eligibility.MailEligibilityPolicy.analysis_queue_priority|analysis_queue_priority]] (calls)
+- [[backend.app.mail.eligibility.MailEligibilityPolicy.is_unread|is_unread]] (calls)
+- [[backend.app.mail.eligibility.MailEligibilityPolicy.should_schedule_analysis|should_schedule_analysis]] (calls)
+- [[backend.app.mail.fingerprint.content_fingerprint|content_fingerprint]] (calls)
 - [[backend.app.services.task_derivation.rebuild_tasks_from_analyses|rebuild_tasks_from_analyses]] (calls)
 
 ## Side Effects

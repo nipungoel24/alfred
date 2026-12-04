@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client.LayerProgressAggregator
 qualified_name: backend.app.ai.ollama_client.LayerProgressAggregator.observe
 source: backend/app/ai/ollama_client.py
-line: 158
+line: 187
 status: active
 tags: [ai, function]
 ---
@@ -21,7 +21,7 @@ Purpose inferred from usage: `observe` in `backend/app/ai/ollama_client.py`.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:158`
+`backend/app/ai/ollama_client.py:187`
 
 ## Signature
 

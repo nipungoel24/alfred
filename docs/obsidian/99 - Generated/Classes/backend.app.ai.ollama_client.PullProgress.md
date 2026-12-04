@@ -6,7 +6,7 @@ layer: ai
 module: backend.app.ai.ollama_client
 qualified_name: backend.app.ai.ollama_client.PullProgress
 source: backend/app/ai/ollama_client.py
-line: 122
+line: 151
 status: active
 tags: [ai, class]
 ---
@@ -21,7 +21,7 @@ One progress observation from a model pull.
 
 ## Location
 
-`backend/app/ai/ollama_client.py:122`
+`backend/app/ai/ollama_client.py:151`
 
 ## Called By
 
