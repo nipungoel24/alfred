@@ -1,7 +1,7 @@
 # Alfred — Engineering Memory
 
 Status: active
-Last updated: 2026-12-04, Desktop UI Craft Redesign landed (tonal rail, unified header, de-cluttered mail panes, alfred-desktop-ui-craft skill & rules, 942 passing tests)
+Last updated: 2026-12-08, Canonical cdca5a1 release installer rebuilt & verified end-to-end (install -> scratch-DB launch -> WM_CLOSE quit -> uninstall -> reinstall, tools 34/34 0 skipped)
 
 ---
 
@@ -1550,3 +1550,19 @@ Redesigned Alfred's chrome, sidebar, and mail workspace layout to achieve calm n
 - **Fixed top-right logo clutter & sidebar (`WorkspaceHeader.tsx`, `shell.css`, `globals.css`):** Removed header drop-shadow, replaced the square teal monogram `.avatar-chip` with a calm circular Lucide `User` icon (preserving screen-reader account announcement), replaced the full-bleed sidebar active block and left accent bar with an elevated `--bg-rail-active` pill, increased rail section breathing room, centered `#global-search`, and removed hover icon bounce.
 - **De-cluttered MailWorkspace (`MailWorkspace.tsx`, `MessageList.tsx`, `MessageRow.tsx`, `mail.css`, `pages.css`, `globals.css`):** Combined list title/count and `Inbox | All Mail` segmented pill switcher into `.mail-pane-top`, tightened `@container mail-pane` breakpoints (`320px` / `250px`) and `.category-tab` spacing so all 5 category tabs fit unclipped on one horizontal strip at desktop width, fixed the stale-closure `setView` / `setFilter` overlap on the `Mailbox scope` segmented pill (adding a regression test in `frontend/tests/app.test.tsx`), moved to inset `.message-row` containers with a `7 px` unread dot (replacing the full-height edge stripe), converted `.reader-pane` / `.reader-surface` to a seamless borderless document canvas, docked `.intelligence-pane` cleanly, toned badges to sentence case, and removed static shadows from metric tiles and structured lists.
 - **Full automated & live verification:** **942 passed, 0 failed, 1 skipped** (`411` frontend / 35 files with `eslint --max-warnings=0`, clean `vite build`, 0 source maps; `467` backend + tools via `pytest` with `ruff` 0 errors; `64` Rust tests with `cargo fmt` & `clippy -D warnings`; `generate_knowledge_graph.py --check` OK). Live browser QA across Light Mode, Dark Mode, and `900x700` confirmed 0 console errors, 0 failed network requests, and clean visual parity.
+
+---
+
+## CANONICAL `cdca5a1` INSTALLER BUILD & E2E INSTALL/UNINSTALL LOOP — 2026-12-08
+
+Rebuilt the canonical Windows NSIS installer from `HEAD` (`cdca5a1`) and ran the full local install → launch → quit → uninstall → reinstall verification loop without touching user mailbox `%LOCALAPPDATA%\AlfredData\alfred.sqlite3` (SHA-256 `7DF4E8FBFD133606B8FB2A212056A7809ED362C2C332DED2F9AEEDD5B498FB95`, unchanged end-to-end):
+
+- **Canonical release build (`tools/release/build_release.ps1`):** Rebuilt secret-free PyInstaller sidecar (`alfred-backend-x86_64-pc-windows-msvc.exe`, SHA-256 `F3645D8E47D6481834E5EE20B7602F66FD1878E524EA7306E28B062A8013120A`), release Tauri bundle, `scan_release_secrets.py` PASS, `make_release_manifest.py` (`Alfred_0.1.0_x64-setup.exe`, 28,436,411 bytes, SHA-256 `EA905E2F26CF51B9538BD0CAF0C8E20DEF923A174A9068BBC4ED511A7DFF74BE`), and `SHA256SUMS.txt`.
+- **Tools contract suite (`py -3.12 -m pytest tools -q`):** **34 passed, 0 failed, 0 skipped** (sidecar freshness, secret scan, distribution contracts, and `makensis` uninstall hook execution all active and green).
+- **Real install → launch (scratch DB) → quit → uninstall → reinstall loop:**
+  1. Silent `/S` install succeeded (exit `0`), `verify_windows_install.ps1 -ExpectStopped` passed `10/10` (installed backend hash matches rebuilt sidecar byte-for-byte; installed NSIS-patched `alfred-desktop.exe` `522860D516A7F7F900E23EDF218F416F1473942CCA99AA77338D6B5C4DB45B31`).
+  2. Launched installed `%LOCALAPPDATA%\Alfred\alfred-desktop.exe` against isolated scratch DB (`ALFRED_DATABASE_PATH`): `desktop.log` recorded `desktop.start version=0.1.0 build=cdca5a15fdfe`, visible `'Tauri Window'` titled `'Alfred'` (`hwnd=0x2E02DC`), all initial frontend API calls (`/health`, `/api/analysis/progress?token=[redacted]`, `/api/emails`, `/api/emails/counts`, `/api/analysis/status`, `/api/accounts`) returned HTTP `200`, `0` unredacted secret hits, and `verify_windows_install.ps1 -ExpectRunning` passed `10/10`.
+  3. Graceful quit via `PostMessage(WM_CLOSE)` drove `POST /api/shutdown 200` -> `sidecar.exited exit=Some(0) requested=true` -> `shutdown.exited_cleanly`, passing `verify_windows_install.ps1 -ExpectStopped` (`10/10`).
+  4. Real `/S` uninstall completely removed `%LOCALAPPDATA%\Alfred`, Start Menu shortcut, `HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Alfred`, and all Alfred processes (`desktop=0`, `backend=0`) while leaving `%LOCALAPPDATA%\AlfredData\alfred.sqlite3` SHA-256 unchanged.
+  5. Reinstalled fresh `cdca5a1` build (`/S`) and confirmed `verify_windows_install.ps1 -ExpectStopped` `10/10` PASS and mailbox SHA-256 still identical (`7DF4E8FB...`).
+- **Remaining manual/external items:** Interactive Google OAuth sign-in in the user's browser and interactive GUI uninstall ("delete my data" checkbox) / clean GitHub Actions `release.yml` run on a fresh Windows VM or profile without existing host state.

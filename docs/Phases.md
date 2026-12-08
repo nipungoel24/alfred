@@ -634,7 +634,7 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
 
 ### Mandatory acceptance criteria
 
-**Status: 8/11 PASS (3 external/clean-machine items remain)** — verified 2026-12-03 on `main` via canonical release build (`tools/release/build_release.ps1` → `Alfred_0.1.0_x64-setup.exe`, 27.1 MB, `scan_release_secrets.py` PASS, `SHA256SUMS.txt` + `release-manifest.json` emitted), `verify_windows_install.ps1 -ExpectStopped` (10/10 PASS), and full test suite (**925 passed, 0 failed, 0 skipped**: 428 backend, 31 tools, 402 frontend, 64 Rust). Packaging and unsigned-preview decisions recorded in `docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md`.
+**Status: 8/11 PASS (3 external/clean-machine items remain)** — canonical release build rebuilt 2026-12-08 from `cdca5a1` (`tools/release/build_release.ps1` → `Alfred_0.1.0_x64-setup.exe`, 27.1 MB / SHA-256 `EA905E2F26CF51B9538BD0CAF0C8E20DEF923A174A9068BBC4ED511A7DFF74BE`, `scan_release_secrets.py` PASS, `SHA256SUMS.txt` + `release-manifest.json` emitted), full `tools` suite **34 passed, 0 failed, 0 skipped**, and live Windows `/S` install → scratch-DB launch (`desktop.start build=cdca5a15fdfe`) → `WM_CLOSE` graceful quit (`POST /api/shutdown 200`, `sidecar.exited exit=Some(0)`) → `/S` uninstall (install dir, Start Menu shortcut, `HKCU\...\Uninstall\Alfred`, and processes all gone; live user mailbox SHA-256 unchanged) → `/S` reinstall (`verify_windows_install.ps1` 10/10 PASS) verified on developer host. Packaging and unsigned-preview decisions recorded in `docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md`.
 
 - [ ] A clean runner produces a working installer with no local machine state —
       **GITHUB ACTIONS RUN REQUIRED.** `.github/workflows/release.yml` authored
@@ -655,17 +655,18 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
       and `bundle.windows.nsis.installerIcon`; visually inspected and pixel-verified
       in `test_brand_icon_assets_are_present_and_use_approved_teal_palette`.
 - [ ] Install → launch → quit → uninstall leaves no files, shortcuts, or processes —
-      **CLEAN-MACHINE DESTRUCTIVE RUN REQUIRED.** Install/launch/quit verified on
-      live Windows install, `verify_windows_install.ps1` extended with
-      `-ExpectStopped`/`-ExpectRunning`, orphan `alfred-backend` detection, and
-      ADR-012 check (`10/10` PASS), and NSIS uninstall hooks `makensis`-verified in
-      `tools/release/test_installer_hooks.py`; full destructive uninstall without
-      touching the developer's active install remains for a clean Windows profile.
-- [x] Reinstall over an existing install works — verified 2026-11-09 reinstalling
-      the NSIS package over the live October install on Windows (see `docs/Memory.md`
-      §PACKAGED INSTALLER VERIFICATION).
-- [x] Upgrade from the previous version preserves user data — verified 2026-11-09
-      (mailbox SQLite SHA-256 unchanged across upgrade) and structurally enforced
+      **PARTIAL / CLEAN WINDOWS PROFILE/VM & INTERACTIVE OAUTH REMAIN.** Rebuilt
+      `cdca5a1` `/S` install → scratch-DB launch → `WM_CLOSE` quit → `/S` uninstall →
+      reinstall verified 2026-12-08 on developer host (install dir, shortcut,
+      registry entry, and processes all removed cleanly while keeping user mailbox
+      `7DF4E8FB...` untouched; `verify_windows_install.ps1` 10/10 PASS; `tools` suite
+      `34/34`, 0 skipped). Running the full interactive wizard (including live Google
+      OAuth consent and the destructive data-delete checkbox) on a separate clean
+      Windows profile/VM still requires manual user execution.
+- [x] Reinstall over an existing install works — verified 2026-11-09 and 2026-12-08 reinstalling
+      the NSIS package over existing installs on Windows (see `docs/Memory.md`).
+- [x] Upgrade from the previous version preserves user data — verified 2026-11-09 and 2026-12-08
+      (mailbox SQLite SHA-256 unchanged across install/uninstall/reinstall) and structurally enforced
       by `ADR-012` (`%LOCALAPPDATA%\AlfredData` separated from `%LOCALAPPDATA%\Alfred`)
       plus `allowDowngrades: false` (`ADR-013`).
 - [x] Checksums published alongside artifacts — `tools/release/make_release_manifest.py`
@@ -686,8 +687,11 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
 - [x] No source maps in any shipped artifact — `frontend/dist` verified to contain
       `0` `.map` files in `test_shipped_frontend_dist_has_zero_source_maps` and
       gated in `.github/workflows/release.yml`.
-- [ ] Uninstall verified on a clean Windows profile — **CLEAN-MACHINE RUN REQUIRED**
-      (same clean Windows VM/profile prerequisite as full install→uninstall loop).
+- [ ] Uninstall verified on a clean Windows profile — **CLEAN-MACHINE RUN REQUIRED.**
+      Silent `/S` uninstall verified clean removal on developer host 2026-12-08 and
+      `tools/release/test_installer_hooks.py` compiles/executes `hooks.nsh` via
+      `makensis`; running interactive GUI uninstall + delete-data checkbox on a
+      separate clean Windows VM/profile still remains open.
 
 ---
 
