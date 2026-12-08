@@ -157,6 +157,20 @@ def test_release_workflow_exists_and_enforces_secret_free_checksummed_build():
     assert "SHA256SUMS.txt" in text
 
 
+def test_clean_vm_lifecycle_verifier_is_wired_into_release_workflow():
+    script_path = ROOT / "tools/release/verify_clean_vm_lifecycle.ps1"
+    assert script_path.exists(), "Clean-VM lifecycle verifier script missing"
+    script = script_path.read_text(encoding="utf-8")
+    assert "$AllowCleanProfileUninstall" in script
+    assert "alfred.sqlite3" in script
+    assert "verify_windows_install.ps1" in script
+    assert "uninstall.exe" in script
+
+    wf_text = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    assert "verify_clean_vm_lifecycle.ps1 -AllowCleanProfileUninstall" in wf_text
+    assert "test_installer_hooks.py" in wf_text
+
+
 def test_shipped_frontend_dist_has_zero_source_maps():
     dist = ROOT / "frontend/dist"
     if not dist.exists():
