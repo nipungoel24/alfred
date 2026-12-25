@@ -75,6 +75,18 @@ def format_checksums(entries: list[dict[str, object]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def sidecar_path(root: Path = ROOT) -> Path:
+    """Resolve the built backend sidecar across local and clean CI runner layouts."""
+    candidates = (
+        root / "desktop/src-tauri/target/release/alfred-backend.exe",
+        root / "desktop/src-tauri/binaries/alfred-backend-x86_64-pc-windows-msvc.exe",
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
 def build_manifest(root: Path = ROOT, conf_path: Path | None = None) -> dict[str, object]:
     product, version = load_release_identity(conf_path or (root / "desktop/src-tauri/tauri.conf.json"))
     return {
@@ -84,7 +96,7 @@ def build_manifest(root: Path = ROOT, conf_path: Path | None = None) -> dict[str
         "target": "x86_64-pc-windows-msvc",
         "configuration": "release",
         "desktop": file_entry(root / "desktop/src-tauri/target/release/alfred-desktop.exe", root),
-        "sidecar": file_entry(root / "desktop/src-tauri/target/release/alfred-backend.exe", root),
+        "sidecar": file_entry(sidecar_path(root), root),
         "installer": file_entry(installer_path(product, version, root), root),
     }
 

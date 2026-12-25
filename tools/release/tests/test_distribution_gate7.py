@@ -137,6 +137,23 @@ def test_release_manifest_reads_version_from_tauri_conf_not_hardcoded(tmp_path):
     assert f"{manifest['installer']['sha256']}  Alfred_9.8.7_x64-setup.exe" in checksums
 
 
+def test_release_manifest_resolves_canonical_binaries_sidecar_on_clean_runner(tmp_path):
+    fake_conf = tmp_path / "desktop/src-tauri/tauri.conf.json"
+    fake_conf.parent.mkdir(parents=True)
+    fake_conf.write_text(json.dumps({"productName": "Alfred", "version": "9.8.7"}), encoding="utf-8")
+
+    desktop = tmp_path / "desktop/src-tauri/target/release/alfred-desktop.exe"
+    sidecar = tmp_path / "desktop/src-tauri/binaries/alfred-backend-x86_64-pc-windows-msvc.exe"
+    installer = tmp_path / "desktop/src-tauri/target/release/bundle/nsis/Alfred_9.8.7_x64-setup.exe"
+    for p, content in ((desktop, b"desk"), (sidecar, b"side"), (installer, b"inst")):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(content)
+
+    manifest = manifest_mod.build_manifest(root=tmp_path, conf_path=fake_conf)
+    assert manifest["sidecar"]["filename"] == "alfred-backend-x86_64-pc-windows-msvc.exe"
+    assert manifest["sidecar"]["path"] == "desktop/src-tauri/binaries/alfred-backend-x86_64-pc-windows-msvc.exe"
+
+
 def test_verify_windows_install_script_enforces_orphan_and_process_checks():
     script = (ROOT / "tools/release/verify_windows_install.ps1").read_text(encoding="utf-8")
     assert "-ExpectStopped" in script

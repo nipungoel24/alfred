@@ -7,6 +7,9 @@ updates:
     open-pull-requests-limit: 5
     groups:
       backend-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"
 
@@ -17,6 +20,9 @@ updates:
     open-pull-requests-limit: 5
     groups:
       frontend-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"
 
@@ -27,6 +33,9 @@ updates:
     open-pull-requests-limit: 5
     groups:
       tauri-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"
 
@@ -37,5 +46,8 @@ updates:
     open-pull-requests-limit: 5
     groups:
       github-actions:
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"

@@ -157,6 +157,16 @@ for ($i = 0; $i -lt 70; $i++) {
 }
 
 if (-not $readyObserved -or $mainHwnd -eq [IntPtr]::Zero) {
+  $diagDesktop = @(Get-Process -Name 'alfred-desktop' -ErrorAction SilentlyContinue).Count
+  $diagBackend = @(Get-Process -Name 'alfred-backend' -ErrorAction SilentlyContinue).Count
+  $diagDb = Test-Path -LiteralPath $dbPath
+  Write-Host "Diagnostics: desktopProcs=$diagDesktop backendProcs=$diagBackend dbExists=$diagDb mainHwnd=$mainHwnd"
+  if (Test-Path -LiteralPath $desktopLog) {
+    Write-Host "=== Last 40 lines of desktop.log ==="
+    Get-Content -LiteralPath $desktopLog | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
+  } else {
+    Write-Host "desktop.log does not exist at $desktopLog"
+  }
   throw 'Launched Alfred did not reveal window and reach /health 200 on clean profile in time.'
 }
 
