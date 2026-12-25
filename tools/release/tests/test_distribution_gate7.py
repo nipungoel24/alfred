@@ -231,6 +231,8 @@ def test_repository_governance_and_ci_contracts():
     assert "publish-github-release:" in release_text
     assert "startsWith(github.ref, 'refs/tags/v')" in release_text
     assert "contents: write" in release_text
+    assert "GH_REPO:" in release_text
+    assert '-R "$GH_REPO"' in release_text
     assert "gh release create" in release_text
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

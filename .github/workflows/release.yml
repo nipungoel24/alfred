@@ -130,6 +130,7 @@ jobs:
       - name: Publish GitHub Release with installer, manifest, and checksums
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           mapfile -t ASSETS < <(find release-assets -type f | sort)
@@ -141,10 +142,10 @@ jobs:
           if [[ "$TAG" == *-* ]]; then
             PRERELEASE_FLAG="--prerelease"
           fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          if gh release view "$TAG" -R "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" -R "$GH_REPO" --clobber
           else
-            gh release create "$TAG" "${ASSETS[@]}" \
+            gh release create "$TAG" "${ASSETS[@]}" -R "$GH_REPO" \
               --title "Alfred $TAG (Windows x64)" \
               --generate-notes \
               $PRERELEASE_FLAG
