@@ -225,7 +225,7 @@ Google credentials (system-browser OAuth). Nothing below is ticked on the streng
       `ollama_installed: false` branch.
 - [x] On a machine with Ollama stopped, Alfred offers to start it and does —
       **VERIFIED live on Windows.** Verified 2026-10-11: with Ollama stopped,
-      `_try_auto_start` launched `C:\Users\Nipun\AppData\Local\Programs\Ollama\ollama.exe serve`
+      `_try_auto_start` launched `%LOCALAPPDATA%\Programs\Ollama\ollama.exe serve`
       with window-less detached flags, polled and reached a healthy response within
       24.1s, queried live tags (6 models), ran the synthetic smoke test to reach
       `READY`, and cleanly terminated the test process. Tested unit coverage in
@@ -567,12 +567,12 @@ explicitly accepted with a reason.
 Nothing exists today. Verified: no site framework config, no site directory, no tracked
 YAML, and the only frontend is the application.
 
-### Decision required first
-A static site needs a home. Options: a `website/` workspace in this repository, or a
-separate repository. **Recommendation: a separate repository.** The application
-repository should not carry a marketing site, its analytics, its build, and its
-deployment. This needs an owner decision before work starts, and Phase 6 does not begin
-until it is made.
+### Decision recorded
+**Accepted on 2026-12-03 via [ADR-009](decisions/ADR-009-website-in-separate-repository.md):**
+the public marketing website will live in a **separate repository** outside
+`nipungoel24/alfred`, keeping this repository focused strictly on the desktop
+application, backend, shell, tests, and engineering documentation (and enforcing
+`ADR-008` analytics isolation structurally). Gate 6 remains deferred to that repo.
 
 ### Page policy
 The list below is a **ceiling, not a quota.** A page ships only with real content.

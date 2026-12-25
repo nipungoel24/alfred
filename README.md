@@ -8,9 +8,14 @@
 
 **A local-first Gmail command center for Windows.**
 
-[Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Architecture Decisions](docs/decisions/README.md) · [Product Requirements](docs/PRD.md) · [License](LICENSE)
+[Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Architecture Decisions](docs/decisions/README.md) · [Product Requirements](docs/PRD.md) · [License](LICENSE)
 
 Alfred keeps a local mirror of your Gmail mailbox and uses a local Ollama model to help surface what matters: summaries, priority, replies needed, tasks, deadlines, search, and briefing-style views.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/alfred-dark.png">
+  <img alt="Alfred Mail Workspace" src="docs/assets/alfred-light.png" width="100%">
+</picture>
 
 > [!WARNING]
 > **Alpha / Preview software**
@@ -47,6 +52,16 @@ There are currently **no official GitHub Release assets** for Alfred. Until a si
 - Provides resizable Mail / Reader / Intelligence panes with persisted layout.
 - Opens safe `http`, `https`, `mailto`, and `tel` links through the system application.
 - Generates reply suggestions locally, but does **not** send email.
+
+## Screenshots
+
+*Rendered with synthetic demo mailbox data.*
+
+### Light mode
+![Alfred Mail Workspace — Light mode](docs/assets/alfred-light.png)
+
+### Dark mode
+![Alfred Mail Workspace — Dark mode](docs/assets/alfred-dark.png)
 
 ## Before you install
 
@@ -124,7 +139,7 @@ Alfred currently expects each source builder/tester to provide their own Google 
 4. Configure the OAuth consent screen for your project.
 5. Create an OAuth client of type **Desktop app**.
 6. If your consent screen is still in testing mode, add the Gmail account(s) you intend to test as test users.
-7. Copy the OAuth client ID. If Google supplied a client secret, copy that as well.
+7. Copy the **OAuth client ID**. (You do not need a client secret for Alfred's Desktop-app PKCE flow; see [ADR-010](docs/decisions/ADR-010-google-oauth-no-client-secret.md).)
 
 Alfred currently requests:
 
@@ -150,10 +165,9 @@ OLLAMA_MODEL=qwen3:4b
 ALFRED_HOST=127.0.0.1
 ALFRED_PORT=8765
 GMAIL_CLIENT_ID=YOUR_GOOGLE_DESKTOP_CLIENT_ID
-GMAIL_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET_IF_PROVIDED
 ```
 
-`GMAIL_CLIENT_ID` is required for Gmail OAuth. `GMAIL_CLIENT_SECRET` may be left empty when your Google Desktop client does not require/provide one.
+`GMAIL_CLIENT_ID` is all that is required for Gmail OAuth (PKCE). Do **not** set `GMAIL_CLIENT_SECRET` when running `tools/release/build_release.ps1` or `backend/build_sidecar.py` — packaged builds intentionally refuse any client secret and fail closed ([ADR-010](docs/decisions/ADR-010-google-oauth-no-client-secret.md)).
 
 Do **not** commit `backend/.env` or real OAuth credentials.
 
@@ -455,17 +469,17 @@ Alfred searches its **local synchronized cache**. Confirm the relevant account/h
 - Local-model classifications, tasks, deadlines, and drafts can be wrong; always verify important output against the source message.
 - No official GitHub Release binary is currently published.
 - Preview installers are unsigned ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)); SHA-256 checksums (`SHA256SUMS.txt`) are generated alongside every build.
-- Branch protection / required CI merge gates and clean-machine uninstall verification are still pending before a public production release.
+- Branch protection / required CI merge gates are not yet enabled on `main`, and the clean-runner `.github/workflows/release.yml` pipeline (which runs `tools/release/verify_clean_vm_lifecycle.ps1`, `makensis` hook tests, and tagged GitHub Release publishing) is still awaiting its first GitHub Actions execution.
 
 ## What should happen before a public production release
 
 At minimum, Alfred should have:
 
-- a verified clean-runner GitHub Actions release build (`.github/workflows/release.yml` with `GMAIL_CLIENT_ID`);
+- a verified first run of `.github/workflows/release.yml` on GitHub Actions `windows-latest` with `GMAIL_CLIENT_ID` (producing the installer, manifest, checksums, and clean-VM lifecycle verification pass);
 - required CI checks and branch protection on `main`;
 - Authenticode code signing for Windows releases (or explicit preview distribution notice per [ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md));
 - a deliberate Google OAuth production/verification strategy;
-- tested installer install → launch → quit → uninstall behavior on a clean Windows profile;
+- interactive GUI uninstall (*delete my data* checkbox) and live OAuth verification on a clean Windows profile;
 - broader real-world testing across Windows machines, Gmail accounts, mailbox sizes, and failure scenarios.
 
 ---
@@ -491,5 +505,6 @@ An earlier Streamlit/LangGraph prototype remains in legacy paths (`src/`, `confi
 ## Contributing & Security
 
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, coding standards, and verification commands across Python, TypeScript, and Rust.
+- **Code of Conduct:** See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations and private reporting guidance.
 - **Security:** See [SECURITY.md](SECURITY.md) for Alfred's security architecture, Windows DPAPI threat model, and private vulnerability reporting.
 - **Bug reports:** Use the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.yml) and include the Alfred build ID from **Settings → About**, Windows version, and redacted logs. Never attach OAuth tokens, credentials, raw private email content, or your live Alfred SQLite database to a public issue.

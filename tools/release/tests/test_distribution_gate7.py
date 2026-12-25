@@ -185,6 +185,10 @@ def test_repository_governance_and_ci_contracts():
         "SECURITY.md",
         "CHANGELOG.md",
         "CONTRIBUTING.md",
+        "CODE_OF_CONDUCT.md",
+        ".gitattributes",
+        "docs/assets/alfred-light.png",
+        "docs/assets/alfred-dark.png",
         "pyproject.toml",
         "docs/decisions/README.md",
         ".github/CODEOWNERS",
@@ -200,6 +204,17 @@ def test_repository_governance_and_ci_contracts():
     ci_text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "npm --prefix frontend run build" in ci_text
     assert "ruff check backend tools" in ci_text
+    assert "permissions:" in ci_text and "contents: read" in ci_text
+    assert "generate_knowledge_graph.py --check" in ci_text
+
+    dependabot_text = (ROOT / ".github/dependabot.yml").read_text(encoding="utf-8")
+    assert "groups:" in dependabot_text
+
+    release_text = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    assert "publish-github-release:" in release_text
+    assert "startsWith(github.ref, 'refs/tags/v')" in release_text
+    assert "contents: write" in release_text
+    assert "gh release create" in release_text
 
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "Keep a Changelog" in changelog
@@ -213,6 +228,8 @@ def test_governance_markdown_docs_have_zero_broken_local_links():
         "SECURITY.md",
         "CHANGELOG.md",
         "CONTRIBUTING.md",
+        "CODE_OF_CONDUCT.md",
+        "docs/GMAIL_SETUP.md",
         "docs/decisions/README.md",
     )
     broken: list[str] = []

@@ -4,8 +4,9 @@ import pandas as pd
 from data_loader import clean_and_load_emails
 
 # 1. Setup Paths
-INPUT_PATH = r"C:\Kaam_Dhanda\AssistfAI\data\dataset_emails - Sheet1.csv"
-OUTPUT_PATH = r"C:\Kaam_Dhanda\AssistfAI\Data_clean\cleaned_emails_export.csv"
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_PATH = os.path.join(_REPO_ROOT, "data", "dataset_emails - Sheet1.csv")
+OUTPUT_PATH = os.path.join(_REPO_ROOT, "Data_clean", "cleaned_emails_export.csv")
 
 def run_test_and_export():
     print(f"📂 Reading Raw File: {INPUT_PATH}")

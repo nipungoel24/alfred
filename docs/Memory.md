@@ -152,7 +152,7 @@ Ollama itself is left running after Alfred quits. That is deliberate: Alfred doe
 not own the shared server exclusively, which is also why
 `CREATE_NEW_PROCESS_GROUP` is kept.
 
-One process note for future runs: `C:\Kaam_Dhanda\alfred\desktop\src-tauri\target\
+One process note for future runs: `<repo>\desktop\src-tauri\target\
 release\alfred-desktop.exe` was still the 2026-10-12 build after the merge, because
 merging source does not rebuild. A verification run must name the binary it tested
 and print its timestamp; the first attempt on 2026-11-09 silently exercised the
@@ -1567,3 +1567,15 @@ Rebuilt the canonical Windows NSIS installer from `HEAD` (`cdca5a1`) and ran the
   5. Reinstalled fresh `cdca5a1` build (`/S`) and confirmed `verify_windows_install.ps1 -ExpectStopped` `10/10` PASS and mailbox SHA-256 still identical (`7DF4E8FB...`).
 - **Remaining manual/external items:** Interactive Google OAuth sign-in in the user's browser and interactive GUI uninstall ("delete my data" checkbox) / clean GitHub Actions `release.yml` run on a fresh Windows VM or profile without existing host state.
 - **Automated clean-VM gating added in `.github/workflows/release.yml`:** Added `tools/release/verify_clean_vm_lifecycle.ps1` (guarded by `-AllowCleanProfileUninstall` and absence of pre-existing `%LOCALAPPDATA%\Alfred` / `alfred.sqlite3`) and wired both `verify_clean_vm_lifecycle.ps1 -AllowCleanProfileUninstall` and `pytest tools/release/test_installer_hooks.py -q` into the `windows-latest` release workflow (pinned by `test_distribution_gate7.py`, `35` passed / `0` skipped).
+
+---
+
+## GITHUB REPOSITORY POLISH & WORKFLOW HARDENING — 2026-12-25
+
+Completed all in-repo GitHub polish, documentation alignment, screenshot additions, and CI/release workflow hardening items on `main`:
+
+- **Screenshots & governance:** Added verified synthetic-data `1280x850` Light and Dark Mail workspace screenshots (`docs/assets/alfred-light.png`, `docs/assets/alfred-dark.png`) embedded in `README.md` (adaptive `<picture>` hero + Screenshots section), added Contributor Covenant v2.1 `CODE_OF_CONDUCT.md`, and added `.gitattributes` (LF default; CRLF for `.ps1`/`.bat`/`.cmd`/`.nsh`; binary rules).
+- **`ADR-010` & `ADR-012` doc alignment + path hygiene:** Updated `.env.example`, `docs/GMAIL_SETUP.md`, and `README.md` to use `backend/.env`, `GMAIL_CLIENT_ID` only (no client secret for PKCE/packaged builds), and `%LOCALAPPDATA%\AlfredData\alfred.sqlite3`. Updated `CHANGELOG.md` (recording `cdca5a1`, `8dcd881`, `6388d04`, and this pass) and `docs/Phases.md` (Gate 6 `ADR-009` accepted `2026-12-03`). Removed hardcoded personal paths from `docs/Phases.md`, `docs/Memory.md`, `docs/VISUAL-QA-PHASE1.md`, and legacy `Data_clean/test_parser.py` (leaving only `FORBIDDEN_RUNTIME_PATHS` in `tools/release/check_windows_deployment.py`).
+- **CI, release & Dependabot hardening:** Grouped weekly updates per ecosystem in `.github/dependabot.yml`; added top-level `permissions: contents: read` and `generate_knowledge_graph.py --check` to `.github/workflows/ci.yml`; added `publish-github-release` job (`refs/tags/v*`, `contents: write`, `gh release create`/`upload`) to `.github/workflows/release.yml`. Extended `tools/release/tests/test_distribution_gate7.py` to pin all new governance files, screenshots, links, and workflow contracts.
+- **Verification:** `py -3.12 -m ruff check backend tools` clean; `py -3.12 -m pytest tools -q` **35 passed, 0 failed, 0 skipped**; YAML validation passed for `ci.yml`, `release.yml`, and `dependabot.yml`; `py -3.12 tools/docs/generate_knowledge_graph.py --check` OK; personal-path grep matched only `tools/release/check_windows_deployment.py:17`.
+- **Remaining owner actions on GitHub web UI:** Add repo About description/topics, enable branch protection on `main`, triage the 19 pre-existing Dependabot PRs, and trigger the first `release.yml` clean-runner workflow run (external desktop Chrome cannot be automated here without `chrome-devtools-mcp --autoConnect`).

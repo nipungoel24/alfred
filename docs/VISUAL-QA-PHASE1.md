@@ -966,7 +966,7 @@ The failure screen was captured after the health timeout. It reads:
 - "Alfred couldn't start"
 - guidance: *"Alfred took too long to finish starting. Your mail and settings are untouched. Try again."*
 - **Diagnostic code: `STARTUP_TIMEOUT`**
-- Log file: `C:\Users\Nipun\AppData\Local\AlfredData\logs\desktop.log` (correct)
+- Log file: `%LOCALAPPDATA%\AlfredData\logs\desktop.log` (correct)
 - "Try again" button present
 
 The actual cause was a hung backend, for which the shell has a precise code and

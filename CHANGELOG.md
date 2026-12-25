@@ -31,7 +31,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Documented NSIS-only Windows packaging and unsigned preview checksum policy (`ADR-014`).
   - Canonical build pipeline (`tools/release/build_release.ps1`) emitting single-source `release-manifest.json` and `SHA256SUMS.txt`, extended `tools/release/verify_windows_install.ps1` (orphan process & ADR-012 checks), and GitHub Actions CI (`.github/workflows/ci.yml`) + Windows release workflow (`.github/workflows/release.yml`).
 - **Governance & documentation:**
-  - Architecture Decision Records (`docs/decisions/ADR-001` through `ADR-014`), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and automated Obsidian knowledge-graph generation.
+  - Architecture Decision Records (`docs/decisions/ADR-001` through `ADR-014`), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), `.gitattributes`, and automated Obsidian knowledge-graph generation.
+  - Light and Dark Mail workspace screenshots in [README.md](README.md) (`docs/assets/alfred-light.png`, `docs/assets/alfred-dark.png`) and `ADR-010` / `ADR-012` alignment across [README.md](README.md), [docs/GMAIL_SETUP.md](docs/GMAIL_SETUP.md), and [.env.example](.env.example).
+
+### Changed
+- **Desktop UI craft redesign & live E2E QA fixes (`cdca5a1`, `8dcd881`):**
+  - Redesigned window chrome, sidebar rail, tonal Light/Dark surface ladders (`--bg-rail`, `--bg-rail-active`), unified `Inbox | All Mail` scope switcher, single-row category tabs, borderless reader canvas, and docked Intelligence panel; added workspace UI craft skill (`.agents/skills/alfred-desktop-ui-craft/SKILL.md`) and `frontend/AGENTS.md`.
+  - Fixed 8 live E2E defects: JSON `Content-Type` header default, linkifier span offset & modern TLD/`tel:` support, `qwen3:4b` `<think>` reasoning stripping + draft Copy action, balanced Intelligence pane toggle, virtualizer callback-ref remounting, human-readable `formatDueDate` formatting, auto-enqueue of unanalyzed inbox messages + **Analyse now** button, and collapsed-rail accessible names.
+- **CI, release automation & Dependabot (`6388d04` and follow-up hardening):**
+  - Added `tools/release/verify_clean_vm_lifecycle.ps1` (guarded by `-AllowCleanProfileUninstall`) and `makensis` uninstall-hook verification to `.github/workflows/release.yml`, plus automatic tagged GitHub Release publishing (`publish-github-release` on `refs/tags/v*`).
+  - Added least-privilege `permissions: contents: read` and `generate_knowledge_graph.py --check` to `.github/workflows/ci.yml`, and grouped weekly updates in `.github/dependabot.yml`.
 
 ---
 

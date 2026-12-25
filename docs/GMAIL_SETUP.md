@@ -37,14 +37,14 @@ To connect Gmail to Alfred, you must create a Developer Project on Google Cloud.
 3. Set the **Application type** to **Desktop app** (Installed application).
 4. Set the **Name** to `Alfred Desktop Client`.
 5. Click **Create**.
-6. Google will generate your **Client ID** and a **Client Secret**. (Note: For Desktop app credentials, Google dynamically permits loopback redirects on any port to `http://127.0.0.1` automatically, so you do not need to register authorized redirect URIs in the console!).
-7. Copy your **Client ID** and **Client Secret**.
+6. Google will generate your **Client ID** (and may display a client secret). Per [ADR-010](decisions/ADR-010-google-oauth-no-client-secret.md), Alfred uses OAuth 2.0 + PKCE for Desktop apps and **does not use or ship a client secret**. (Note: For Desktop app credentials, Google dynamically permits loopback redirects on any port to `http://127.0.0.1` automatically, so you do not need to register authorized redirect URIs in the console.)
+7. Copy your **Client ID** only.
 
 ---
 
 ## 2. Alfred Local Configuration
 
-Create or update the `.env` file in your repository root directory (where `backend/` and `frontend/` folders are located):
+Create or update **`backend/.env`** (matching [README.md](../README.md)):
 
 ```env
 OLLAMA_BASE_URL=http://127.0.0.1:11434
@@ -52,10 +52,11 @@ OLLAMA_MODEL=qwen3:4b
 ALFRED_HOST=127.0.0.1
 ALFRED_PORT=8765
 
-# Gmail OAuth Credentials (obtained in Step 4 above)
+# Gmail OAuth Client ID (obtained in Step 4 above; no client secret needed per ADR-010)
 GMAIL_CLIENT_ID=your_client_id_here.apps.googleusercontent.com
-GMAIL_CLIENT_SECRET=your_client_secret_here
 ```
+
+Do **not** set `GMAIL_CLIENT_SECRET` when building packaged installers — `backend/build_sidecar.py` and `tools/release/build_release.ps1` fail closed if a client secret is present in the build environment.
 
 Restart Alfred. Navigate to the **Accounts** screen in Alfred, and click **Connect Gmail Account** to start sync!
 
