@@ -4,9 +4,11 @@ All notable changes to Alfred are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> **Note:** Alfred is currently pre-release alpha software (`0.1.0` on `main`). No official GitHub Release binary has been published yet; build from source using `tools/release/build_release.ps1` as documented in [README.md](README.md).
+> **Note:** Alfred is currently pre-release alpha software (`0.1.0-alpha.1`). An unsigned Windows x64 pre-release installer (`Alfred_0.1.0_x64-setup.exe`, `SHA256SUMS.txt`, and `release-manifest.json`) is published on [GitHub Releases](https://github.com/nipungoel24/alfred/releases); you can also build from source using `tools/release/build_release.ps1` as documented in [README.md](README.md).
 
-## [Unreleased] — 0.1.0 Alpha
+## [Unreleased]
+
+## [0.1.0-alpha.1] — 2026-12-25
 
 ### Added
 - **Desktop shell & startup reliability (Gate 1):**
@@ -40,7 +42,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Fixed 8 live E2E defects: JSON `Content-Type` header default, linkifier span offset & modern TLD/`tel:` support, `qwen3:4b` `<think>` reasoning stripping + draft Copy action, balanced Intelligence pane toggle, virtualizer callback-ref remounting, human-readable `formatDueDate` formatting, auto-enqueue of unanalyzed inbox messages + **Analyse now** button, and collapsed-rail accessible names.
 - **CI, release automation & Dependabot (`6388d04` and follow-up hardening):**
   - Added `tools/release/verify_clean_vm_lifecycle.ps1` (guarded by `-AllowCleanProfileUninstall`) and `makensis` uninstall-hook verification to `.github/workflows/release.yml`, plus automatic tagged GitHub Release publishing (`publish-github-release` on `refs/tags/v*`).
-  - Added least-privilege `permissions: contents: read` and `generate_knowledge_graph.py --check` to `.github/workflows/ci.yml`, and grouped weekly updates in `.github/dependabot.yml`.
+  - Added least-privilege `permissions: contents: read` and `generate_knowledge_graph.py --check` to `.github/workflows/ci.yml`, and grouped weekly `minor`/`patch` updates in `.github/dependabot.yml`.
+- **Dependency hygiene & security fixes:**
+  - Removed unused `tauri-cli` from `desktop/src-tauri/Cargo.toml` `[dev-dependencies]` (explicitly declaring `tokio` `macros`/`rt` for unit tests), eliminating transitive `zip`, `rsa`, `rustls`, and `rustls-webpki` alerts on Windows.
+  - Declared `@types/node` explicitly in `frontend/package.json` `devDependencies` and updated `minimatch` to `11.0.23` (`GHSA-3924-r96c-gp9w`).
 
 ---
 

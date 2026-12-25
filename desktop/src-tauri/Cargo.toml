@@ -30,7 +30,9 @@ getrandom = "0.2"
 tokio = { version = "1", features = ["sync", "time"] }
 
 [dev-dependencies]
-tauri-cli = { version = "2", features = [] }
+# `#[tokio::test]` lives behind `macros` + `rt` (previously enabled only transitively
+# by the removed `tauri-cli` dev-dependency).
+tokio = { version = "1", features = ["macros", "rt"] }
 # `tauri::test::mock_app()` lives behind this feature (tauri 2.11.5
 # src/lib.rs:1098, `#[cfg(any(test, feature = "test"))]`). It is a
 # dev-dependency only, so no production build gains the mock runtime.

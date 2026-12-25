@@ -32,11 +32,11 @@ Alfred keeps a local mirror of your Gmail mailbox and uses a local Ollama model 
 | AI | Local Ollama, default model `qwen3:4b` |
 | Local storage | SQLite |
 | Multi-account | Supported |
-| Public binary release | **Not published yet** |
-| Installer signing | **Unsigned preview build** |
+| Public binary release | **Unsigned alpha pre-release (`v0.1.0-alpha.1`)** on [GitHub Releases](https://github.com/nipungoel24/alfred/releases) |
+| Installer signing | **Unsigned preview build** (SHA-256 checksums published) |
 | Stability | **Alpha / active development** |
 
-There are currently **no official GitHub Release assets** for Alfred. Until a signed/public release is published, the supported way for an external tester to obtain the current app is to **build the Windows installer from source** using the instructions below.
+An **unsigned Windows x64 alpha pre-release installer** (`Alfred_0.1.0_x64-setup.exe`, `SHA256SUMS.txt`, and `release-manifest.json`), built and clean-VM lifecycle-verified through `.github/workflows/release.yml`, is published on [GitHub Releases](https://github.com/nipungoel24/alfred/releases). You can also **build the Windows installer from source** using the instructions below.
 
 ## What Alfred currently does
 
@@ -65,13 +65,11 @@ There are currently **no official GitHub Release assets** for Alfred. Until a si
 
 ## Before you install
 
-### For a future packaged release
+### For the alpha pre-release installer
 
-When an official release is eventually published, installation should be as simple as downloading the Windows installer, running it, installing Ollama, and connecting Gmail.
+Download `Alfred_0.1.0_x64-setup.exe`, `SHA256SUMS.txt`, and `release-manifest.json` from [GitHub Releases](https://github.com/nipungoel24/alfred/releases), verify the SHA-256 checksum before running, install Ollama with `qwen3:4b`, and connect Gmail. Preview installers are currently **unsigned** ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)), so Windows SmartScreen may show an unknown-publisher prompt.
 
-That public distribution path is **not ready yet**. The repository currently has no published GitHub Release installer, and preview installers are unsigned.
-
-### For the current alpha
+### Building from source
 
 To build Alfred yourself you need:
 
@@ -467,15 +465,13 @@ Alfred searches its **local synchronized cache**. Confirm the relevant account/h
 - No Gmail sending/modification; Alfred uses read-only Gmail access (`gmail.readonly`).
 - Ollama is an external prerequisite for AI features.
 - Local-model classifications, tasks, deadlines, and drafts can be wrong; always verify important output against the source message.
-- No official GitHub Release binary is currently published.
-- Preview installers are unsigned ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)); SHA-256 checksums (`SHA256SUMS.txt`) are generated alongside every build.
-- Branch protection (`main`, 4 required CI checks) is enabled and the clean-runner `.github/workflows/release.yml` build + automated clean-VM lifecycle (`tools/release/verify_clean_vm_lifecycle.ps1`) + `makensis` uninstall-hook tests have passed on GitHub Actions `windows-latest` (run `51752266269`), though no public GitHub Release tag has been published yet.
+- Preview builds are **unsigned alpha pre-releases** ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)); SHA-256 checksums (`SHA256SUMS.txt`) and `release-manifest.json` are published alongside every release build.
+- Branch protection (`main`, 4 required CI checks) is enabled and `.github/workflows/release.yml` (secret-free build, `scan_release_secrets.py`, `make_release_manifest.py`, `verify_clean_vm_lifecycle.ps1`, and `makensis` hooks) is verified on GitHub Actions `windows-latest`.
 
 ## What should happen before a public production release
 
 At minimum, Alfred should have:
 
-- a tagged pre-release / public GitHub Release (e.g., `v0.1.0-alpha.1`) published through `.github/workflows/release.yml`;
 - Authenticode code signing for Windows releases (or explicit preview distribution notice per [ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md));
 - a deliberate Google OAuth production/verification strategy (plus Gate 5.12 legacy secret rotation);
 - interactive GUI uninstall (*delete my data* checkbox) and live browser Google OAuth verification on a clean Windows profile;
