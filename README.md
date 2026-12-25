@@ -469,17 +469,16 @@ Alfred searches its **local synchronized cache**. Confirm the relevant account/h
 - Local-model classifications, tasks, deadlines, and drafts can be wrong; always verify important output against the source message.
 - No official GitHub Release binary is currently published.
 - Preview installers are unsigned ([ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md)); SHA-256 checksums (`SHA256SUMS.txt`) are generated alongside every build.
-- Branch protection / required CI merge gates are not yet enabled on `main`, and the clean-runner `.github/workflows/release.yml` pipeline (which runs `tools/release/verify_clean_vm_lifecycle.ps1`, `makensis` hook tests, and tagged GitHub Release publishing) is still awaiting its first GitHub Actions execution.
+- Branch protection (`main`, 4 required CI checks) is enabled and the clean-runner `.github/workflows/release.yml` build + automated clean-VM lifecycle (`tools/release/verify_clean_vm_lifecycle.ps1`) + `makensis` uninstall-hook tests have passed on GitHub Actions `windows-latest` (run `51752266269`), though no public GitHub Release tag has been published yet.
 
 ## What should happen before a public production release
 
 At minimum, Alfred should have:
 
-- a verified first run of `.github/workflows/release.yml` on GitHub Actions `windows-latest` with `GMAIL_CLIENT_ID` (producing the installer, manifest, checksums, and clean-VM lifecycle verification pass);
-- required CI checks and branch protection on `main`;
+- a tagged pre-release / public GitHub Release (e.g., `v0.1.0-alpha.1`) published through `.github/workflows/release.yml`;
 - Authenticode code signing for Windows releases (or explicit preview distribution notice per [ADR-014](docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md));
-- a deliberate Google OAuth production/verification strategy;
-- interactive GUI uninstall (*delete my data* checkbox) and live OAuth verification on a clean Windows profile;
+- a deliberate Google OAuth production/verification strategy (plus Gate 5.12 legacy secret rotation);
+- interactive GUI uninstall (*delete my data* checkbox) and live browser Google OAuth verification on a clean Windows profile;
 - broader real-world testing across Windows machines, Gmail accounts, mailbox sizes, and failure scenarios.
 
 ---

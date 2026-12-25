@@ -634,15 +634,18 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
 
 ### Mandatory acceptance criteria
 
-**Status: 8/11 PASS (3 external/clean-machine items remain)** — canonical release build rebuilt 2026-12-08 from `cdca5a1` (`tools/release/build_release.ps1` → `Alfred_0.1.0_x64-setup.exe`, 27.1 MB / SHA-256 `EA905E2F26CF51B9538BD0CAF0C8E20DEF923A174A9068BBC4ED511A7DFF74BE`, `scan_release_secrets.py` PASS, `SHA256SUMS.txt` + `release-manifest.json` emitted), full `tools` suite **34 passed, 0 failed, 0 skipped**, and live Windows `/S` install → scratch-DB launch (`desktop.start build=cdca5a15fdfe`) → `WM_CLOSE` graceful quit (`POST /api/shutdown 200`, `sidecar.exited exit=Some(0)`) → `/S` uninstall (install dir, Start Menu shortcut, `HKCU\...\Uninstall\Alfred`, and processes all gone; live user mailbox SHA-256 unchanged) → `/S` reinstall (`verify_windows_install.ps1` 10/10 PASS) verified on developer host. Packaging and unsigned-preview decisions recorded in `docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md`.
+**Status: 9/11 PASS (2 partial/manual GUI criteria remain)** — clean-runner GitHub Actions release build **verified 2026-12-25** on `windows-latest` (`release.yml` run `51752266269`, commit `9196e33`, artifact `alfred-windows-x64-nsis` = `22,723,249` bytes: secret-free PyInstaller sidecar, zero source maps, `cargo tauri build` NSIS installer, `scan_release_secrets.py` PASS, `make_release_manifest.py`, `verify_clean_vm_lifecycle.ps1 -AllowCleanProfileUninstall` PASS, `test_installer_hooks.py` via `makensis` PASS). Earlier local canonical build rebuilt 2026-12-08 from `cdca5a1` (`Alfred_0.1.0_x64-setup.exe`, 27.1 MB / SHA-256 `EA905E2F26CF51B9538BD0CAF0C8E20DEF923A174A9068BBC4ED511A7DFF74BE`, `scan_release_secrets.py` PASS) and verified live `/S` install → scratch-DB launch → `WM_CLOSE` quit → `/S` uninstall → `/S` reinstall (`verify_windows_install.ps1` 10/10 PASS; user mailbox SHA-256 unchanged). Packaging and unsigned-preview decisions recorded in `docs/decisions/ADR-014-windows-distribution-nsis-and-signing.md`.
 
-- [ ] A clean runner produces a working installer with no local machine state —
-      **GITHUB ACTIONS RUN REQUIRED.** `.github/workflows/release.yml` authored
-      and contract-tested in `tools/release/tests/test_distribution_gate7.py`
-      (secret-free sidecar build, zero source maps check, `cargo tauri build`,
-      `scan_release_secrets.py`, `make_release_manifest.py`, artifact upload);
-      requires triggering on GitHub Actions `windows-latest` with repository
-      variable `GMAIL_CLIENT_ID` configured.
+- [x] A clean runner produces a working installer with no local machine state —
+      **VERIFIED 2026-12-25 on GitHub Actions `windows-latest`.** Run
+      [`51752266269`](https://github.com/nipungoel24/alfred/actions/runs/51752266269)
+      on commit `9196e33` (using repository variable `GMAIL_CLIENT_ID`) passed every
+      step end-to-end: secret-free sidecar build, freshness check, `cargo tauri build`,
+      zero source maps, `scan_release_secrets.py`, `make_release_manifest.py` (fixed to
+      resolve `binaries/alfred-backend-x86_64-pc-windows-msvc.exe` when
+      `target/release/alfred-backend.exe` is absent), automated clean-VM install/launch/
+      quit/uninstall, `makensis` uninstall-hook tests, and uploaded artifact
+      `alfred-windows-x64-nsis` (`22,723,249` bytes, `expired=false`).
 - [x] Publisher, homepage, description, and icon are populated — `bundle.publisher`
       (`"Alfred"`), `homepage`, `shortDescription`, `longDescription`, `copyright`,
       `icon`, and `bundle.windows.nsis.installerIcon` populated in
@@ -655,14 +658,15 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
       and `bundle.windows.nsis.installerIcon`; visually inspected and pixel-verified
       in `test_brand_icon_assets_are_present_and_use_approved_teal_palette`.
 - [ ] Install → launch → quit → uninstall leaves no files, shortcuts, or processes —
-      **PARTIAL / CLEAN WINDOWS PROFILE/VM & INTERACTIVE OAUTH REMAIN.** Rebuilt
-      `cdca5a1` `/S` install → scratch-DB launch → `WM_CLOSE` quit → `/S` uninstall →
-      reinstall verified 2026-12-08 on developer host (install dir, shortcut,
-      registry entry, and processes all removed cleanly while keeping user mailbox
-      `7DF4E8FB...` untouched; `verify_windows_install.ps1` 10/10 PASS; `tools` suite
-      `34/34`, 0 skipped). Running the full interactive wizard (including live Google
-      OAuth consent and the destructive data-delete checkbox) on a separate clean
-      Windows profile/VM still requires manual user execution.
+      **PARTIAL / INTERACTIVE GUI & LIVE OAUTH REMAIN.** Automated silent `/S`
+      install → launch → `WM_CLOSE` quit → `/S` uninstall verified **both** locally
+      (2026-12-08, `cdca5a1`, `verify_windows_install.ps1` 10/10 PASS, user mailbox
+      `7DF4E8FB...` untouched) **and** on a clean GitHub Actions `windows-latest`
+      runner (2026-12-25, run `51752266269`, `9196e33`,
+      `verify_clean_vm_lifecycle.ps1 -AllowCleanProfileUninstall` PASS). Running the
+      interactive GUI wizard (including live browser Google OAuth consent and the
+      destructive data-delete checkbox) still requires manual human verification per
+      `docs/Rules.md` §1.17.
 - [x] Reinstall over an existing install works — verified 2026-11-09 and 2026-12-08 reinstalling
       the NSIS package over existing installs on Windows (see `docs/Memory.md`).
 - [x] Upgrade from the previous version preserves user data — verified 2026-11-09 and 2026-12-08
@@ -687,11 +691,12 @@ The list below is a **ceiling, not a quota.** A page ships only with real conten
 - [x] No source maps in any shipped artifact — `frontend/dist` verified to contain
       `0` `.map` files in `test_shipped_frontend_dist_has_zero_source_maps` and
       gated in `.github/workflows/release.yml`.
-- [ ] Uninstall verified on a clean Windows profile — **CLEAN-MACHINE RUN REQUIRED.**
-      Silent `/S` uninstall verified clean removal on developer host 2026-12-08 and
-      `tools/release/test_installer_hooks.py` compiles/executes `hooks.nsh` via
-      `makensis`; running interactive GUI uninstall + delete-data checkbox on a
-      separate clean Windows VM/profile still remains open.
+- [ ] Uninstall verified on a clean Windows profile — **PARTIAL / INTERACTIVE GUI CHECKBOX REMAINS.**
+      Clean-profile automated `/S` uninstall (`verify_clean_vm_lifecycle.ps1 -AllowCleanProfileUninstall`)
+      and `makensis` execution of `hooks.nsh` (`tools/release/test_installer_hooks.py`)
+      both **passed** on GitHub Actions `windows-latest` (2026-12-25, run `51752266269`,
+      commit `9196e33`). Interactive GUI uninstall with the *"delete my data"* checkbox
+      still requires a manual desktop click-through per `docs/Rules.md` §1.17.
 
 ---
 
